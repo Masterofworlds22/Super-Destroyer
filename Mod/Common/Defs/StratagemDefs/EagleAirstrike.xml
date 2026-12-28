@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_Airstrike</defName><label>Eagle Airstrike</label><kind>Airstrike</kind>
+    <inclusionCost>650</inclusionCost><category>Eagle</category>
+    <role>A barrage of bombs creating a non-targeted carpet of explosions.</role>
+    <catalogueDetails>Bombs land across the throw direction. Keep friendly units clear.</catalogueDetails>
+    <code>URDR</code><authoredCode>false</authoredCode><iconPath>UI/Airstrike</iconPath>
+    <cooldownTicks>900</cooldownTicks><callInTicks>120</callInTicks><effectTicks>72</effectTicks><footprintRadius>20</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

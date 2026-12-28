@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_BarrageWalking</defName>
+    <label>Orbital Walking Barrage</label>
+    <kind>BarrageWalking</kind>
+    <inclusionCost>1100</inclusionCost>
+    <category>Orbitals</category>
+    <role>A linear artillery barrage which moves at intervals, driving the enemy out from cover while allowing an advance.</role>
+    <catalogueDetails>The barrage advances away from the thrower. Keep friendly units clear of its path.</catalogueDetails>
+    <code>RDRDRD</code>
+    <authoredCode>false</authoredCode>
+    <iconPath>UI/BarrageWalking</iconPath>
+    <cooldownTicks>9000</cooldownTicks>
+    <callInTicks>113</callInTicks>
+    <effectTicks>1980</effectTicks>
+    <footprintRadius>33</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

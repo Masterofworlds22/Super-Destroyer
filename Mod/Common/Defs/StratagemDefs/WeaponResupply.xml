@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <!-- Included calls follow the matching paid weapon and never occupy a paid slot. The universal resupply code is reused for each explicitly selected weapon-specific call. -->
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_ResupplyMG43</defName>
+    <label>MG-43 Resupply</label>
+    <kind>ResupplyMG43</kind>
+    <inclusionCost>0</inclusionCost>
+    <category>Included support</category>
+    <role>MG-43 spare ammunition delivered in a supply case.</role>
+    <catalogueDetails>525 rounds (3 belts). Collect into inventory; reload separately.</catalogueDetails>
+    <code>DDUR</code>
+    <authoredCode>true</authoredCode>
+    <iconPath>UI/Resupply</iconPath>
+    <cooldownTicks>0</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_ResupplyGR8</defName>
+    <label>GR-8 Resupply</label>
+    <kind>ResupplyGR8</kind>
+    <inclusionCost>0</inclusionCost>
+    <category>Included support</category>
+    <role>GR-8 spare ammunition delivered in a supply case.</role>
+    <catalogueDetails>5 HEAT shells. Collect into inventory; reload separately.</catalogueDetails>
+    <code>DDUR</code>
+    <authoredCode>true</authoredCode>
+    <iconPath>UI/Resupply</iconPath>
+    <cooldownTicks>0</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_ResupplyAC8</defName>
+    <label>AC-8 Resupply</label>
+    <kind>ResupplyAC8</kind>
+    <inclusionCost>0</inclusionCost>
+    <category>Included support</category>
+    <role>AC-8 spare ammunition delivered in a supply case.</role>
+    <catalogueDetails>50 shells (10 clips). Collect into inventory; reload separately.</catalogueDetails>
+    <code>DDUR</code>
+    <authoredCode>true</authoredCode>
+    <iconPath>UI/Resupply</iconPath>
+    <cooldownTicks>0</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_ResupplyAPW1</defName>
+    <label>APW-1 Resupply</label>
+    <kind>ResupplyAPW1</kind>
+    <inclusionCost>0</inclusionCost>
+    <category>Included support</category>
+    <role>APW-1 spare ammunition delivered in a supply case.</role>
+    <catalogueDetails>56 rounds (8 magazines). Collect into inventory; reload separately.</catalogueDetails>
+    <code>DDUR</code>
+    <authoredCode>true</authoredCode>
+    <iconPath>UI/Resupply</iconPath>
+    <cooldownTicks>0</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_ResupplyLAS98</defName>
+    <label>LAS-98 Resupply</label>
+    <kind>ResupplyLAS98</kind>
+    <inclusionCost>0</inclusionCost>
+    <category>Included support</category>
+    <role>LAS-98 replacement heat sinks delivered in a supply case.</role>
+    <catalogueDetails>2 replacement heat sinks. Collect into inventory; reload separately.</catalogueDetails>
+    <code>DDUR</code>
+    <authoredCode>true</authoredCode>
+    <iconPath>UI/Resupply</iconPath>
+    <cooldownTicks>0</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_ResupplyGL21</defName>
+    <label>GL-21 Resupply</label>
+    <kind>ResupplyGL21</kind>
+    <inclusionCost>0</inclusionCost>
+    <category>Included support</category>
+    <role>GL-21 spare ammunition delivered in a supply case.</role>
+    <catalogueDetails>30 grenades (3 magazines). Collect into inventory; reload separately.</catalogueDetails>
+    <code>DDUR</code>
+    <authoredCode>true</authoredCode>
+    <iconPath>UI/Resupply</iconPath>
+    <cooldownTicks>0</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_ResupplyMG206</defName>
+    <label>MG-206 Resupply</label>
+    <kind>ResupplyMG206</kind>
+    <inclusionCost>0</inclusionCost>
+    <category>Included support</category>
+    <role>MG-206 spare ammunition delivered in a supply case.</role>
+    <catalogueDetails>200 rounds (2 drums). Collect into inventory; reload separately.</catalogueDetails>
+    <code>DDUR</code>
+    <authoredCode>true</authoredCode>
+    <iconPath>UI/Resupply</iconPath>
+    <cooldownTicks>0</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_ResupplyFLAM40</defName>
+    <label>FLAM-40 Resupply</label>
+    <kind>ResupplyFLAM40</kind>
+    <inclusionCost>0</inclusionCost>
+    <category>Included support</category>
+    <role>FLAM-40 fuel delivered in a supply case.</role>
+    <catalogueDetails>500 fuel (5 tanks). Collect into inventory; reload separately.</catalogueDetails>
+    <code>DDUR</code>
+    <authoredCode>true</authoredCode>
+    <iconPath>UI/Resupply</iconPath>
+    <cooldownTicks>0</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

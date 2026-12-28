@@ -1,0 +1,50 @@
+Super Destroyer Attribution License 1.0
+
+Copyright (c) 2026 Masterofworlds22
+
+This is a custom permissive license based on the MIT License. It applies
+to the original code, XML definitions, patches, build scripts and
+documentation in this repository (the "Software") to the extent that
+the copyright holder has the right to license them. Third-party material
+is excluded. See THIRD_PARTY_NOTICES.md.
+
+Anyone obtaining a copy of the Software may, free of charge, use, copy,
+modify, merge, publish, distribute, sublicense and sell copies of the
+Software, and permit others to do the same, subject to these conditions.
+
+1. Keep the notice and terms
+
+Include the copyright notice above and this license, including its
+conditions and disclaimer, in all copies or substantial portions of the
+Software. For compiled distributions, include them in a file distributed
+with the software or in its accompanying documentation.
+
+2. Give public credit and link to the original project
+
+If you publicly distribute the Software or a work containing a substantial
+portion of it, in source or compiled form, with or without modifications,
+you must visibly credit Masterofworlds22, identify Super Destroyer as the
+original project and link to
+
+    https://github.com/Masterofworlds22/Super-Destroyer
+
+On each public distribution page you control, including Steam Workshop
+and Nexus Mods listings, place the credit and link in the public
+description. For a source repository, place them in its top-level README.
+If the platform does not support clickable links, include the plain-text
+URL. If the platform provides no description or README, include the
+credit and URL in a clearly identified credits file or documentation
+distributed with the work.
+
+Private use, private modifications and private sharing do not require a
+public acknowledgment. Section 1 still applies to copies.
+
+No warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+THE USE OR OTHER DEALINGS IN THE SOFTWARE.

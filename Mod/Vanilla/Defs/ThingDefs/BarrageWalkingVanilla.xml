@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Native Bomb1000/r8 pressure explosion without barrage fragments. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_WalkingShell</defName><label>Super Destroyer Walking Barrage shell</label>
+    <thingClass>SuperDestroyer.SD380Shell</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <graphicData><texPath>Things/Projectile/Bullet_Big</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(0.6,1.8)</drawSize></graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef><damageAmountBase>1000</damageAmountBase><armorPenetrationBase>-1</armorPenetrationBase>
+      <speed>100</speed><flyOverhead>true</flyOverhead><explosionRadius>8</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
+      <soundExplode>SD_OrbitalWalkingImpact</soundExplode><soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof><screenShakeFactor>2</screenShakeFactor>
+    </projectile>
+  </ThingDef>
+</Defs>

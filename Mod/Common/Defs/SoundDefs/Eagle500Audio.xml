@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Native contact body and secondary are separate: only the body receives
+       exp_eagle_500kg_bomb's native50ms stop when detonation actually occurs. -->
+  <SoundDef>
+    <defName>SD_Eagle500Contact</defName><context>MapOnly</context><maxVoices>16</maxVoices><maxSimultaneous>16</maxSimultaneous>
+    <subSounds>
+      <li><onCamera>false</onCamera><grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Contact01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Contact02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Contact03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Contact04</clipPath></li>
+      </grains><volumeRange>45</volumeRange><pitchRange>1</pitchRange><distRange>15~220</distRange></li>
+      <li><onCamera>false</onCamera><grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500ContactTail01</clipPath></li>
+      </grains><volumeRange>45</volumeRange><pitchRange>1</pitchRange><distRange>15~220</distRange></li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_Eagle500Incoming</defName><context>MapOnly</context><maxVoices>16</maxVoices><maxSimultaneous>16</maxSimultaneous>
+    <subSounds><li><onCamera>false</onCamera><grains>
+      <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Incoming01</clipPath></li>
+      <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Incoming02</clipPath></li>
+      <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Incoming03</clipPath></li>
+      <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Incoming04</clipPath></li>
+    </grains><volumeRange>42</volumeRange><pitchRange>1</pitchRange><distRange>15~240</distRange></li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_Eagle500Impact</defName><context>MapOnly</context><maxVoices>16</maxVoices><maxSimultaneous>16</maxSimultaneous>
+    <subSounds><li><onCamera>false</onCamera><grains>
+      <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Impact01</clipPath></li>
+      <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Impact02</clipPath></li>
+      <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Impact03</clipPath></li>
+      <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Impact04</clipPath></li>
+    </grains><volumeRange>65</volumeRange><pitchRange>1</pitchRange><distRange>20~300</distRange></li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_Eagle500Flyby</defName><context>MapOnly</context><maxVoices>16</maxVoices><maxSimultaneous>16</maxSimultaneous>
+    <subSounds><li><onCamera>false</onCamera><tempoAffectedByGameSpeed>true</tempoAffectedByGameSpeed><grains>
+      <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Flyby01</clipPath></li>
+      <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Flyby02</clipPath></li>
+      <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Eagle500Flyby03</clipPath></li>
+    </grains><volumeRange>35</volumeRange><pitchRange>1</pitchRange><distRange>20~260</distRange></li></subSounds>
+  </SoundDef>
+</Defs>

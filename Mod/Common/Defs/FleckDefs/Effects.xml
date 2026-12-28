@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <FleckDef ParentName="FleckBase">
+    <defName>SD_LaserScorch</defName>
+    <graphicData>
+      <texPath>Effects/Scorch</texPath>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <altitudeLayer>Filth</altitudeLayer>
+    <solidTime>8</solidTime>
+    <fadeOutTime>8</fadeOutTime>
+  </FleckDef>
+</Defs>

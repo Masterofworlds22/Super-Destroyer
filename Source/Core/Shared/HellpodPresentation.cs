@@ -1,0 +1,109 @@
+using UnityEngine;
+using Verse;
+
+namespace SuperDestroyer
+{
+    public static partial class SentryPresentation
+    {
+        public static void DrawHellpod(Thing_SDSentryDelivery pod)
+        {
+            if (!pod.FlightVisible) return;
+            HellpodArtExtension art = pod.Art;
+            int impactDust = 0, impactChunks = 0;
+            if (pod.Landed && pod.impactSucceeded)
+                EagleBlastRenderer.HellpodLanding(pod.Map, pod.anchor, art, pod.impactTick, pod.DebrisSeed,
+                    pod.lidEjected, pod.Opacity, out impactDust, out impactChunks);
+            // Keep the real buried shell beneath the entire active turret. Its
+            // own hold/fade begins only after that turret finishes retracting.
+            int queue = pod.Landed ? 2990 : ShipPresentation.HullRenderQueue - 10;
+            Vector3 center = pod.FlightDrawPosition.WithY(pod.Landed ? AltitudeLayer.Building.AltitudeFor() : AltitudeLayer.MoteOverhead.AltitudeFor());
+            bool groundArt = pod.Landed && art?.GroundRegistered == true;
+            if (pod.Landed && art != null && !groundArt) center += new Vector3(art.groundOffset.x, 0, art.groundOffset.y);
+            float size = pod.Landed ? art?.landedDrawSize ?? 2.2f : art?.drawSize ?? 2.2f;
+            float yaw = pod.Landed ? 0 : pod.FlightYaw - 180f + pod.FlightBank * .35f;
+            // Preserve a rigid capsule silhouette. Stretching one oblique image
+            // with screen-tangent yaw made the old route resemble a tumbling rock.
+            float lengthScale = pod.Landed || pod.flightPathVersion >= 2 ? 1 : Mathf.Lerp(.82f, 1.10f, Mathf.Clamp01(pod.FlightPitch / 90f));
+            float widthScale = pod.Landed || pod.flightPathVersion >= 2 ? 1 : 1f + Mathf.Abs(pod.FlightBank) / 350f;
+            string path = pod.Braking ? art?.brakingPath ?? BrakingArt
+                : pod.lidEjected ? art?.openPath ?? "Things/Sentries/PodOpen" : art?.closedPath ?? "Things/Sentries/PodClosed";
+            // Personnel descent reuses this renderer with an unspawned visual
+            // adapter; its real Thing.DrawAt still supplies the current map.
+            Map ambientMap = pod.Map ?? Find.CurrentMap;
+            Color hullTint = AirborneHullTintFor(pod, ambientMap);
+            bool hullSelfLit = AirborneHullSelfLitFor(pod);
+            float clipBottom = pod.Landed ? art?.groundClipBottom ?? 1 : 1;
+            if (pod.Braking && pod.flightPathVersion >= 2 && art?.GroundRegistered == true)
+            {
+                // The buried pose's hatch is lower than the flying sprite's lid.
+                // Sink the visual shell over the final few ticks and mask the
+                // nose at ground level without touching the saved flight path.
+                float into = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(6, 0, pod.impactTick - SDService.Tick));
+                center.z -= into * ((.5f - art.lidOrigin.y) * size - art.GroundWellOffset.z);
+                float lip = pod.anchor.z + .5f + art.GroundWellOffset.z - .62f;
+                clipBottom = Mathf.Clamp01(.5f + (center.z - lip) / size);
+            }
+            int footDrawCount = 0; float minSourceZ = 0;
+            bool submitted = groundArt ? DrawGroundPod(pod, center, out footDrawCount, out minSourceZ)
+                : AffinePlane(MaterialFor(path, queue), center, yaw, size,
+                Vector2.right * widthScale, Vector2.up * lengthScale,
+                hullTint, pod.Landed ? art?.groundClipTop ?? 0 : 0, clipBottom);
+            if (pod.IsEquipmentPod && pod.Landed && pod.lidEjected)
+                EquipmentPresentation.Draw(pod, center + art.GroundWellOffset);
+            int plasmaEndTick = LaunchPlasmaEndTickFor(pod.flightStartTick, pod.transferEndTick);
+            float launchPlasma = LaunchPlasmaIntensityFor(SDService.Tick, pod.flightStartTick, pod.transferEndTick, pod.FlightVisible,
+                pod.Landed, pod.Braking, pod.WaitingForLaunch);
+            bool plasmaSubmitted = submitted && launchPlasma > .001f;
+            if (submitted && !pod.Landed)
+            {
+                float burn = BrakePower(pod, clipBottom);
+                if (burn > .001f && path == BrakingArt && brakeLight != null)
+                    AffinePlane(brakeLight, center, yaw, size, Vector2.right * widthScale, Vector2.up * lengthScale,
+                        new Color(burn, burn, burn, 1f), 0, clipBottom);
+                EagleBlastRenderer.HellpodFlight(pod, ambientMap, center, yaw, size, widthScale, lengthScale,
+                    launchPlasma, burn, clipBottom);
+            }
+            PodDrawn?.Invoke(new SentryPodDrawSample { callId = pod.callId, tick = SDService.Tick,
+                impactDustDrawCount = impactDust, impactChunkDrawCount = impactChunks,
+                queue = queue, grounded = pod.Landed, submitted = submitted, position = center, phase = pod.FlightPhase,
+                retroIntensity = pod.RetroIntensity, pitch = pod.FlightPitch, bank = pod.FlightBank, yaw = yaw,
+                launchPlasmaIntensity = launchPlasma, launchPlasmaSubmitted = plasmaSubmitted,
+                hullTint = hullTint, hullSelfLit = hullSelfLit,
+                launchPlasmaEndTick = plasmaEndTick, launchPlasmaFadeStartTick = Mathf.Max(pod.flightStartTick, plasmaEndTick - LaunchPlasmaFadeTicks),
+                flightPathVersion = pod.flightPathVersion, groundArt = groundArt,
+                groundClosedLid = groundArt && !pod.lidEjected,
+                groundTopPath = groundArt ? art.groundTopPath : null, groundFootPath = groundArt ? art.groundFootPath : null,
+                groundFootPhase = groundArt ? GroundFootPhaseFor(pod) : 0, groundFootDrawCount = footDrawCount,
+                groundMinSourceZ = minSourceZ, groundMeshCount = groundFootMeshes.Count,
+                groundMountPosition = groundArt ? center + art.GroundMountOffset : Vector3.zero,
+                groundWellPosition = groundArt ? center + art.GroundWellOffset : Vector3.zero });
+        }
+
+        public static void DrawPersonnelLanding(Map map, IntVec3 cell, HellpodArtExtension art, int impact,
+            int id, bool lidEjected, float opacity)
+        {
+            EagleBlastRenderer.HellpodLanding(map, cell, art, impact, unchecked(id * 486187739),
+                lidEjected, opacity, out _, out _);
+        }
+
+        public static void DrawHellpodLid(Thing_SDHellpodLid lid)
+        {
+            float size = PodArt?.lidDrawSize ?? 1.2f;
+            int queue = lid.Airborne ? SDMapLighting.PersonnelLidQueue : 3000;
+            Vector3 position = lid.DrawPos;
+            float foreshortening = 1f;
+            if (lid.Airborne)
+            {
+                float t = lid.FlightProgress;
+                // The disk tips as it spins, then lies flat on its landing cell.
+                float tilt = Mathf.Sin(t * Mathf.PI) * Mathf.Sin(t * Mathf.PI * 3.5f);
+                foreshortening -= .74f * tilt * tilt;
+            }
+            int landed = SDService.Tick - lid.landTick;
+            if (landed < 16)
+                EagleBlastRenderer.HellpodLid(lid, landed);
+            Plane(MaterialFor(PodArt?.lidPath ?? "Things/Sentries/PodLid", queue), position,
+                lid.DrawYaw, new Vector3(size, 1, size * foreshortening), new Color(1, 1, 1, lid.Opacity));
+        }
+    }
+}

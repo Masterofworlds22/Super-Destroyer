@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- These definitions have no external Def references. Runtime package and
+       component checks hide them unless SEAF Weapons LITE can fulfill them. -->
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SupportGR8</defName><label>GR-8 Recoilless Rifle</label><kind>SupportGR8</kind>
+    <inclusionCost>1</inclusionCost><category>Support weapons</category>
+    <role>A recoilless rifle built to defeat armored targets with powerful anti-tank shells.</role>
+    <catalogueDetails>One shell loaded; one resupply provides five spare shells.</catalogueDetails>
+    <code>DLRRL</code><authoredCode>false</authoredCode><iconPath>UI/SupportGR8</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SupportEAT17</defName><label>EAT-17 Expendable Anti-Tank</label><kind>SupportEAT17</kind>
+    <inclusionCost>1</inclusionCost><category>Support weapons</category>
+    <role>A disposable anti-tank launcher. Fire its single rocket, then replace the spent weapon.</role>
+    <catalogueDetails>Two single-use launchers per delivery. No resupply.</catalogueDetails>
+    <code>DDLUR</code><authoredCode>false</authoredCode><iconPath>UI/SupportEAT17</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SupportAC8</defName><label>AC-8 Autocannon</label><kind>SupportAC8</kind>
+    <inclusionCost>1</inclusionCost><category>Support weapons</category>
+    <role>A fully automatic cannon effective against light vehicle armor.</role>
+    <catalogueDetails>10 rounds loaded; one resupply provides 50 spare shells.</catalogueDetails>
+    <code>DLDUUR</code><authoredCode>false</authoredCode><iconPath>UI/SupportAC8</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SupportAPW1</defName><label>APW-1 Anti-Materiel Rifle</label><kind>SupportAPW1</kind>
+    <inclusionCost>1</inclusionCost><category>Support weapons</category>
+    <role>A heavy sniper rifle for striking armored targets at long range.</role>
+    <catalogueDetails>Seven rounds loaded; one resupply provides 56 spare rounds.</catalogueDetails>
+    <code>DLRUD</code><authoredCode>false</authoredCode><iconPath>UI/SupportAPW1</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SupportLAS98</defName><label>LAS-98 Laser Cannon</label><kind>SupportLAS98</kind>
+    <inclusionCost>1</inclusionCost><category>Support weapons</category>
+    <role>An ammunition-free laser cannon that projects a sustained beam. Overheating burns out its replaceable heat sink.</role>
+    <catalogueDetails>Includes an installed heat sink and one resupply of two spare sinks.</catalogueDetails>
+    <code>DLDUL</code><authoredCode>false</authoredCode><iconPath>UI/SupportLAS98</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SupportGL21</defName><label>GL-21 Grenade Launcher</label><kind>SupportGL21</kind>
+    <inclusionCost>1</inclusionCost><category>Support weapons</category>
+    <role>An explosive grenade launcher suited to groups of armored infantry.</role>
+    <catalogueDetails>10 grenades loaded; one resupply provides 30 spare grenades.</catalogueDetails>
+    <code>DLULD</code><authoredCode>false</authoredCode><iconPath>UI/SupportGL21</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SupportMG206</defName><label>MG-206 Heavy Machine Gun</label><kind>SupportMG206</kind>
+    <inclusionCost>1</inclusionCost><category>Support weapons</category>
+    <role>A powerful machine gun with fierce recoil that demands careful control.</role>
+    <catalogueDetails>100 rounds loaded; one resupply provides 200 spare rounds.</catalogueDetails>
+    <code>DLUDD</code><authoredCode>false</authoredCode><iconPath>UI/SupportMG206</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SupportFLAM40</defName><label>FLAM-40 Flamethrower</label><kind>SupportFLAM40</kind>
+    <inclusionCost>1</inclusionCost><category>Support weapons</category>
+    <role>A close-range flamethrower that ignites enemies and terrain. Its flames threaten allies as readily as enemies.</role>
+    <catalogueDetails>100 fuel loaded; one resupply provides five tanks (500 fuel).</catalogueDetails>
+    <code>DLUDU</code><authoredCode>false</authoredCode><iconPath>UI/SupportFLAM40</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SupportARC3</defName><label>ARC-3 Arc Thrower</label><kind>SupportARC3</kind>
+    <inclusionCost>1</inclusionCost><category>Support weapons</category>
+    <role>An arc weapon that charges before releasing lightning, which can jump between nearby targets.</role>
+    <catalogueDetails>Self-powered; no ammunition resupply.</catalogueDetails>
+    <code>DRDULL</code><authoredCode>false</authoredCode><iconPath>UI/SupportARC3</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SupportLAS99</defName><label>LAS-99 Quasar Cannon</label><kind>SupportLAS99</kind>
+    <inclusionCost>1</inclusionCost><category>Support weapons</category>
+    <role>A self-powered anti-tank cannon that charges before firing and cools between shots.</role>
+    <catalogueDetails>One delivery per hire. No ammunition or resupply required.</catalogueDetails>
+    <code>DDULR</code><authoredCode>false</authoredCode><iconPath>UI/SupportLAS99</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SupportM105</defName><label>M-105 Stalwart</label><kind>SupportM105</kind>
+    <inclusionCost>1</inclusionCost><category>Support weapons</category>
+    <role>A compact machine gun with lighter ammunition and easier handling than its heavier counterparts.</role>
+    <catalogueDetails>250 rounds loaded; one resupply provides 750 spare rounds.</catalogueDetails>
+    <code>DLDUUL</code><authoredCode>false</authoredCode><iconPath>UI/SupportM105</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_ResupplyM105</defName><label>M-105 Resupply</label><kind>ResupplyM105</kind>
+    <inclusionCost>0</inclusionCost><category>Included support</category>
+    <role>M-105 spare ammunition delivered in a supply case.</role>
+    <catalogueDetails>750 rounds (3 magazines). Collect into inventory; reload separately.</catalogueDetails>
+    <code>DDUR</code><authoredCode>true</authoredCode><iconPath>UI/Resupply</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

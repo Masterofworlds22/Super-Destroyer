@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Native ShotReport exponentiates ShootingAccuracyTurret by distance.
+       The CE-derived 1.25 saturates that roll; stock mini/autocannon turrets
+       use 0.96. Keep the native verb's misses, cover and target-size solution. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName='SD_SentryGatling' or defName='SD_SentryAutocannon' or defName='SD_SentryRocketTurret']/statBases/ShootingAccuracyTurret</xpath>
+    <value>
+      <ShootingAccuracyTurret>0.96</ShootingAccuracyTurret>
+    </value>
+  </Operation>
+  <!-- Gun_MiniTurret accuracy at the native 3/12/25/40-cell knots. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName='SD_SentryGatlingGun']</xpath>
+    <value>
+      <statBases>
+        <AccuracyTouch>0.77</AccuracyTouch>
+        <AccuracyShort>0.70</AccuracyShort>
+        <AccuracyMedium>0.45</AccuracyMedium>
+        <AccuracyLong>0.24</AccuracyLong>
+      </statBases>
+    </value>
+  </Operation>
+  <!-- Gun_AutocannonTurret curve. The Rocket Sentry uses the same heavy-turret
+       baseline as a native adaptation; it retains its own range and ballistics. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName='SD_SentryAutocannonGun' or defName='SD_SentryRocketGun']</xpath>
+    <value>
+      <statBases>
+        <AccuracyTouch>0.28</AccuracyTouch>
+        <AccuracyShort>0.72</AccuracyShort>
+        <AccuracyMedium>0.66</AccuracyMedium>
+        <AccuracyLong>0.50</AccuracyLong>
+      </statBases>
+    </value>
+  </Operation>
+</Patch>

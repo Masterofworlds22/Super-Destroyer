@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Native Bomb650/r6 pressure explosion without barrage fragments. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_120Shell</defName><label>Super Destroyer 120 mm shell</label>
+    <thingClass>SuperDestroyer.SD380Shell</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <graphicData><texPath>Things/Projectile/Bullet_Big</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(0.5,1.5)</drawSize></graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef><damageAmountBase>650</damageAmountBase><armorPenetrationBase>-1</armorPenetrationBase>
+      <speed>100</speed><flyOverhead>true</flyOverhead><explosionRadius>6</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
+      <soundExplode>SD_Orbital120Impact</soundExplode><soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof><screenShakeFactor>1.5</screenShakeFactor>
+    </projectile>
+  </ThingDef>
+</Defs>

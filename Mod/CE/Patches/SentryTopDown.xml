@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName='SD_SentryGatling']/modExtensions/li[@Class='SuperDestroyer.SentryArtExtension']</xpath>
+    <value>
+      <topDownPath>Things/Sentries/TopDown/Gatling</topDownPath>
+      <topDownDrawSize>1.83807159</topDownDrawSize>
+      <topDown>
+        <heading>0</heading>
+        <pivot>(0.499866545,0.67423442)</pivot>
+        <muzzles>
+          <li>(0.499840856,0.0988689661)</li>
+        </muzzles>
+        <headOffset>(0,-0.0724464118)</headOffset>
+        <rotorRoot>(0.499729902,0.439329028)</rotorRoot>
+        <rotorMuzzle>(0.49940595,0.0988990664)</rotorMuzzle>
+        <rotorAxisU>(2.53617764e-05,2.96235085e-05)</rotorAxisU>
+        <rotorAxisV>(0.0260857642,-2.48551369e-05)</rotorAxisV>
+        <rotorBarrelCount>3</rotorBarrelCount>
+        <rotorBarrelWidth>0.023826038366925234</rotorBarrelWidth>
+      </topDown>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName='SD_SentryAutocannon']/modExtensions/li[@Class='SuperDestroyer.SentryArtExtension']</xpath>
+    <value>
+      <topDownPath>Things/Sentries/TopDown/Autocannon</topDownPath>
+      <topDownDrawSize>3.40007301</topDownDrawSize>
+      <topDown>
+        <heading>0</heading>
+        <pivot>(0.499914438,0.659038007)</pivot>
+        <muzzles>
+          <li>(0.500192285,0.144805372)</li>
+        </muzzles>
+        <headOffset>(0,-0.0820270328)</headOffset>
+      </topDown>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName='SD_SentryRocketTurret']/modExtensions/li[@Class='SuperDestroyer.SentryArtExtension']</xpath>
+    <value>
+      <topDownPath>Things/Sentries/TopDown/Rocket</topDownPath>
+      <topDownDrawSize>0.848950777</topDownDrawSize>
+      <topDown>
+        <heading>0</heading>
+        <pivot>(0.499967694,0.550507575)</pivot>
+        <muzzles>
+          <li>(0.655211926,0.396601021)</li>
+          <li>(0.551241517,0.396910131)</li>
+          <li>(0.447782576,0.39721781)</li>
+          <li>(0.343811899,0.39752692)</li>
+          <li>(0.655210495,0.396110475)</li>
+          <li>(0.551240027,0.396419644)</li>
+          <li>(0.447781116,0.396727264)</li>
+          <li>(0.343810439,0.397036374)</li>
+          <li>(0.655208707,0.395509899)</li>
+          <li>(0.551238239,0.395819068)</li>
+          <li>(0.447779328,0.396126688)</li>
+          <li>(0.343808621,0.396435857)</li>
+          <li>(0.655207217,0.395019472)</li>
+          <li>(0.551236808,0.395328641)</li>
+          <li>(0.447777867,0.395636261)</li>
+          <li>(0.343807161,0.39594543)</li>
+        </muzzles>
+        <headOffset>(0,-0.0982052513)</headOffset>
+      </topDown>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Optional concept addon only. No physical passenger is owned by this
+       harmless visual entity; the native world flight owns custody until the
+       same original pawn safely emerges. -->
+  <ThingDef>
+    <defName>SDPC_PersonnelHellpod</defName>
+    <label>personnel hellpod</label>
+    <thingClass>SuperDestroyer.PelicanConcept.Thing_SDPersonnelHellpod</thingClass>
+    <category>Ethereal</category><tickerType>Normal</tickerType>
+    <altitudeLayer>Projectile</altitudeLayer><drawerType>RealtimeOnly</drawerType>
+    <useHitPoints>false</useHitPoints><selectable>true</selectable><neverMultiSelect>true</neverMultiSelect>
+    <!-- The landing anchor can remain fogged while the capsule is visible in
+         flight. This affects only this owned visual; it never clears map fog. -->
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog><passability>Standable</passability><fillPercent>0</fillPercent><pathCost>0</pathCost>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef>
+    <defName>SD_SentryAutocannon</defName>
+    <label>A/AC-8 Autocannon Sentry</label>
+    <thingClass>SuperDestroyer.Building_SDSentry</thingClass>
+    <category>Building</category>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <hasTooltip>true</hasTooltip>
+    <neverMultiSelect>true</neverMultiSelect>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.85</fillPercent>
+    <stealable>false</stealable>
+    <tradeability>None</tradeability>
+    <smeltable>false</smeltable>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <graphicData>
+      <texPath>Things/Sentries/Autocannon/Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Mass>180</Mass>
+      <Beauty>-10</Beauty>
+      <ShootingAccuracyTurret>1.25</ShootingAccuracyTurret>
+    </statBases>
+    <building>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <canBeDamagedByAttacks>true</canBeDamagedByAttacks>
+      <claimable>false</claimable>
+      <repairable>false</repairable>
+      <deconstructible>false</deconstructible>
+      <turretBurstCooldownTime>0</turretBurstCooldownTime>
+      <turretTopDrawSize>3</turretTopDrawSize>
+      <turretGunDef>SD_SentryAutocannonGun</turretGunDef>
+    </building>
+    <comps>
+      <li Class="CompProperties_Stunnable">
+        <affectedDamageDefs>
+          <li>EMP</li>
+        </affectedDamageDefs>
+      </li>
+    </comps>
+    <damageMultipliers>
+      <li>
+        <damageDef>Bullet</damageDef>
+        <multiplier>0.66</multiplier>
+      </li>
+      <li>
+        <damageDef>Bomb</damageDef>
+        <multiplier>0.66</multiplier>
+      </li>
+    </damageMultipliers>
+    <modExtensions />
+  </ThingDef>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>SD_SentryAutocannonGun</defName>
+    <label>sealed Autocannon Sentry gun</label>
+    <graphicData>
+      <texPath>Things/Sentries/Autocannon/Head0</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingClass>ThingWithComps</thingClass>
+    <destroyOnDrop>true</destroyOnDrop>
+    <useHitPoints>false</useHitPoints>
+    <verbs>
+      <li>
+        <verbClass>SuperDestroyer.Verb_SDSentry</verbClass>
+        <defaultProjectile>SD_SentryAutocannonShell</defaultProjectile>
+        <warmupTime>0</warmupTime>
+        <range>45</range>
+        <minRange>0</minRange>
+        <ticksBetweenBurstShots>23</ticksBetweenBurstShots>
+        <burstShotCount>3</burstShotCount>
+        <muzzleFlashScale>0</muzzleFlashScale>
+        <stopBurstWithoutLos>false</stopBurstWithoutLos>
+      </li>
+    </verbs>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_SentryAutocannonShell</defName>
+    <label>Autocannon Sentry round</label>
+    <thingClass>SuperDestroyer.SDSentryBullet</thingClass>
+    <drawOffscreen>true</drawOffscreen>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.2,1)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>180</damageAmountBase>
+      <armorPenetrationBase>-1</armorPenetrationBase>
+      <speed>160</speed>
+      <flyOverhead>false</flyOverhead>
+    </projectile>
+  </ThingDef>
+</Defs>

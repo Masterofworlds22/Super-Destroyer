@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>SD_RequestContract</defName>
+    <driverClass>SuperDestroyer.JobDriver_SDRequestContract</driverClass>
+    <reportString>requesting a Super Destroyer contract.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>SD_EnterCode</defName>
+    <driverClass>SuperDestroyer.JobDriver_SDEnterCode</driverClass>
+    <reportString>entering a stratagem code.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <alwaysShowWeapon>false</alwaysShowWeapon>
+  </JobDef>
+</Defs>

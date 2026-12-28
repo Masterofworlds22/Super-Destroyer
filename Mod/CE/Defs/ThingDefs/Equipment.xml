@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SD_SupplyPack</defName><label>Super Destroyer resupply case</label>
+    <description>A supply case for a support weapon. Contents go into inventory; the weapon is not reloaded. Anything that will not fit stays in the case.</description>
+    <thingClass>SuperDestroyer.Thing_SDSupplyPack</thingClass><tickerType>Normal</tickerType>
+    <category>Item</category><altitudeLayer>Item</altitudeLayer><drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>Things/Equipment/SupplyPack</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(0.677516339,0.677516339)</drawSize></graphicData>
+    <stackLimit>1</stackLimit><selectable>true</selectable><alwaysHaulable>true</alwaysHaulable>
+    <useHitPoints>false</useHitPoints><drawOffscreen>true</drawOffscreen><tradeability>None</tradeability>
+    <statBases><Mass>0.5</Mass><Bulk>0.5</Bulk><MarketValue>0</MarketValue><DeteriorationRate>0</DeteriorationRate><Flammability>0</Flammability></statBases>
+  </ThingDef>
+  <JobDef><defName>SD_TakeSupplyPack</defName><driverClass>SuperDestroyer.JobDriver_SDTakeSupplyPack</driverClass><reportString>Taking support-weapon ammunition.</reportString><playerInterruptible>true</playerInterruptible></JobDef>
+</Defs>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/SuperDestroyer.StratagemDef[defName="SD_Barrage380" or defName="SD_Barrage120"]/catalogueDetails</xpath>
+    <value><catalogueDetails>Keep friendly units clear throughout the barrage.</catalogueDetails></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/SuperDestroyer.StratagemDef[defName="SD_Precision"]/catalogueDetails</xpath>
+    <value><catalogueDetails>Keep friendly units clear of the blast.</catalogueDetails></value>
+  </Operation>
+</Patch>

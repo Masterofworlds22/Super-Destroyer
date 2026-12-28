@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <SoundDef>
+    <defName>SD_GatlingMuzzleEvent</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>false</onCamera>
+        <grains>
+          <li Class="SuperDestroyer.AudioGrain_SDClip">
+            <clipPath>SuperDestroyer/GatlingMuzzleEvent</clipPath>
+          </li>
+        </grains>
+        <volumeRange>23</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>25~250</distRange>
+        <tempoAffectedByGameSpeed>true</tempoAffectedByGameSpeed>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_Pelican</defName><label>Pelican pickup</label><kind>Pelican</kind>
+    <code>UDUR</code><iconPath>UI/Extraction</iconPath><inclusionCost>0</inclusionCost>
+    <category>Transport</category><role>Transports the caller and up to three companions.</role>
+    <cooldownTicks>0</cooldownTicks><callInTicks>180</callInTicks><effectTicks>1</effectTicks><footprintRadius>5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

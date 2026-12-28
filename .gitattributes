@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Preserve the exact input bytes of the 0.4.93 release, including mixed line endings.
+*.cs -text whitespace=cr-at-eol
+*.xml -text whitespace=cr-at-eol

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef>
+    <defName>SD_SignalBall</defName><label>stratagem signal ball</label><thingClass>SuperDestroyer.Thing_SDSignalBall</thingClass>
+    <category>Ethereal</category><tickerType>Normal</tickerType><altitudeLayer>Projectile</altitudeLayer><drawerType>RealtimeOnly</drawerType>
+    <useHitPoints>false</useHitPoints><selectable>false</selectable><neverMultiSelect>true</neverMultiSelect><drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+  </ThingDef>
+</Defs>

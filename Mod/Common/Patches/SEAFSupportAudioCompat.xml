@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Optional companion fixes for the source snapshot recorded in
+       data/seaf-support-audio-compat-20261020.json. Every operation is guarded
+       and limited to SEAFHD2_ SoundDefs; no SEAF source or PCM is replaced. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/SoundDef[starts-with(defName, 'SEAFHD2_')]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <!-- Native sustainers select the nearest maxVoices sounds. The engine
+             rejects PrioritizeNewest, including that enum's implicit default. -->
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/SoundDef[starts-with(defName, 'SEAFHD2_') and sustain='true']/priorityMode[.='PrioritizeNewest']</xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>Defs/SoundDef[starts-with(defName, 'SEAFHD2_') and sustain='true']/priorityMode[.='PrioritizeNewest']</xpath>
+            <value><priorityMode>PrioritizeNearest</priorityMode></value>
+          </match>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/SoundDef[starts-with(defName, 'SEAFHD2_') and sustain='true' and not(priorityMode)]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/SoundDef[starts-with(defName, 'SEAFHD2_') and sustain='true' and not(priorityMode)]</xpath>
+            <value><priorityMode>PrioritizeNearest</priorityMode></value>
+          </match>
+        </li>
+        <!-- SoundDef.Named resolves defName before event aliases. Remove only
+             a redundant self-alias; preserve every differently named alias. -->
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/SoundDef[starts-with(defName, 'SEAFHD2_')]/eventNames/li[. = ../../defName]</xpath>
+          <match Class="PatchOperationRemove">
+            <xpath>Defs/SoundDef[starts-with(defName, 'SEAFHD2_')]/eventNames/li[. = ../../defName]</xpath>
+          </match>
+        </li>
+        <!-- RimWorld 1.6 reads startDelayRange only in SubSustainer. These
+             authored nonzero one-shot offsets were already ignored at runtime.
+             Removing them preserves that actual immediate playback, restores
+             the valid zero default, and does not claim the intended stagger is
+             implemented. Exact removed offsets are retained in the receipt. -->
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/SoundDef[starts-with(defName, 'SEAFHD2_') and not(sustain='true')]/subSounds/li/startDelayRange[number(.) &gt; 0.001 or number(substring-before(., '~')) &gt; 0.001 or number(substring-after(., '~')) &gt; 0.001]</xpath>
+          <match Class="PatchOperationRemove">
+            <xpath>Defs/SoundDef[starts-with(defName, 'SEAFHD2_') and not(sustain='true')]/subSounds/li/startDelayRange[number(.) &gt; 0.001 or number(substring-before(., '~')) &gt; 0.001 or number(substring-after(., '~')) &gt; 0.001]</xpath>
+          </match>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

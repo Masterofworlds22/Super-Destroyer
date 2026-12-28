@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName='SD_SentryGatling']/modExtensions/li[@Class='SuperDestroyer.SentryArtExtension']</xpath>
+    <value>
+      <topDownPath>Things/Sentries/TopDown/Gatling</topDownPath>
+      <topDownDrawSize>1.83807159</topDownDrawSize>
+      <topDown>
+        <heading>0</heading>
+        <pivot>(0.499866545,0.67423442)</pivot>
+        <muzzles>
+          <li>(0.499840856,0.0988689661)</li>
+        </muzzles>
+        <headOffset>(0,-0.0724464118)</headOffset>
+        <rotorRoot>(0.499729902,0.439329028)</rotorRoot>
+        <rotorMuzzle>(0.49940595,0.0988990664)</rotorMuzzle>
+        <rotorAxisU>(2.53617764e-05,2.96235085e-05)</rotorAxisU>
+        <rotorAxisV>(0.0260857642,-2.48551369e-05)</rotorAxisV>
+        <rotorBarrelCount>3</rotorBarrelCount>
+        <rotorBarrelWidth>0.023826038366925234</rotorBarrelWidth>
+      </topDown>
+    </value>
+  </Operation>
+</Patch>

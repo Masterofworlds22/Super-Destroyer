@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SupportCQC1</defName><label>CQC-1 One True Flag</label><kind>SupportCQC1</kind>
+    <inclusionCost>1</inclusionCost><category>Support weapons</category>
+    <role>A nearly indestructible battle standard. Inspires nearby allies and eases their pain while mounted or planted.</role>
+    <catalogueDetails>A Hellpod or direct 500kg impact destroys the Flag and calls an Orbital Precision Strike on the caller.</catalogueDetails>
+    <code>DLRRU</code><authoredCode>false</authoredCode><iconPath>UI/SupportCQC1</iconPath>
+    <cooldownTicks>7200</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

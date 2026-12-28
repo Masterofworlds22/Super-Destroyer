@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Existing delayed blast plus authored native-CE fragmentation counts. -->
+  <ThingDef ParentName="SD_ProjectileBase">
+    <defName>SD_Eagle500Bomb</defName><label>Eagle 500 kg bomb</label>
+    <thingClass>SuperDestroyer.SDEagle500Bomb</thingClass><drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>Bomb</damageDef><damageAmountBase>3000</damageAmountBase>
+      <armorPenetrationBlunt>1200</armorPenetrationBlunt><armorPenetrationSharp>0</armorPenetrationSharp>
+      <speed>1</speed><flyOverhead>true</flyOverhead><explosionDelay>48</explosionDelay>
+      <explosionRadius>12</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
+      <explosionFalloffCurve><points><li>(0,1)</li><li>(5,1)</li><li>(8,0.6)</li><li>(12,0.2)</li></points></explosionFalloffCurve>
+      <soundExplode>SD_Eagle500Impact</soundExplode><screenShakeFactor>2.5</screenShakeFactor>
+    </projectile>
+    <comps><li Class="CombatExtended.CompProperties_Fragments"><fragments>
+      <Fragment_Large>80</Fragment_Large><Fragment_Small>160</Fragment_Small>
+    </fragments></li></comps>
+  </ThingDef>
+</Defs>

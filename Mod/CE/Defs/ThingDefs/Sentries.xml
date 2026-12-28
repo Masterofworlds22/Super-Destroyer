@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Independent temporary support. No construction, service, salvage or
+       CompAmmoUser links: the delivered reserve is owned by the sentry. -->
+  <ThingDef Name="SD_SentryBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>SuperDestroyer.Building_SDSentry</thingClass>
+    <category>Building</category><tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType><altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable><size>(1,1)</size><useHitPoints>true</useHitPoints>
+    <selectable>true</selectable><hasTooltip>true</hasTooltip><neverMultiSelect>true</neverMultiSelect>
+    <passability>PassThroughOnly</passability><pathCost>50</pathCost><fillPercent>0.85</fillPercent>
+    <stealable>false</stealable><tradeability>None</tradeability><smeltable>false</smeltable>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <graphicData><graphicClass>Graphic_Single</graphicClass><drawSize>(3,3)</drawSize></graphicData>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints><Flammability>0.2</Flammability><Mass>120</Mass>
+      <Beauty>-10</Beauty><AimingAccuracy>0.75</AimingAccuracy><ShootingAccuracyTurret>1.25</ShootingAccuracyTurret>
+      <NightVisionEfficiency>1</NightVisionEfficiency>
+    </statBases>
+    <building>
+      <ai_combatDangerous>true</ai_combatDangerous><canBeDamagedByAttacks>true</canBeDamagedByAttacks>
+      <claimable>false</claimable><repairable>false</repairable><deconstructible>false</deconstructible>
+      <turretBurstCooldownTime>0</turretBurstCooldownTime><turretTopDrawSize>3</turretTopDrawSize>
+    </building>
+    <comps><li Class="CompProperties_Stunnable"><affectedDamageDefs><li>EMP</li></affectedDamageDefs></li></comps>
+    <damageMultipliers>
+      <li><damageDef>Bullet</damageDef><multiplier>0.66</multiplier></li>
+      <li><damageDef>Bomb</damageDef><multiplier>0.66</multiplier></li>
+      <li><damageDef>Bomb_Secondary</damageDef><multiplier>0.66</multiplier></li>
+    </damageMultipliers>
+  </ThingDef>
+  <ThingDef ParentName="SD_SentryBase">
+    <defName>SD_SentryGatling</defName><label>A/G-16 Gatling Sentry</label>
+    <description>An autonomous Gatling Sentry with 600 rounds. Retracts after two minutes or when empty. Cannot be reloaded, repaired or moved. Its gun can hit allies in its line of fire.</description>
+    <graphicData><texPath>Things/Sentries/Gatling/Base</texPath></graphicData>
+    <building><turretGunDef>SD_SentryGatlingGun</turretGunDef></building>
+    <modExtensions><li Class="CombatExtended.NonSnapTurretExtension"><speed>3</speed></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="SD_SentryBase">
+    <defName>SD_SentryAutocannon</defName><label>A/AC-8 Autocannon Sentry</label>
+    <description>An autonomous autocannon with 36 armor-piercing explosive shells, fired in three-shot volleys. Retracts after two minutes or when empty. Cannot be reloaded, repaired or moved. Explosions can harm allies.</description>
+    <graphicData><texPath>Things/Sentries/Autocannon/Base</texPath></graphicData>
+    <statBases><MaxHitPoints>500</MaxHitPoints><Mass>180</Mass><AimingAccuracy>0.8</AimingAccuracy></statBases>
+    <building><turretGunDef>SD_SentryAutocannonGun</turretGunDef></building>
+    <modExtensions><li Class="CombatExtended.NonSnapTurretExtension"><speed>1.5</speed></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="SD_SentryBase">
+    <defName>SD_SentryRocketTurret</defName><label>A/MLS-4X Rocket Sentry</label>
+    <description>An autonomous anti-armor sentry with 32 rockets. Prioritizes large hostiles. Retracts after two minutes or when empty. Cannot be reloaded, repaired or moved. Explosions can harm allies and the sentry.</description>
+    <graphicData><texPath>Things/Sentries/Rocket/Base</texPath></graphicData>
+    <statBases><MaxHitPoints>500</MaxHitPoints><Mass>180</Mass><AimingAccuracy>0.8</AimingAccuracy></statBases>
+    <building><turretGunDef>SD_SentryRocketGun</turretGunDef></building>
+    <modExtensions><li Class="CombatExtended.NonSnapTurretExtension"><speed>2</speed></li></modExtensions>
+  </ThingDef>
+
+  <ThingDef Name="SD_SentryGunBase" ParentName="BaseWeaponTurret" Abstract="True">
+    <thingClass>ThingWithComps</thingClass><destroyOnDrop>true</destroyOnDrop><useHitPoints>false</useHitPoints>
+    <generateAllowChance>0</generateAllowChance><tradeability>None</tradeability><smeltable>false</smeltable>
+    <statBases>
+      <Mass>1</Mass><SightsEfficiency>1</SightsEfficiency><ShotSpread>0.08</ShotSpread><SwayFactor>0.2</SwayFactor>
+      <RangedWeapon_Cooldown>0</RangedWeapon_Cooldown><DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="SD_SentryGunBase">
+    <defName>SD_SentryGatlingGun</defName><label>sealed Gatling Sentry gun</label>
+    <graphicData><texPath>Things/Sentries/Gatling/Head0</texPath></graphicData>
+    <statBases><ShotSpread>0.16</ShotSpread><SwayFactor>0.4</SwayFactor></statBases>
+    <verbs><li Class="CombatExtended.VerbPropertiesCE">
+      <verbClass>SuperDestroyer.Verb_SDSentry</verbClass><defaultProjectile>SD_SentryGatlingBullet</defaultProjectile>
+      <warmupTime>0.25</warmupTime><range>35</range><minRange>0</minRange>
+      <ticksBetweenBurstShots>2</ticksBetweenBurstShots><burstShotCount>600</burstShotCount>
+      <recoilAmount>0.1</recoilAmount><recoilPattern>Mounted</recoilPattern><muzzleFlashScale>0</muzzleFlashScale><ejectsCasings>true</ejectsCasings>
+    </li></verbs>
+  </ThingDef>
+  <ThingDef ParentName="SD_SentryGunBase">
+    <defName>SD_SentryAutocannonGun</defName><label>sealed Autocannon Sentry gun</label>
+    <graphicData><texPath>Things/Sentries/Autocannon/Head0</texPath></graphicData>
+    <statBases><ShotSpread>0.04</ShotSpread></statBases>
+    <verbs><li Class="CombatExtended.VerbPropertiesCE">
+      <verbClass>SuperDestroyer.Verb_SDSentry</verbClass><defaultProjectile>SD_SentryAutocannonShell</defaultProjectile>
+      <warmupTime>0</warmupTime><range>45</range><minRange>0</minRange>
+      <ticksBetweenBurstShots>23</ticksBetweenBurstShots><burstShotCount>3</burstShotCount>
+      <recoilAmount>0.5</recoilAmount><recoilPattern>Mounted</recoilPattern><muzzleFlashScale>0</muzzleFlashScale><ejectsCasings>true</ejectsCasings>
+    </li></verbs>
+  </ThingDef>
+  <ThingDef ParentName="SD_SentryGunBase">
+    <defName>SD_SentryRocketGun</defName><label>sealed Rocket Sentry launcher</label>
+    <graphicData><texPath>Things/Sentries/Rocket/Head0</texPath></graphicData>
+    <statBases><ShotSpread>0.06</ShotSpread></statBases>
+    <verbs><li Class="CombatExtended.VerbPropertiesCE">
+      <verbClass>SuperDestroyer.Verb_SDSentry</verbClass><defaultProjectile>SD_SentryRocket</defaultProjectile>
+      <warmupTime>0</warmupTime><range>50</range><minRange>0</minRange>
+      <ticksBetweenBurstShots>51</ticksBetweenBurstShots><burstShotCount>1</burstShotCount>
+      <recoilAmount>0.1</recoilAmount><recoilPattern>Mounted</recoilPattern><muzzleFlashScale>0</muzzleFlashScale><ejectsCasings>false</ejectsCasings>
+    </li></verbs>
+  </ThingDef>
+  <ThingDef>
+    <defName>SD_SentryDelivery</defName><label>incoming sentry hellpod</label><thingClass>SuperDestroyer.Thing_SDSentryDelivery</thingClass>
+    <category>Ethereal</category><tickerType>Normal</tickerType><altitudeLayer>Projectile</altitudeLayer><drawerType>RealtimeOnly</drawerType>
+    <useHitPoints>false</useHitPoints><selectable>false</selectable><neverMultiSelect>true</neverMultiSelect><drawOffscreen>true</drawOffscreen>
+    <passability>Standable</passability><fillPercent>0</fillPercent><pathCost>0</pathCost>
+  </ThingDef>
+  <ThingDef>
+    <defName>SD_HellpodLid</defName><label>discarded hellpod lid</label><thingClass>SuperDestroyer.Thing_SDHellpodLid</thingClass>
+    <category>Ethereal</category><tickerType>Normal</tickerType><altitudeLayer>Item</altitudeLayer><drawerType>RealtimeOnly</drawerType>
+    <useHitPoints>false</useHitPoints><selectable>false</selectable><neverMultiSelect>true</neverMultiSelect><drawOffscreen>true</drawOffscreen>
+    <passability>Standable</passability><fillPercent>0</fillPercent><pathCost>0</pathCost>
+  </ThingDef>
+</Defs>

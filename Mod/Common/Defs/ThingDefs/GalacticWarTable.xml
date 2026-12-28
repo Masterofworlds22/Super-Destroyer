@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>SD_GalacticWarTable</defName>
+    <label>Galactic War table</label>
+    <description>Plan prepaid Super Destroyer loadouts for up to four colonists. Requires power. Its globe shows this colony's position on the world.</description>
+    <thingClass>SuperDestroyer.Building_SDWarTable</thingClass>
+    <graphicData>
+      <texPath>Things/Building/GalacticWarTable</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(5.442428743,5.442428743)</drawSize>
+      <allowFlip>true</allowFlip>
+      <drawOffsetNorth>(8.1098507987080135e-07,0,0.46412189529958037)</drawOffsetNorth>
+      <drawOffsetEast>(1.9463641916899231e-06,0,0.46412400386078806)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,0.46412595022497971)</drawOffsetSouth>
+      <drawOffsetWest>(-1.9463641916899231e-06,0,0.46412400386078806)</drawOffsetWest>
+    </graphicData>
+    <modExtensions>
+      <li Class="SuperDestroyer.GalacticWarTableArt">
+        <globeRadius>1.65</globeRadius>
+        <projectionGap>-0.25</projectionGap>
+        <socketOffsetNorth>(-1.6219701597416027e-07,0,0.70003226472948532)</socketOffsetNorth>
+        <socketOffsetEast>(1.6219701597416027e-07,0,0.70003242692650125)</socketOffsetEast>
+        <socketOffsetSouth>(0,0,0.70003242692650125)</socketOffsetSouth>
+        <socketOffsetWest>(-1.6219701597416027e-07,0,0.70003242692650125)</socketOffsetWest>
+      </li>
+    </modExtensions>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <altitudeLayer>Building</altitudeLayer>
+    <tickerType>Normal</tickerType>
+    <size>(4,4)</size>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>false</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>4500</WorkToBuild>
+      <Mass>60</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>250</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2101</uiOrder>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,3)</interactionCellOffset>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>400</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="SuperDestroyer.CompProperties_SDConsole" />
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>MicroelectronicsBasics</li>
+    </researchPrerequisites>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/SuperDestroyer.StratagemDef[defName="SD_SupportLAS98"]/role</xpath>
+    <value><role>An ammunition-free laser cannon that projects a sustained beam.</role></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/SuperDestroyer.StratagemDef[defName="SD_SupportLAS98"]/catalogueDetails</xpath>
+    <value><catalogueDetails>Cooling-only heat system; no heat-sink burnout, replacement or sink resupply.</catalogueDetails></value>
+  </Operation>
+</Patch>

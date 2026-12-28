@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="Mass"]/parts</xpath>
+    <match Class="PatchOperationAdd"><xpath>Defs/StatDef[defName="Mass"]/parts</xpath><value><li Class="SuperDestroyer.StatPart_SDSupplyContents"/></value></match>
+    <nomatch Class="PatchOperationAdd"><xpath>Defs/StatDef[defName="Mass"]</xpath><value><parts><li Class="SuperDestroyer.StatPart_SDSupplyContents"/></parts></value></nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="Bulk"]/parts</xpath>
+    <match Class="PatchOperationAdd"><xpath>Defs/StatDef[defName="Bulk"]/parts</xpath><value><li Class="SuperDestroyer.StatPart_SDSupplyContents"/></value></match>
+    <nomatch Class="PatchOperationAdd"><xpath>Defs/StatDef[defName="Bulk"]</xpath><value><parts><li Class="SuperDestroyer.StatPart_SDSupplyContents"/></parts></value></nomatch>
+  </Operation>
+</Patch>

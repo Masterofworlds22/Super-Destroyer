@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Native pressure explosion without fragmentation. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_Eagle500Bomb</defName><label>Eagle 500 kg bomb</label>
+    <thingClass>SuperDestroyer.SDEagle500Bomb</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <graphicData><texPath>Things/Projectile/Bullet_Big</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(0.45,1.8)</drawSize></graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef><damageAmountBase>3000</damageAmountBase><armorPenetrationBase>-1</armorPenetrationBase>
+      <speed>1</speed><flyOverhead>true</flyOverhead><explosionDelay>48</explosionDelay>
+      <explosionRadius>12</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
+      <soundExplode>SD_Eagle500Impact</soundExplode><soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof><screenShakeFactor>2.5</screenShakeFactor>
+    </projectile>
+  </ThingDef>
+</Defs>

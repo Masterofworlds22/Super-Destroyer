@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SupportMLS4X</defName><label>MLS-4X Commando</label><kind>SupportMLS4X</kind>
+    <inclusionCost>1</inclusionCost><category>Support weapons</category>
+    <role>An expendable launcher carrying four laser-guided missiles. Replace the weapon once its tubes are spent.</role>
+    <catalogueDetails>Four missiles per launcher. Keep holding it to guide missiles in flight. No resupply.</catalogueDetails>
+    <code>DLUDR</code><authoredCode>false</authoredCode><iconPath>UI/SupportMLS4X</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

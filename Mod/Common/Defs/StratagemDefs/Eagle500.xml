@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_Bomb500</defName><label>Eagle 500kg Bomb</label><kind>Bomb500</kind>
+    <inclusionCost>850</inclusionCost><category>Eagle</category>
+    <role>A large bomb obliterating almost any target close to impact. Make sure to clear the area.</role>
+    <catalogueDetails>Direct impact destroys the struck target before a delayed explosion.</catalogueDetails>
+    <code>URDDD</code><authoredCode>false</authoredCode><iconPath>UI/Eagle500</iconPath>
+    <cooldownTicks>900</cooldownTicks><callInTicks>120</callInTicks><effectTicks>168</effectTicks><footprintRadius>12</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

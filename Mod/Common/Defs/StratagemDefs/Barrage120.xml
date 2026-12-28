@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_Barrage120</defName>
+    <label>Orbital 120 mm HE Barrage</label>
+    <kind>Barrage120</kind>
+    <inclusionCost>800</inclusionCost>
+    <category>Orbitals</category>
+    <role>A precision artillery salvo over a small area, perfect for taking out concentrated enemy units.</role>
+    <catalogueDetails>Keep friendly units clear throughout the barrage. Fragments travel beyond the blast.</catalogueDetails>
+    <code>RRDLRD</code>
+    <authoredCode>false</authoredCode>
+    <iconPath>UI/Barrage120</iconPath>
+    <cooldownTicks>7200</cooldownTicks>
+    <callInTicks>237</callInTicks>
+    <effectTicks>1140</effectTicks>
+    <footprintRadius>33</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

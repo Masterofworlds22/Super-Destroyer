@@ -1,0 +1,357 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <SoundDef>
+    <defName>SD_PelicanEngine</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <maxSimultaneous>2</maxSimultaneous>
+    <sustain>true</sustain>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <name>NativeEngineMain</name>
+        <onCamera>false</onCamera>
+        <grains>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanEngineMain</clipPath>
+          </li>
+        </grains>
+        <volumeRange>100</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>20~160</distRange>
+        <muteWhenPaused>true</muteWhenPaused>
+        <tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+        <sustainLoop>true</sustainLoop>
+        <sustainIntervalRange>0</sustainIntervalRange>
+        <sustainAttack>0.08</sustainAttack>
+        <sustainRelease>0.2</sustainRelease>
+      </li>
+      <li>
+        <name>NativeEngineDetail</name>
+        <onCamera>false</onCamera>
+        <grains>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanEngineDetail</clipPath>
+          </li>
+        </grains>
+        <volumeRange>100</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>20~160</distRange>
+        <muteWhenPaused>true</muteWhenPaused>
+        <tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+        <sustainLoop>true</sustainLoop>
+        <sustainIntervalRange>0</sustainIntervalRange>
+        <sustainAttack>0.08</sustainAttack>
+        <sustainRelease>0.2</sustainRelease>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_PelicanJets</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <maxSimultaneous>2</maxSimultaneous>
+    <sustain>true</sustain>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <name>NativeJetRandom17</name>
+        <onCamera>false</onCamera>
+        <grains>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA01</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA02</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA03</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA04</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA05</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA06</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA07</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA08</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA09</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA10</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA11</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA12</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA13</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA14</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA15</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA16</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetA17</clipPath>
+          </li>
+        </grains>
+        <volumeRange>100</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>12~100</distRange>
+        <repeatMode>NeverTwice</repeatMode>
+        <muteWhenPaused>true</muteWhenPaused>
+        <tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+        <sustainLoop>false</sustainLoop>
+        <sustainIntervalRange>0</sustainIntervalRange>
+        <sustainAttack>0</sustainAttack>
+        <sustainRelease>0.2</sustainRelease>
+      </li>
+      <li>
+        <name>NativeJetRandom9</name>
+        <onCamera>false</onCamera>
+        <grains>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetB01</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetB02</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetB03</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetB04</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetB05</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetB06</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetB07</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetB08</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanJetB09</clipPath>
+          </li>
+        </grains>
+        <volumeRange>100</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>12~100</distRange>
+        <repeatMode>NeverTwice</repeatMode>
+        <muteWhenPaused>true</muteWhenPaused>
+        <tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+        <sustainLoop>false</sustainLoop>
+        <sustainIntervalRange>0</sustainIntervalRange>
+        <sustainAttack>0</sustainAttack>
+        <sustainRelease>0.2</sustainRelease>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_PelicanLanding</defName>
+    <context>MapOnly</context>
+    <maxVoices>8</maxVoices>
+    <maxSimultaneous>8</maxSimultaneous>
+    <subSounds>
+      <li>
+        <name>CompleteRecordedLanding</name>
+        <onCamera>false</onCamera>
+        <grains>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanLanding</clipPath>
+          </li>
+        </grains>
+        <volumeRange>100</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>12~100</distRange>
+        <muteWhenPaused>true</muteWhenPaused>
+        <tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_PelicanRampOpen</defName>
+    <context>MapOnly</context>
+    <maxVoices>8</maxVoices>
+    <maxSimultaneous>8</maxSimultaneous>
+    <subSounds>
+      <li>
+        <name>CompleteRecordedHatchOpen</name>
+        <onCamera>false</onCamera>
+        <grains>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanRampOpen</clipPath>
+          </li>
+        </grains>
+        <volumeRange>100</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>6~60</distRange>
+        <muteWhenPaused>true</muteWhenPaused>
+        <tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_PelicanTakeoff</defName>
+    <context>MapOnly</context>
+    <maxVoices>8</maxVoices>
+    <maxSimultaneous>8</maxSimultaneous>
+    <subSounds>
+      <li>
+        <name>SelectedRecordedLiftoff</name>
+        <onCamera>false</onCamera>
+        <grains>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/PelicanTakeoffShort</clipPath>
+          </li>
+        </grains>
+        <volumeRange>20</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>12~100</distRange>
+        <muteWhenPaused>true</muteWhenPaused>
+        <tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_DestroyerCreak</defName>
+    <context>MapOnly</context>
+    <maxVoices>1</maxVoices>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <name>PublisherHangarHullFinite</name>
+        <onCamera>false</onCamera>
+        <grains>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull01</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull02</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull03</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull04</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull05</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull06</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull07</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull08</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull09</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull10</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull11</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull12</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull13</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull14</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull15</clipPath>
+          </li>
+          <li Class="SuperDestroyer.AudioGrain_SDTransport">
+            <clipPath>Transport/DestroyerHull16</clipPath>
+          </li>
+        </grains>
+        <volumeRange>100</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>4~70</distRange>
+        <repeatMode>NeverTwice</repeatMode>
+        <muteWhenPaused>true</muteWhenPaused>
+        <tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <!-- Qualified component metadata. EngineVoice owns private sources and applies
+       phase envelopes, positional gain and game-effect preferences itself. -->
+  <SoundDef>
+    <defName>SD_DestroyerMotionStart</defName>
+    <context>MapOnly</context><maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    
+    <subSounds><li><name>DestroyerMotionStart</name><onCamera>true</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDTransport"><clipPath>Transport/DestroyerMotionStart</clipPath></li></grains>
+      <volumeRange>100</volumeRange><pitchRange>1</pitchRange>
+      <muteWhenPaused>true</muteWhenPaused><tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+      
+    </li></subSounds>
+  </SoundDef>
+  <!-- Qualified component metadata. EngineVoice owns private sources and applies
+       phase envelopes, positional gain and game-effect preferences itself. -->
+  <SoundDef>
+    <defName>SD_DestroyerMotionSustain</defName>
+    <context>MapOnly</context><maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustain>true</sustain>
+    <subSounds><li><name>DestroyerMotionSustain</name><onCamera>true</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDTransport"><clipPath>Transport/DestroyerMotionSustain</clipPath></li></grains>
+      <volumeRange>100</volumeRange><pitchRange>1</pitchRange>
+      <muteWhenPaused>true</muteWhenPaused><tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+      <sustainLoop>true</sustainLoop><sustainIntervalRange>0</sustainIntervalRange>
+    </li></subSounds>
+  </SoundDef>
+  <!-- Qualified component metadata. EngineVoice owns private sources and applies
+       phase envelopes, positional gain and game-effect preferences itself. -->
+  <SoundDef>
+    <defName>SD_DestroyerMotionStop</defName>
+    <context>MapOnly</context><maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    
+    <subSounds><li><name>DestroyerMotionStop</name><onCamera>true</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDTransport"><clipPath>Transport/DestroyerMotionStop</clipPath></li></grains>
+      <volumeRange>100</volumeRange><pitchRange>1</pitchRange>
+      <muteWhenPaused>true</muteWhenPaused><tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+      
+    </li></subSounds>
+  </SoundDef>
+  <!-- Qualified component metadata. EngineVoice owns private sources and applies
+       phase envelopes, positional gain and game-effect preferences itself. -->
+  <SoundDef>
+    <defName>SD_DestroyerIdle</defName>
+    <context>MapOnly</context><maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustain>true</sustain>
+    <subSounds><li><name>DestroyerIdle</name><onCamera>true</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDTransport"><clipPath>Transport/DestroyerIdle</clipPath></li></grains>
+      <volumeRange>100</volumeRange><pitchRange>1</pitchRange>
+      <muteWhenPaused>true</muteWhenPaused><tempoAffectedByGameSpeed>false</tempoAffectedByGameSpeed>
+      <sustainLoop>true</sustainLoop><sustainIntervalRange>0</sustainIntervalRange>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_AbsoluteDemocracy</defName>
+    <label>ABSOLUTE DEMOCRACY</label>
+    <kind>AbsoluteDemocracy</kind>
+    <inclusionCost>24000</inclusionCost>
+    <category>Legendary</category>
+    <role>Command four Super Destroyers. Barrages, Eagles and sentries cover the target as four lasers carve Super Earth into the ground. A 500 kg bomb hits your mark. Takes the entire loadout.</role>
+    <catalogueDetails>Click anywhere on the map. Friendly fire and blasts can reach beyond the circle.</catalogueDetails>
+    <code>URDLDURRULDDRUULDRUD</code>
+    <authoredCode>true</authoredCode>
+    <iconPath>UI/Destroyer</iconPath>
+    <cooldownTicks>0</cooldownTicks>
+    <callInTicks>404</callInTicks>
+    <effectTicks>2916</effectTicks>
+    <footprintRadius>44</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>SD_SentryDropIncoming</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip">
+        <clipPath>SuperDestroyer/SentryDropIncoming</clipPath>
+      </li></grains>
+      <volumeRange>45</volumeRange>
+      <pitchRange>1</pitchRange>
+      <distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SentryDropImpact</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip">
+        <clipPath>SuperDestroyer/SentryDropImpact</clipPath>
+      </li></grains>
+      <volumeRange>55</volumeRange>
+      <pitchRange>1</pitchRange>
+      <distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SentryDeploy</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip">
+        <clipPath>SuperDestroyer/SentryDeploy</clipPath>
+      </li></grains>
+      <volumeRange>45</volumeRange>
+      <pitchRange>1</pitchRange>
+      <distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SentryLidEject</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip">
+        <clipPath>SuperDestroyer/SentryLidEject</clipPath>
+      </li></grains>
+      <volumeRange>45</volumeRange>
+      <pitchRange>1</pitchRange>
+      <distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SentryRetract</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip">
+        <clipPath>SuperDestroyer/SentryRetract</clipPath>
+      </li></grains>
+      <volumeRange>45</volumeRange>
+      <pitchRange>1</pitchRange>
+      <distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SentryGatlingSpinUp</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip">
+        <clipPath>SuperDestroyer/SentryGatlingSpinUp</clipPath>
+      </li></grains>
+      <volumeRange>45</volumeRange>
+      <pitchRange>1</pitchRange>
+      <distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SentryGatlingSustain</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <sustain>true</sustain>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip">
+        <clipPath>SuperDestroyer/SentryGatlingSustain</clipPath>
+      </li></grains>
+      <volumeRange>35</volumeRange>
+      <pitchRange>1</pitchRange>
+      <distRange>12~100</distRange>
+      <muteWhenPaused>true</muteWhenPaused>
+      <sustainLoop>true</sustainLoop>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SentryGatlingSpinDown</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip">
+        <clipPath>SuperDestroyer/SentryGatlingSpinDown</clipPath>
+      </li></grains>
+      <volumeRange>45</volumeRange>
+      <pitchRange>1</pitchRange>
+      <distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SentryAutocannonShot</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonShot</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonShot02</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonShot03</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonShot04</clipPath></li></grains>
+      <volumeRange>45</volumeRange>
+      <pitchRange>1</pitchRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+      <distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SentryRocketShot</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot04</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot05</clipPath></li>
+      </grains>
+      <volumeRange>45</volumeRange>
+      <pitchRange>1</pitchRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+      <distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SentryAutocannonImpact</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonImpact</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonImpact02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonImpact03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonImpact04</clipPath></li>
+      </grains>
+      <volumeRange>30</volumeRange>
+      <pitchRange>1</pitchRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+      <distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SentryRocketImpact</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip">
+        <clipPath>SuperDestroyer/SentryRocketImpact</clipPath>
+      </li></grains>
+      <volumeRange>40</volumeRange>
+      <pitchRange>1</pitchRange>
+      <distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SentryPodLaunch</defName>
+    <context>MapOnly</context><maxVoices>12</maxVoices><maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryPodLaunch</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryPodLaunch02</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryPodLaunch03</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryPodLaunch04</clipPath></li></grains>
+      <volumeRange>55</volumeRange><pitchRange>1</pitchRange><repeatMode>NeverLastHalf</repeatMode><distRange>25~250</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SentryGatlingDeploy</defName>
+    <context>MapOnly</context><maxVoices>12</maxVoices><maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryGatlingDeploy</clipPath></li></grains>
+      <volumeRange>45</volumeRange><pitchRange>1</pitchRange><distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

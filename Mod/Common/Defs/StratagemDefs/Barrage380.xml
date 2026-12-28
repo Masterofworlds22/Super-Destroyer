@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_Barrage380</defName>
+    <label>Orbital 380 mm HE Barrage</label>
+    <kind>Barrage380</kind>
+    <inclusionCost>1100</inclusionCost>
+    <category>Orbitals</category>
+    <role>A prolonged barrage, wreaking extended destruction over a large area. Communication with teammates is advised.</role>
+    <catalogueDetails>Keep friendly units clear throughout the barrage. Fragments travel beyond the blast.</catalogueDetails>
+    <code>RDUULDD</code>
+    <authoredCode>false</authoredCode>
+    <iconPath>UI/Barrage380</iconPath>
+    <cooldownTicks>9000</cooldownTicks>
+    <callInTicks>263</callInTicks>
+    <effectTicks>1980</effectTicks>
+    <footprintRadius>44</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

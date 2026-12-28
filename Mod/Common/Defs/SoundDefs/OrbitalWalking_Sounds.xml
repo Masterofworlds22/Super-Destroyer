@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>SD_OrbitalWalkingIncoming</defName>
+    <context>MapOnly</context><maxVoices>16</maxVoices><maxSimultaneous>16</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera><muteWhenPaused>true</muteWhenPaused>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380IncomingG2_01</clipPath></li></grains>
+      <volumeRange>15</volumeRange><pitchRange>1</pitchRange><distRange>25~250</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <!-- Walking shares the exact current native380 incoming/impact event chain. Reuse its complete recorded media; new runtime mix requires separate validation. -->
+  <SoundDef>
+    <defName>SD_OrbitalWalkingImpact</defName>
+    <context>MapOnly</context><maxVoices>16</maxVoices><maxSimultaneous>16</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera><muteWhenPaused>true</muteWhenPaused>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact04</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact05</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact06</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact07</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact08</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact09</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact10</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact11</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact12</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact13</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact14</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact15</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact16</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact17</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital380Impact18</clipPath></li>
+      </grains>
+      <volumeRange>50</volumeRange><pitchRange>1</pitchRange><distRange>25~250</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Isolated CE-only prototype. Physics and impact sound follow real collision. -->
+  <ThingDef ParentName="SD_ProjectileBase">
+    <defName>SD_380Shell</defName>
+    <label>Super Destroyer 380 mm shell</label>
+    <thingClass>SuperDestroyer.SD380Shell</thingClass>
+    <drawOffscreen>true</drawOffscreen>
+    <seeThroughFog>true</seeThroughFog>
+    <graphicData><drawSize>(0.6,1.8)</drawSize></graphicData>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>1000</damageAmountBase>
+      <armorPenetrationBlunt>400</armorPenetrationBlunt>
+      <armorPenetrationSharp>0</armorPenetrationSharp>
+      <speed>100</speed>
+      <flyOverhead>true</flyOverhead>
+      <explosionRadius>8</explosionRadius>
+      <explosionDamageFalloff>true</explosionDamageFalloff>
+      <explosionFalloffCurve><points>
+        <li>(0,1)</li><li>(3,1)</li><li>(5,0.65)</li><li>(8,0.25)</li>
+      </points></explosionFalloffCurve>
+      <!-- Replaces the native vanilla boom; never dispatch an extra scripted boom. -->
+      <soundExplode>SD_Orbital380Impact</soundExplode>
+      <screenShakeFactor>2</screenShakeFactor>
+    </projectile>
+    <comps><li Class="CombatExtended.CompProperties_Fragments"><fragments>
+      <SD_BarrageFragment_Large>40</SD_BarrageFragment_Large><SD_BarrageFragment_Small>80</SD_BarrageFragment_Small>
+    </fragments></li></comps>
+  </ThingDef>
+</Defs>

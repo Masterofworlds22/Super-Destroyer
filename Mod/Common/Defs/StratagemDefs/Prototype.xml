@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_Activate</defName>
+    <label>Call in Super Destroyer</label>
+    <kind>Activate</kind>
+    <role>Call your contracted Super Destroyer into orbit.</role>
+    <catalogueDetails>Service time begins when the ship is operational.</catalogueDetails>
+    <code>UDLRUD</code>
+    <authoredCode>true</authoredCode>
+    <iconPath>UI/Destroyer</iconPath>
+    <callInTicks>300</callInTicks>
+    <effectTicks>1</effectTicks>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_Precision</defName>
+    <label>Orbital Precision Strike</label>
+    <kind>Precision</kind>
+    <inclusionCost>400</inclusionCost>
+    <category>Orbitals</category>
+    <role>A single precise shot from the Destroyer's 'ATLAS' cannon.</role>
+    <catalogueDetails>Keep friendly units clear of the blast and fragments.</catalogueDetails>
+    <code>RRU</code>
+    <authoredCode>false</authoredCode>
+    <iconPath>UI/Precision</iconPath>
+    <cooldownTicks>3600</cooldownTicks>
+    <callInTicks>180</callInTicks>
+    <effectTicks>1</effectTicks>
+    <footprintRadius>7</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_Gatling</defName>
+    <label>Orbital Gatling Barrage</label>
+    <kind>Gatling</kind>
+    <inclusionCost>600</inclusionCost>
+    <category>Orbitals</category>
+    <role>A barrage of high explosive rounds, fired from the Destroyer's high speed rotary autocannons.</role>
+    <catalogueDetails>Sustained fire over the marked area. Keep friendly units clear.</catalogueDetails>
+    <code>RDLUU</code>
+    <authoredCode>false</authoredCode>
+    <iconPath>UI/Gatling</iconPath>
+    <cooldownTicks>4500</cooldownTicks>
+    <callInTicks>180</callInTicks>
+    <effectTicks>1200</effectTicks>
+    <footprintRadius>11.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_Laser</defName>
+    <label>Orbital Laser</label>
+    <kind>Laser</kind>
+    <inclusionCost>1800</inclusionCost>
+    <category>Orbitals</category>
+    <role>The Destroyer's laser cannon sweeps the designated area, burning through targets within its effective radius.</role>
+    <catalogueDetails>Tracks targets and leaves burning ground.</catalogueDetails>
+    <code>RDURD</code>
+    <authoredCode>false</authoredCode>
+    <iconPath>UI/Laser</iconPath>
+    <cooldownTicks>7200</cooldownTicks>
+    <callInTicks>180</callInTicks>
+    <effectTicks>1800</effectTicks>
+    <footprintRadius>25</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_Strafe</defName>
+    <label>Eagle Strafing Run</label>
+    <kind>Strafe</kind>
+    <inclusionCost>450</inclusionCost>
+    <category>Eagle</category>
+    <role>A strafing run of the battlefield to clear small targets, delivered almost instantly.</role>
+    <catalogueDetails>Keep friendly units clear of the marked strike line.</catalogueDetails>
+    <code>URR</code>
+    <authoredCode>false</authoredCode>
+    <iconPath>UI/Strafe</iconPath>
+    <cooldownTicks>660</cooldownTicks>
+    <callInTicks>120</callInTicks>
+    <effectTicks>72</effectTicks>
+    <footprintRadius>3</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SentryGatling</defName>
+    <label>A/G-16 Gatling Sentry</label>
+    <kind>SentryGatling</kind>
+    <inclusionCost>450</inclusionCost>
+    <category>Sentries</category>
+    <role>An automated turret with an extremely high rate of fire. Caution: does not check if friendly units are in line of fire.</role>
+    <catalogueDetails>600 rounds. Retracts after two minutes or when empty.</catalogueDetails>
+    <code>DURL</code>
+    <authoredCode>false</authoredCode>
+    <iconPath>UI/SentryGatling</iconPath>
+    <cooldownTicks>9000</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SentryAutocannon</defName>
+    <label>A/AC-8 Autocannon Sentry</label>
+    <kind>SentryAutocannon</kind>
+    <inclusionCost>700</inclusionCost>
+    <category>Sentries</category>
+    <role>An automated cannon turret firing anti-tank ammunition over long ranges. Sacrifices agility for range and power.</role>
+    <catalogueDetails>36 shells. Retracts after two minutes or when empty.</catalogueDetails>
+    <code>DURULU</code>
+    <authoredCode>false</authoredCode>
+    <iconPath>UI/SentryAutocannon</iconPath>
+    <cooldownTicks>10800</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SentryRocket</defName>
+    <label>A/MLS-4X Rocket Sentry</label>
+    <kind>SentryRocket</kind>
+    <inclusionCost>1250</inclusionCost>
+    <category>Sentries</category>
+    <role>A powerfully automated turret, effective against armored targets. The turret will primarily aim at larger enemies.</role>
+    <catalogueDetails>32 rockets. Small blast; no fragments. Retracts after two minutes or when empty.</catalogueDetails>
+    <code>DURRL</code>
+    <authoredCode>false</authoredCode>
+    <iconPath>UI/SentryRocket</iconPath>
+    <cooldownTicks>10800</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SupportMG43</defName><label>MG-43 Machine Gun</label><kind>SupportMG43</kind>
+    <inclusionCost>1185</inclusionCost><category>Support weapons</category>
+    <role>A powerful machine gun whose heavy recoil trades accuracy for sustained fire.</role>
+    <catalogueDetails>175 rounds loaded; one resupply provides 525 spare rounds.</catalogueDetails>
+    <code>DLDUR</code><authoredCode>false</authoredCode><iconPath>UI/SupportMG43</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_Resupply</defName><label>Resupply</label><kind>Resupply</kind>
+    <inclusionCost>0</inclusionCost><category>Included support</category>
+    <role>A supply case containing ammunition for the support weapons in this contract.</role>
+    <catalogueDetails>Collected supplies enter inventory; weapons must still be reloaded.</catalogueDetails>
+    <code>DDUR</code><authoredCode>false</authoredCode><iconPath>UI/Resupply</iconPath>
+    <cooldownTicks>0</cooldownTicks><callInTicks>252</callInTicks><effectTicks>60</effectTicks><footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

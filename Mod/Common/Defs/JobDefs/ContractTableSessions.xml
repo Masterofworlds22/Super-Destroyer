@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>SD_UseContractStation</defName>
+    <driverClass>SuperDestroyer.JobDriver_SDContractStation</driverClass>
+    <reportString>choosing a Super Destroyer loadout.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+    <alwaysShowWeapon>false</alwaysShowWeapon>
+  </JobDef>
+</Defs>

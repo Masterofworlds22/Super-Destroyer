@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef>
+    <defName>SDPC_PhysicalPelican</defName>
+    <label>Pelican pickup</label>
+    <uiIconPath>UI/Extraction</uiIconPath>
+    <description>A four-seat transport aircraft. Board at the rear ramp, then launch with the squad.</description>
+    <thingClass>SuperDestroyer.PelicanConcept.Thing_ConceptPelican</thingClass>
+    <category>Building</category><tickerType>Normal</tickerType>
+    <altitudeLayer>Building</altitudeLayer><drawerType>RealtimeOnly</drawerType>
+    <useHitPoints>false</useHitPoints><selectable>true</selectable><neverMultiSelect>true</neverMultiSelect>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <hasCustomRectForSelector>true</hasCustomRectForSelector>
+    <rotatable>false</rotatable><size>(1,1)</size><passability>Standable</passability><fillPercent>0</fillPercent><pathCost>0</pathCost>
+    <graphicData><graphicClass>Graphic_Single</graphicClass><texPath>Effects/Beam</texPath><drawSize>(9,3)</drawSize></graphicData>
+    <building><claimable>false</claimable><repairable>false</repairable><deconstructible>false</deconstructible><canBeDamagedByAttacks>false</canBeDamagedByAttacks></building>
+    <comps>
+      <li Class="SuperDestroyer.PelicanConcept.CompProperties_ConceptPelicanTransporter" />
+    </comps>
+  </ThingDef>
+  <JobDef>
+    <defName>SDPC_BoardPelican</defName>
+    <driverClass>SuperDestroyer.PelicanConcept.JobDriver_ConceptBoardPelican</driverClass>
+    <reportString>Boarding the Pelican.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>SDPC_CarryToPelican</defName>
+    <driverClass>SuperDestroyer.PelicanConcept.JobDriver_ConceptCarryToPelican</driverClass>
+    <reportString>Carrying a passenger to the Pelican.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+</Defs>

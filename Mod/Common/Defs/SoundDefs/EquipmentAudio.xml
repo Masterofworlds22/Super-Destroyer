@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>SD_EquipmentExtend</defName>
+    <context>MapOnly</context><maxVoices>12</maxVoices><maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li><onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/EquipmentExtend01</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/EquipmentExtend02</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/EquipmentExtend03</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/EquipmentExtend04</clipPath></li></grains>
+      <volumeRange>55</volumeRange><pitchRange>1</pitchRange><repeatMode>NeverLastHalf</repeatMode><distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_EquipmentRetract</defName>
+    <context>MapOnly</context><maxVoices>12</maxVoices><maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li><onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/EquipmentRetract01</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/EquipmentRetract02</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/EquipmentRetract03</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/EquipmentRetract04</clipPath></li></grains>
+      <volumeRange>55</volumeRange><pitchRange>1</pitchRange><repeatMode>NeverLastHalf</repeatMode><distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_ResupplyExtend</defName>
+    <context>MapOnly</context><maxVoices>12</maxVoices><maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li><onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/ResupplyExtend01</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/ResupplyExtend02</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/ResupplyExtend03</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/ResupplyExtend04</clipPath></li></grains>
+      <volumeRange>55</volumeRange><pitchRange>1</pitchRange><repeatMode>NeverLastHalf</repeatMode><distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_ResupplyRetract</defName>
+    <context>MapOnly</context><maxVoices>12</maxVoices><maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li><onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/ResupplyRetract01</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/ResupplyRetract02</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/ResupplyRetract03</clipPath></li><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>Equipment/ResupplyRetract04</clipPath></li></grains>
+      <volumeRange>55</volumeRange><pitchRange>1</pitchRange><repeatMode>NeverLastHalf</repeatMode><distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

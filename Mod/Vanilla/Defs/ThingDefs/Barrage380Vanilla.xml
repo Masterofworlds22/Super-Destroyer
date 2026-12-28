@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Native Bomb pressure/falloff/penetration. Barrage shells emit no fragments.
+       The retained fragment Defs support Eagle payloads and older live saves. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_380Shell</defName><label>Super Destroyer 380 mm shell</label>
+    <thingClass>SuperDestroyer.SD380Shell</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <graphicData><texPath>Things/Projectile/Bullet_Big</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(0.6,1.8)</drawSize></graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef><damageAmountBase>1000</damageAmountBase><armorPenetrationBase>-1</armorPenetrationBase>
+      <speed>100</speed><flyOverhead>true</flyOverhead><explosionRadius>8</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
+      <soundExplode>SD_Orbital380Impact</soundExplode><soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof><screenShakeFactor>2</screenShakeFactor>
+    </projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_BarrageFragment_Large</defName><label>large fragment</label><thingClass>SuperDestroyer.SDBarrageFragment</thingClass>
+    <graphicData><texPath>Things/Projectile/Bullet_Big</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.3</drawSize></graphicData>
+    <projectile><damageDef>Bullet</damageDef><damageAmountBase>34</damageAmountBase><armorPenetrationBase>-1</armorPenetrationBase><speed>60</speed></projectile>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_BarrageFragment_Small</defName><label>small fragment</label><thingClass>SuperDestroyer.SDBarrageFragment</thingClass>
+    <graphicData><texPath>Things/Projectile/Bullet_Small</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>0.2</drawSize></graphicData>
+    <projectile><damageDef>Bullet</damageDef><damageAmountBase>12</damageAmountBase><armorPenetrationBase>-1</armorPenetrationBase><speed>40</speed></projectile>
+  </ThingDef>
+</Defs>

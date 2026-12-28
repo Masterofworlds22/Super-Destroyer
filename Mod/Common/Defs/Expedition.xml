@@ -1,0 +1,16 @@
+<Defs>
+  <WorldObjectDef>
+    <defName>SD_ConceptExpedition</defName>
+    <label>Super Destroyer expedition</label>
+    <description>A squad expedition aboard its Super Destroyer. Passengers deploy in Hellpods.</description>
+    <worldObjectClass>SuperDestroyer.PelicanConcept.ExpeditionFlight</worldObjectClass>
+    <texture>Effects/DestroyerEast</texture>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>Effects/DestroyerEast</expandingIconTexture>
+    <expandingIconPriority>90</expandingIconPriority>
+    <expandingIconDrawSize>1.85</expandingIconDrawSize>
+    <expandMore>true</expandMore>
+    <validLaunchTarget>false</validLaunchTarget>
+  </WorldObjectDef>
+</Defs>
