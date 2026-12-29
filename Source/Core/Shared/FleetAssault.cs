@@ -29,7 +29,13 @@ namespace SuperDestroyer
         internal static void DrawIcon(Rect area, Texture destroyer, Color tint)
         {
             Rect r = SDStratagemButton.FrameRect(area);
+            if (r.width <= 0f || r.height <= 0f) return;
+            // The rotated texture has opaque corners. Keep its background inside
+            // the visible square, including during a partially clipped phase sweep.
+            Rect clip = SDStratagemButton.PixelAlignedFrameRect(r);
+            r.position -= clip.position;
             Color color = GUI.color;
+            GUI.BeginClip(clip);
             Matrix4x4 matrix = GUI.matrix;
             try
             {
@@ -47,7 +53,7 @@ namespace SuperDestroyer
                     GUI.matrix = matrix;
                 }
             }
-            finally { GUI.matrix = matrix; GUI.color = color; }
+            finally { GUI.matrix = matrix; GUI.color = color; GUI.EndClip(); }
         }
 
         internal static void MouseIcon(LocalTargetInfo _)
