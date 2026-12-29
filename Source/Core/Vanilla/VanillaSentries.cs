@@ -145,7 +145,7 @@ namespace SuperDestroyer
             Scribe_Values.Look(ref state, "sdSentryState"); Scribe_Values.Look(ref terminalReason, "sdSentryTerminalReason");
             Scribe_Values.Look(ref lastEmissionSource, "sdSentryLastSource");
             Scribe_Values.Look(ref spinFraction, "sdSentrySpin");
-            if (kind == StratagemKind.SentryGatling) ExposeGatlingHeat();
+            if (SentrySupport.IsMachineGun(kind)) ExposeGatlingHeat();
             Scribe_Values.Look(ref rotorAngle, "sdSentryRotorAngle");
             Scribe_Values.Look(ref spinUpAnnounced, "sdSentrySpinUpAnnounced");
             Scribe_Values.Look(ref spinDownAnnounced, "sdSentrySpinDownAnnounced");
@@ -321,8 +321,7 @@ namespace SuperDestroyer
             Verb_SDSentry verb = AttackVerb as Verb_SDSentry;
             if (kind == StratagemKind.SentryRocket && !RocketReadyToFire)
             { burstWarmupTicksLeft = 1; return; }
-            int period = SentrySupport.CycleTicks(kind);
-            if (period > 0 && verb != null && verb.volleyStartTick >= 0 && SDService.Tick < verb.volleyStartTick + period)
+            if (verb != null && verb.Recovering(kind, lastEmissionTick))
             { burstWarmupTicksLeft = 1; return; }
             // Acquire the largest currently legal body at the start of a new
             // rocket volley, rather than locking it early during the recovery.
@@ -352,7 +351,7 @@ namespace SuperDestroyer
             if (ammo <= 0) throw new InvalidOperationException("Sentry emitted a round after its sealed supply was depleted.");
             if (kind == StratagemKind.SentryRocket && !RocketReadyToFire)
                 throw new InvalidOperationException("Rocket Sentry emitted before its loaded magazine or firing clock was ready.");
-            if (kind == StratagemKind.SentryGatling) HeatBarrels();
+            if (SentrySupport.IsMachineGun(kind)) HeatBarrels();
             ammo--; emittedShots++; lastEmissionTick = SDService.Tick;
             if (kind == StratagemKind.SentryRocket)
             {
@@ -379,6 +378,8 @@ namespace SuperDestroyer
             {
                 StartGatlingAudio();
             }
+            else if (kind == StratagemKind.SentryMachineGun)
+                SentrySupport.Cue("SD_SentryMachineGunShot", Map, source);
             else if (kind == StratagemKind.SentryAutocannon)
             {
                 using (VanillaBarrageAudio.EnterSentryShot(this, projectile?.thingIDNumber ?? -1, emittedShots - 1))

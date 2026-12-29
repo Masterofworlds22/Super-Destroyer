@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>SD_SentryMachineGunShot</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryMachineGunShotA</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryMachineGunShotB</clipPath></li>
+      </grains>
+      <volumeRange>21~24</volumeRange>
+      <pitchRange>0.96~1.04</pitchRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+      <distRange>10~80</distRange>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

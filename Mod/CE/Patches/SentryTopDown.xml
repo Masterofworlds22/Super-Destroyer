@@ -66,4 +66,17 @@
       </topDown>
     </value>
   </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName='SD_SentryMachineGun']/modExtensions/li[@Class='SuperDestroyer.SentryArtExtension']</xpath>
+    <value>
+      <topDownPath>Things/Sentries/TopDown/MachineGun</topDownPath>
+      <topDownDrawSize>1.62</topDownDrawSize>
+      <topDown>
+        <heading>0</heading>
+        <pivot>(0.5,0.671875)</pivot>
+        <muzzles><li>(0.5,0.09765625)</li></muzzles>
+        <headOffset>(0,-0.0724464118)</headOffset>
+      </topDown>
+    </value>
+  </Operation>
 </Patch>

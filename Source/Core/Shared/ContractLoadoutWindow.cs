@@ -114,14 +114,14 @@ namespace SuperDestroyer
         {
             if (kind == StratagemKind.AbsoluteDemocracy) return SDLoadoutCategory.Legendary;
             if (EquipmentCatalogue.IsWeapon(kind)) return SDLoadoutCategory.Supply;
-            if (kind == StratagemKind.SentryGatling || kind == StratagemKind.SentryAutocannon || kind == StratagemKind.SentryRocket) return SDLoadoutCategory.Defensive;
+            if (SentrySupport.IsSentry(kind)) return SDLoadoutCategory.Defensive;
             return SDLoadoutCategory.Offensive;
         }
 
         public static IReadOnlyList<StratagemKind> EligibleKinds(SDLoadoutCategory category)
             => SDService.CatalogueKinds.Where(k => CategoryFor(k) == category)
                 .OrderBy(k => category == SDLoadoutCategory.Offensive && EagleService.IsEagle(k) ? 1 : 0)
-                .ThenBy(k => k == StratagemKind.Barrage120 ? 10 : (int)k).ToList().AsReadOnly();
+                .ThenBy(k => k == StratagemKind.SentryMachineGun ? -1 : k == StratagemKind.Barrage120 ? 10 : (int)k).ToList().AsReadOnly();
         public static IReadOnlyList<StratagemKind> AllEligibleKinds => Enum.GetValues(typeof(SDLoadoutCategory)).Cast<SDLoadoutCategory>().SelectMany(EligibleKinds).ToList().AsReadOnly();
 
         public bool FocusColumn(int column)

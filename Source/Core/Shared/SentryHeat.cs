@@ -44,7 +44,8 @@ namespace SuperDestroyer
         {
             // Called before lastEmissionTick moves. At 24 rounds/s this
             // reaches full glow in roughly 2.2 seconds of sustained fire.
-            gatlingHeatAtShot = Mathf.Min(1f, GatlingHeat + .035f);
+            float perShot = kind == StratagemKind.SentryMachineGun ? .058f : .035f;
+            gatlingHeatAtShot = Mathf.Min(1f, GatlingHeat + perShot);
         }
 
         void GatlingSpinDown()
@@ -72,6 +73,18 @@ namespace SuperDestroyer
     {
         static void DrawRotor(Building_SDSentry sentry)
         {
+            if (sentry.kind == StratagemKind.SentryMachineGun)
+            {
+                // The single barrel is fixed. Only the exposed tube retains heat.
+                float warmth = sentry.GatlingHeat;
+                if (warmth <= .09f || !sentry.IsOperational || !UsesTopDown(sentry)) return;
+                Vector3 axis = Vector3.forward.RotatedBy(sentry.AimAngle);
+                Vector3 tip = VisibleMuzzle(sentry, axis).WithY(AltitudeLayer.Building.AltitudeFor() + .052f);
+                float scale = HeadSizeFor(sentry);
+                EagleBlastRenderer.HotBarrel(tip - axis * (.31f * scale), tip, .037f * scale, warmth, .83f);
+                EagleBlastRenderer.HotTip(tip, warmth * .76f);
+                return;
+            }
             if (sentry.kind != StratagemKind.SentryGatling) return;
             float heat = sentry.GatlingHeat;
             if (sentry.GatlingVentTick >= 0)
@@ -119,7 +132,7 @@ namespace SuperDestroyer
         {
             if (sentry.SentryStunned) return;
             int age = SDService.Tick - sentry.lastEmissionTick;
-            if (sentry.kind == StratagemKind.SentryGatling)
+            if (SentrySupport.IsMachineGun(sentry.kind))
             {
                 if (age >= 0 && age < 3) EagleBlastRenderer.SentryMuzzle(sentry, age);
                 return;

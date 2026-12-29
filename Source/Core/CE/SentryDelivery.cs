@@ -22,19 +22,6 @@ namespace SuperDestroyer
         public static IReadOnlyList<SentryEmission> Emissions => emissions;
         public static event Action<Building_SDSentry, SentryEmission> ShotEmitted;
         public static int DeliveryImpacts, DeliveryFailures, Deployments, CrushedThings;
-        public static bool IsSentry(StratagemKind kind) => kind == StratagemKind.SentryGatling
-            || kind == StratagemKind.SentryAutocannon || kind == StratagemKind.SentryRocket;
-        public static int Capacity(StratagemKind kind) => kind == StratagemKind.SentryGatling ? 600
-            : kind == StratagemKind.SentryAutocannon ? 36 : kind == StratagemKind.SentryRocket ? 32 : 0;
-        public static int CycleTicks(StratagemKind kind) => kind == StratagemKind.SentryAutocannon ? 120
-            : kind == StratagemKind.SentryRocket ? RocketShotTicks : 0;
-        public static float TurnSpeed(StratagemKind kind) => kind == StratagemKind.SentryGatling ? 3f
-            : kind == StratagemKind.SentryAutocannon ? 1.5f : 2f;
-        public static string ShortName(StratagemKind kind) => kind == StratagemKind.SentryGatling ? "Gatling"
-            : kind == StratagemKind.SentryAutocannon ? "Autocannon" : "Rocket";
-        public static string DefName(StratagemKind kind) => kind == StratagemKind.SentryRocket ? "SD_SentryRocketTurret" : "SD_Sentry" + ShortName(kind);
-        public static StratagemKind KindForDef(string defName) => defName == "SD_SentryAutocannon" ? StratagemKind.SentryAutocannon
-            : defName == "SD_SentryRocketTurret" ? StratagemKind.SentryRocket : StratagemKind.SentryGatling;
         public static CellRect Footprint(IntVec3 anchor) => GenAdj.OccupiedRect(anchor, Rot4.North, new IntVec2(1, 1));
         public static Vector3 Center(IntVec3 anchor)
         {

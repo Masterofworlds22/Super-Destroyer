@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SentryMachineGun</defName>
+    <label>A/MG-43 Machine Gun Sentry</label>
+    <kind>SentryMachineGun</kind>
+    <inclusionCost>300</inclusionCost>
+    <category>Sentries</category>
+    <role>Fires short, aimed bursts at hostiles. Keep clear of its line of fire.</role>
+    <catalogueDetails>600 rounds. Retracts after two minutes or when empty.</catalogueDetails>
+    <code>DURRU</code>
+    <authoredCode>false</authoredCode>
+    <iconPath>UI/SentryMachineGun</iconPath>
+    <cooldownTicks>4500</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

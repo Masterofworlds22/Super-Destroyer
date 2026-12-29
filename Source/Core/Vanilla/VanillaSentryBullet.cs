@@ -100,7 +100,7 @@ namespace SuperDestroyer
         }
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
-            if (sentryKind == StratagemKind.SentryGatling && !blockedByShield)
+            if (SentrySupport.IsMachineGun(sentryKind) && !blockedByShield)
             {
                 // Free intercepts happen before the projectile updates Position.
                 // Use the actual obstacle instead of the shot's destination.

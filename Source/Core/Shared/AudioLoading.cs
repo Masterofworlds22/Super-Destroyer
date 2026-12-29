@@ -92,6 +92,7 @@ namespace SuperDestroyer
             "SentryPodLaunch", "SentryPodLaunch02", "SentryPodLaunch03", "SentryPodLaunch04", "HellpodFlight",
             "SentryDropIncoming", "SentryDropImpact", "SentryDeploy", "SentryGatlingDeploy", "SentryRetract",
             "SentryGatlingSpinUp", "SentryGatlingSustain", "SentryGatlingSpinDown",
+            "SentryMachineGunShotA", "SentryMachineGunShotB",
             "SentryAutocannonShot", "SentryAutocannonShot02", "SentryAutocannonShot03", "SentryAutocannonShot04",
             "SentryRocketShot", "SentryRocketShot02", "SentryRocketShot03", "SentryRocketShot04", "SentryRocketShot05",
             "SentryAutocannonImpact", "SentryAutocannonImpact02", "SentryAutocannonImpact03", "SentryAutocannonImpact04",

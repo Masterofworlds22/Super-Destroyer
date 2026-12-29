@@ -1,0 +1,62 @@
+using RimWorld;
+using Verse;
+
+namespace SuperDestroyer
+{
+    public sealed partial class Verb_SDSentry
+    {
+        internal bool Recovering(StratagemKind kind, int lastShot)
+        {
+            int cycle = SentrySupport.CycleTicks(kind);
+            if (cycle <= 0 || volleyStartTick < 0) return false;
+            if (SDService.Tick < volleyStartTick + cycle) return true;
+            // A held burst may finish late after smoke, EMP or traverse. Keep
+            // the gap after its last shot instead of immediately firing again.
+            if (kind != StratagemKind.SentryMachineGun) return false;
+            int gap = cycle - (verbProps.burstShotCount - 1) * verbProps.ticksBetweenBurstShots;
+            return SDService.Tick < lastShot + gap;
+        }
+
+        // An absent pawn also fails the smoke visibility test. Drop it before
+        // entering the smoke hold, which is meant for live obscured targets.
+        // Preserve the volley clock so reacquiring cannot bypass recovery.
+        bool ResolveMachineGunBurst()
+        {
+            if (Sentry?.kind != StratagemKind.SentryMachineGun) return false;
+            if (state != VerbState.Bursting || volleyShots <= 0 || !Sentry.IsOperational) return true;
+            var t = currentTarget.Thing;
+            if (t != null && t.Spawned && t.Map == Sentry.Map && t.HostileTo(Sentry)
+                && !(t is Pawn pawn && (pawn.Downed || pawn.Dead)))
+            {
+                if (SmokeBlocked) return false;
+                if (Sentry.CanContinueTarget(t)) { RememberAim(currentTarget); return true; }
+            }
+            Reset();
+            Sentry.SetBurstTarget(LocalTargetInfo.Invalid);
+            return true;
+        }
+    }
+
+    public static partial class SentrySupport
+    {
+        internal static bool IsMachineGun(StratagemKind? kind) =>
+            kind == StratagemKind.SentryMachineGun || kind == StratagemKind.SentryGatling;
+
+        public static bool IsSentry(StratagemKind kind) => IsMachineGun(kind)
+            || kind == StratagemKind.SentryAutocannon || kind == StratagemKind.SentryRocket;
+        public static int Capacity(StratagemKind kind) => IsMachineGun(kind) ? 600
+            : kind == StratagemKind.SentryAutocannon ? 36 : kind == StratagemKind.SentryRocket ? 32 : 0;
+        public static int CycleTicks(StratagemKind kind) => kind == StratagemKind.SentryMachineGun ? 60
+            : kind == StratagemKind.SentryAutocannon ? 120
+            : kind == StratagemKind.SentryRocket ? RocketShotTicks : 0;
+        public static float TurnSpeed(StratagemKind kind) => IsMachineGun(kind) ? 3f
+            : kind == StratagemKind.SentryAutocannon ? 1.5f : 2f;
+        public static string ShortName(StratagemKind kind) => kind == StratagemKind.SentryMachineGun ? "MachineGun"
+            : kind == StratagemKind.SentryGatling ? "Gatling"
+            : kind == StratagemKind.SentryAutocannon ? "Autocannon" : "Rocket";
+        public static string DefName(StratagemKind kind) => kind == StratagemKind.SentryRocket ? "SD_SentryRocketTurret" : "SD_Sentry" + ShortName(kind);
+        public static StratagemKind KindForDef(string defName) => defName == "SD_SentryMachineGun" ? StratagemKind.SentryMachineGun
+            : defName == "SD_SentryAutocannon" ? StratagemKind.SentryAutocannon
+            : defName == "SD_SentryRocketTurret" ? StratagemKind.SentryRocket : StratagemKind.SentryGatling;
+    }
+}

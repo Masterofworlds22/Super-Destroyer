@@ -7,7 +7,7 @@ namespace SuperDestroyer
 {
     // Native Verb_Shoot retains its shot report, LOS, miss and cover solution.
     // This owner supplies only the sealed continuous engagement's saved clocks.
-    public sealed class Verb_SDSentry : Verb_Shoot
+    public sealed partial class Verb_SDSentry : Verb_Shoot
     {
         public const int GatlingConfirmationTicks = 12, AutocannonConfirmationTicks = 18;
         public const int ACGapFirst = 22, ACGapSecond = 23;
@@ -25,6 +25,7 @@ namespace SuperDestroyer
             || firingAtLastCell && lastAimCell.InBounds(Sentry.Map));
         bool SmokeBlocked => Sentry != null && currentTarget.IsValid && !SentrySmokeVisibility.CanTrack(Sentry, currentTarget);
         protected override int ShotsPerBurst => Sentry?.kind == StratagemKind.SentryRocket ? 1
+            : Sentry?.kind == StratagemKind.SentryMachineGun ? verbProps.burstShotCount
             : Sentry?.kind == StratagemKind.SentryAutocannon ? 3 : Math.Max(1, Sentry?.AmmoRemaining ?? 1);
         public override bool Available() => Sentry?.IsOperational == true && !Sentry.SentryStunned && base.Available();
         public override void ExposeData()
@@ -50,6 +51,7 @@ namespace SuperDestroyer
         { if (!target.IsValid) return; lastAimCell = target.Cell; if (target.HasThing) engagementTargetId = target.Thing.thingIDNumber; }
         internal void ResolveBurstTarget()
         {
+            if (ResolveMachineGunBurst()) return;
             if (Sentry?.kind == StratagemKind.SentryRocket)
             {
                 if (!Sentry.IsOperational || state != VerbState.Bursting || Sentry.CanContinueTarget(currentTarget.Thing)) return;
@@ -156,7 +158,8 @@ namespace SuperDestroyer
             }
             if (Sentry.kind == StratagemKind.SentryRocket)
             { nextShotTick = SDService.Tick + SentrySupport.RocketShotTicks; return; }
-            int interval = (cadencePhase++ & 1) == 0 ? 2 : 3;
+            int interval = Sentry.kind == StratagemKind.SentryMachineGun
+                ? verbProps.ticksBetweenBurstShots : (cadencePhase++ & 1) == 0 ? 2 : 3;
             nextShotTick = SDService.Tick + interval;
         }
         public override void BurstingTick()

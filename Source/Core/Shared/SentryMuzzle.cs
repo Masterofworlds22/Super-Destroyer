@@ -89,7 +89,7 @@ namespace SuperDestroyer
         internal static void DrawExposedTracer(SDSentryBullet projectile, Vector3 position, Vector3 forward, MuzzleCut cut)
         {
             bool cannon = projectile.sentryKind == StratagemKind.SentryAutocannon;
-            if ((!cannon && projectile.sentryKind != StratagemKind.SentryGatling) || forward.sqrMagnitude < .5f) return;
+            if ((!cannon && !SentrySupport.IsMachineGun(projectile.sentryKind)) || forward.sqrMagnitude < .5f) return;
             float length = cannon ? 1.1f : .9f, core = cannon ? .095f : .065f, glow = cannon ? .28f : .20f;
             float haloLength = length * 1.18f;
             Vector3 p = position.WithY(AltitudeLayer.Projectile.AltitudeFor() + .002f);

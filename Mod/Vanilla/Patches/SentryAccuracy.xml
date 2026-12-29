@@ -11,7 +11,7 @@
   </Operation>
   <!-- Gun_MiniTurret accuracy at the native 3/12/25/40-cell knots. -->
   <Operation Class="PatchOperationAdd">
-    <xpath>Defs/ThingDef[defName='SD_SentryGatlingGun']</xpath>
+    <xpath>Defs/ThingDef[defName='SD_SentryGatlingGun' or defName='SD_SentryMachineGunWeapon']</xpath>
     <value>
       <statBases>
         <AccuracyTouch>0.77</AccuracyTouch>

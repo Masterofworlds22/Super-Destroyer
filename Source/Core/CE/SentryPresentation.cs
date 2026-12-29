@@ -330,7 +330,7 @@ namespace SuperDestroyer
                 blast.Finish();
                 return;
             }
-            var contact = sentryKind == StratagemKind.SentryGatling &&
+            var contact = SentrySupport.IsMachineGun(sentryKind) &&
                 (hitThing != null || (!checkingObstructions && ExactPosition.y <= .15f))
                 ? SentryGatlingContact.Capture(Map, ExactPosition, velocity, thingIDNumber, hitThing)
                 : default;
@@ -349,7 +349,7 @@ namespace SuperDestroyer
         {
             // CE raises the interpolated Gatling shot northward as it flies.
             // Keep the top-down round over its actual path, preserving the draw layer.
-            if (sentryKind == StratagemKind.SentryGatling) drawLoc = ExactPosition.WithY(drawLoc.y);
+            if (SentrySupport.IsMachineGun(sentryKind)) drawLoc = ExactPosition.WithY(drawLoc.y);
             DrawRound(drawLoc, flip, velocity, fuelTicks > 0);
         }
     }

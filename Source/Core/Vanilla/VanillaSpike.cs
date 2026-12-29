@@ -13,7 +13,7 @@ namespace SuperDestroyer
     public static class VanillaSpike
     {
         public const string Unavailable = "This stratagem is unavailable with the current combat backend.";
-        public static bool Supported(StratagemKind kind) => kind == StratagemKind.AbsoluteDemocracy || kind == StratagemKind.Activate || kind == StratagemKind.Precision || kind == StratagemKind.Gatling || kind == StratagemKind.Laser || kind == StratagemKind.Barrage380 || kind == StratagemKind.Barrage120 || kind == StratagemKind.BarrageWalking || kind == StratagemKind.Strafe || kind == StratagemKind.Airstrike || kind == StratagemKind.Bomb500 || kind == StratagemKind.Pelican || kind == StratagemKind.SentryGatling || kind == StratagemKind.SupportEAT17 || kind == StratagemKind.SentryAutocannon || kind == StratagemKind.SupportMG43 || kind == StratagemKind.SupportGR8 || kind == StratagemKind.SupportAC8 || kind == StratagemKind.SupportAPW1 || kind == StratagemKind.SupportLAS98 || kind == StratagemKind.SupportGL21 || kind == StratagemKind.SupportMG206 || kind == StratagemKind.SupportFLAM40 || kind == StratagemKind.SupportARC3 || kind == StratagemKind.SupportM105 || kind == StratagemKind.SupportCQC1 || kind == StratagemKind.SupportMLS4X || kind == StratagemKind.SentryRocket;
+        public static bool Supported(StratagemKind kind) => kind == StratagemKind.AbsoluteDemocracy || kind == StratagemKind.Activate || kind == StratagemKind.Precision || kind == StratagemKind.Gatling || kind == StratagemKind.Laser || kind == StratagemKind.Barrage380 || kind == StratagemKind.Barrage120 || kind == StratagemKind.BarrageWalking || kind == StratagemKind.Strafe || kind == StratagemKind.Airstrike || kind == StratagemKind.Bomb500 || kind == StratagemKind.Pelican || kind == StratagemKind.SentryMachineGun || kind == StratagemKind.SentryGatling || kind == StratagemKind.SupportEAT17 || kind == StratagemKind.SentryAutocannon || kind == StratagemKind.SupportMG43 || kind == StratagemKind.SupportGR8 || kind == StratagemKind.SupportAC8 || kind == StratagemKind.SupportAPW1 || kind == StratagemKind.SupportLAS98 || kind == StratagemKind.SupportGL21 || kind == StratagemKind.SupportMG206 || kind == StratagemKind.SupportFLAM40 || kind == StratagemKind.SupportARC3 || kind == StratagemKind.SupportM105 || kind == StratagemKind.SupportCQC1 || kind == StratagemKind.SupportMLS4X || kind == StratagemKind.SentryRocket;
         public static bool Reject(out string reason) { reason = Unavailable; return false; }
         public static void RequireUnsupportedNeverDispatched() => throw new InvalidOperationException(Unavailable);
         public static void ValidateLoadedGame(GameComponent_SD registry)
@@ -33,7 +33,7 @@ namespace SuperDestroyer
             if (LoadedModManager.RunningModsListForReading.Any(m => m.PackageIdPlayerFacing.Equals("ceteam.combatextended", StringComparison.OrdinalIgnoreCase)))
                 throw new InvalidOperationException("Combat Extended is active. Load the matching Super Destroyer combat backend.");
             new Harmony("superdestroyer.prototype").PatchAll(typeof(SDMod).Assembly);
-            Log.Message("[SuperDestroyer] 0.4.96.1 RimWorld combat backend initialized.");
+            Log.Message("[SuperDestroyer] 0.4.97 RimWorld combat backend initialized.");
         }
     }
     public static class SDArgs

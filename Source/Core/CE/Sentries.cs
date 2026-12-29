@@ -144,7 +144,7 @@ namespace SuperDestroyer
             Scribe_Values.Look(ref state, "sdSentryState"); Scribe_Values.Look(ref terminalReason, "sdSentryTerminalReason");
             Scribe_Values.Look(ref lastEmissionSource, "sdSentryLastSource");
             Scribe_Values.Look(ref spinFraction, "sdSentrySpin");
-            if (kind == StratagemKind.SentryGatling) ExposeGatlingHeat();
+            if (SentrySupport.IsMachineGun(kind)) ExposeGatlingHeat();
             Scribe_Values.Look(ref rotorAngle, "sdSentryRotorAngle");
             Scribe_Values.Look(ref spinUpAnnounced, "sdSentrySpinUpAnnounced");
             Scribe_Values.Look(ref spinDownAnnounced, "sdSentrySpinDownAnnounced");
@@ -323,8 +323,7 @@ namespace SuperDestroyer
             Verb_SDSentry verb = AttackVerb as Verb_SDSentry;
             if (kind == StratagemKind.SentryRocket && !RocketReadyToFire)
             { burstWarmupTicksLeft = 1; return; }
-            int period = SentrySupport.CycleTicks(kind);
-            if (period > 0 && verb != null && verb.volleyStartTick >= 0 && SDService.Tick < verb.volleyStartTick + period)
+            if (verb != null && verb.Recovering(kind, lastEmissionTick))
             { burstWarmupTicksLeft = 1; return; }
             // Acquire the largest currently legal body at the start of a new
             // rocket volley, rather than locking it early during the recovery.
@@ -354,7 +353,7 @@ namespace SuperDestroyer
             if (ammo <= 0) throw new InvalidOperationException("Sentry emitted a round after its sealed supply was depleted.");
             if (kind == StratagemKind.SentryRocket && !RocketReadyToFire)
                 throw new InvalidOperationException("Rocket Sentry emitted before its loaded magazine or firing clock was ready.");
-            if (kind == StratagemKind.SentryGatling) HeatBarrels();
+            if (SentrySupport.IsMachineGun(kind)) HeatBarrels();
             ammo--; emittedShots++; lastEmissionTick = SDService.Tick;
             if (kind == StratagemKind.SentryRocket)
             {
@@ -381,6 +380,8 @@ namespace SuperDestroyer
             {
                 StartGatlingAudio();
             }
+            else if (kind == StratagemKind.SentryMachineGun)
+                SentrySupport.Cue("SD_SentryMachineGunShot", Map, source);
             else if (kind == StratagemKind.SentryAutocannon)
             {
                 using (StratagemImpactAudio.EnterSentryShot(this))
@@ -434,7 +435,7 @@ namespace SuperDestroyer
         public override void DrawAt(Vector3 drawLoc, bool flip = false) => SentryPresentation.Draw(this, drawLoc);
     }
 
-    public sealed class Verb_SDSentry : Verb_ShootCE
+    public sealed partial class Verb_SDSentry : Verb_ShootCE
     {
         static readonly AccessTools.FieldRef<Verb_LaunchProjectileCE, float> EstimatedRange =
             AccessTools.FieldRefAccess<Verb_LaunchProjectileCE, float>("estimatedTargDist");
@@ -462,7 +463,7 @@ namespace SuperDestroyer
         // its spread/recoil is translated to the visible barrel bearing.
         protected override bool LockRotationAndAngle => ContinuousOrVolley ? false : base.LockRotationAndAngle;
         public override bool Available() => Sentry?.IsOperational == true && !Sentry.SentryStunned && base.Available();
-        bool ContinuousOrVolley => Sentry != null && (Sentry.kind == StratagemKind.SentryGatling || Sentry.kind == StratagemKind.SentryAutocannon);
+        bool ContinuousOrVolley => Sentry != null && (SentrySupport.IsMachineGun(Sentry.kind) || Sentry.kind == StratagemKind.SentryAutocannon);
         public bool SmokeBlocked => Sentry != null && currentTarget.IsValid
             && !SentrySmokeVisibility.CanTrack(Sentry, currentTarget);
         public bool HasBurstAim => Sentry?.IsOperational == true && state == VerbState.Bursting && currentTarget.IsValid && !SmokeBlocked
@@ -502,17 +503,17 @@ namespace SuperDestroyer
             Scribe_Values.Look(ref trackingTargetHeight, "sdSentryTrackingTargetHeight", -1);
             if (Scribe.mode == LoadSaveMode.Saving)
             {
-                bool gatling = Sentry?.kind == StratagemKind.SentryGatling;
-                savedGatlingNativeShots = gatling ? numShotsFired : -1;
-                savedGatlingEstimatedRange = gatling ? EstimatedRange(this) : -1;
+                bool machineGun = SentrySupport.IsMachineGun(Sentry?.kind);
+                savedGatlingNativeShots = machineGun ? numShotsFired : -1;
+                savedGatlingEstimatedRange = machineGun ? EstimatedRange(this) : -1;
             }
             // CE leaves both its range cache and recoil shot counter transient.
-            // Restore only this continuous Gatling path; other CE verbs retain
+            // Restore only the machine gun paths. Other CE verbs retain
             // their native serialization and older saves keep native defaults.
             Scribe_Values.Look(ref savedGatlingNativeShots, "sdSentryGatlingNativeShots", -1);
             Scribe_Values.Look(ref savedGatlingEstimatedRange, "sdSentryGatlingEstimatedRange", -1);
             // The deep-loaded verb can run before CE wires its caster. This
-            // nonnegative saved marker is written only for our Gatling path.
+            // nonnegative saved marker is written only for our machine guns.
             if (Scribe.mode == LoadSaveMode.PostLoadInit && savedGatlingNativeShots >= 0)
             {
                 numShotsFired = savedGatlingNativeShots;
@@ -532,7 +533,7 @@ namespace SuperDestroyer
             // This callback starts an actual new native burst. The explicit
             // volley clock remains independent of CE's per-target shot counter.
             volleyShots = 0;
-            if (Sentry?.kind == StratagemKind.SentryGatling) InvalidateTrackingRange();
+            if (SentrySupport.IsMachineGun(Sentry?.kind)) InvalidateTrackingRange();
             if (ContinuousOrVolley)
             {
                 RememberAim(currentTarget); firingAtLastCell = false;
@@ -559,6 +560,7 @@ namespace SuperDestroyer
         }
         internal void ResolveBurstTarget()
         {
+            if (ResolveMachineGunBurst()) return;
             if (Sentry?.IsOperational != true) return;
             if (state == VerbState.Bursting && SmokeBlocked)
             {
@@ -626,10 +628,11 @@ namespace SuperDestroyer
         }
         internal void GateBurstAim()
         {
-            if (Sentry?.kind != StratagemKind.SentryRocket || state != VerbState.Bursting || !Sentry.IsOperational) return;
+            if (state != VerbState.Bursting || Sentry?.IsOperational != true) return;
+            if (Sentry.kind != StratagemKind.SentryRocket && Sentry.kind != StratagemKind.SentryMachineGun) return;
             // Old saves can resume inside the former two-shot native volley.
             // Protect that path as well as BeginBurst with the owned supply clock.
-            if (!Sentry.RocketReadyToFire)
+            if (Sentry.kind == StratagemKind.SentryRocket && !Sentry.RocketReadyToFire)
             { ticksToNextBurstShot = Math.Max(2, ticksToNextBurstShot); return; }
             if (!Sentry.CanContinueTarget(currentTarget.Thing)) return;
             float wanted = (currentTarget.CenterVector3 - Sentry.DrawPos).Yto0().AngleFlat();
@@ -702,7 +705,7 @@ namespace SuperDestroyer
         public override void ShiftTarget(ShiftVecReport report, Vector3 location, out float targetHeight,
             bool calculateMechanicalOnly = false, bool isInstant = false)
         {
-            bool trackRange = Sentry?.kind == StratagemKind.SentryGatling && !calculateMechanicalOnly
+            bool trackRange = SentrySupport.IsMachineGun(Sentry?.kind) && !calculateMechanicalOnly
                 && !firingAtLastCell && report.target.HasThing;
             int targetId = trackRange ? report.target.Thing.thingIDNumber : -1;
             float rangeShift = trackRange ? report.distShift : 0;
@@ -758,7 +761,7 @@ namespace SuperDestroyer
         }
         Vector3 PointBlankElevationDestination(Vector3 origin, Vector3 destination)
         {
-            if (Sentry?.kind != StratagemKind.SentryGatling || firingAtLastCell
+            if (!SentrySupport.IsMachineGun(Sentry?.kind) || firingAtLastCell
                 || !(currentTarget.Thing is Pawn pawn) || !pawn.Spawned || pawn.Dead || pawn.Downed
                 || pawn.Map != Sentry.Map) return destination;
             Vector3 barrel = Quaternion.AngleAxis(Sentry.AimAngle, Vector3.up) * Vector3.forward;
@@ -802,6 +805,8 @@ namespace SuperDestroyer
                 int interval = (cadencePhase++ & 1) == 0 ? 2 : 3;
                 nextShotTick = SDService.Tick + interval;
             }
+            else if (Sentry.kind == StratagemKind.SentryMachineGun)
+                nextShotTick = SDService.Tick + verbProps.ticksBetweenBurstShots;
             else if (Sentry.kind == StratagemKind.SentryAutocannon && volleyShots < ShotsPerBurst)
                 nextShotTick = SDService.Tick + (volleyShots == 1 ? ACGapFirst : ACGapSecond);
             else if (Sentry.kind == StratagemKind.SentryRocket)
@@ -812,8 +817,7 @@ namespace SuperDestroyer
         {
             base.BurstingTick();
             if (Sentry?.SentryStunned == true || SmokeBlocked) return;
-            if ((Sentry?.kind == StratagemKind.SentryGatling || Sentry?.kind == StratagemKind.SentryAutocannon)
-                && state == VerbState.Bursting)
+            if (ContinuousOrVolley && state == VerbState.Bursting)
                 ticksToNextBurstShot = Math.Max(1, nextShotTick - SDService.Tick);
         }
     }

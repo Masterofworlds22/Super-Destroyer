@@ -137,6 +137,7 @@ namespace SuperDestroyer
         }
         public static string ShortLabel(StratagemKind kind)
         {
+            if (kind == StratagemKind.SentryMachineGun) return "MG sentry";
             if (kind == StratagemKind.AbsoluteDemocracy) return FleetAssault.Title;
             if (kind == StratagemKind.Barrage120) return "120 mm barrage";
             if (kind == StratagemKind.BarrageWalking) return "Walking barrage";
