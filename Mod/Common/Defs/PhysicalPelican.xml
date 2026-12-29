@@ -3,7 +3,7 @@
   <ThingDef>
     <defName>SDPC_PhysicalPelican</defName>
     <label>Pelican pickup</label>
-    <uiIconPath>UI/Extraction</uiIconPath>
+    <uiIconPath>UI/SDPelicanAircraft</uiIconPath>
     <description>A four-seat transport aircraft. Board at the rear ramp, then launch with the squad.</description>
     <thingClass>SuperDestroyer.PelicanConcept.Thing_ConceptPelican</thingClass>
     <category>Building</category><tickerType>Normal</tickerType>

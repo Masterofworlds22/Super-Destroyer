@@ -51,6 +51,20 @@ namespace SuperDestroyer
         public static SDStratagemPresentation For(ContractRecord contract, StratagemKind kind, Map map)
         {
             if (contract == null || map == null || contract.map != null && contract.map != map) return State(SDStratagemPhase.Unavailable);
+            // A later, rejected pickup must not hide the aircraft already on approach.
+            // During the beacon delay the first dispatched signal has precedence.
+            if (kind == StratagemKind.Pelican && SDService.Registry != null)
+            {
+                CallRecord pickup = null;
+                foreach (CallRecord signal in SDService.Registry.calls)
+                {
+                    if (signal.kind != kind || signal.contractId != contract.id || signal.map != map) continue;
+                    if (signal.phase == CallPhase.Effect) return ForCall(signal, map);
+                    if (signal.phase != CallPhase.Beacon && signal.phase != CallPhase.Flight) continue;
+                    if (pickup == null || signal.id < pickup.id) pickup = signal;
+                }
+                if (pickup != null) return ForCall(pickup, map);
+            }
             if (contract.reservation && contract.preparedKind == kind)
             {
                 StratagemQueueSnapshot queue = SDSequencer.Inspect(contract.ReservationOwner);
@@ -58,6 +72,9 @@ namespace SuperDestroyer
                 int elapsed = duration > 0 ? queue.EntryElapsed + queue.HandlingElapsed : 0;
                 return State(SDStratagemPhase.Activating, Math.Max(0, duration - elapsed), duration);
             }
+            // Expedition crew can still extract after normal support expires.
+            // The physical transport command owns its availability and reason.
+            if (kind == StratagemKind.Pelican) return State(SDStratagemPhase.Ready);
             if (kind == StratagemKind.AbsoluteDemocracy && contract.state == ContractState.Queued) return State(SDStratagemPhase.Ready);
             CallRecord latest = SDService.Registry?.calls.Where(c => c.fleetOrderId == 0 && c.contractId == contract.id && c.kind == kind && c.map == map && !OneTrueFlagSupport.IsRetaliation(c))
                 .OrderByDescending(c => c.id).FirstOrDefault();
@@ -106,6 +123,9 @@ namespace SuperDestroyer
                 int arrival = call.startTick >= 0 ? call.startTick : PredictedLanding(call, map) + StratagemDef.For(call.kind).callInTicks;
                 return Inbound(call, arrival);
             }
+            if (call.kind == StratagemKind.Pelican)
+                return call.phase == CallPhase.Complete ? State(SDStratagemPhase.Ready, call: call.id)
+                    : TransportSupport.PickupPresentation?.Invoke(call) ?? State(SDStratagemPhase.Unavailable, call: call.id);
             Timeline timing = ContactTimeline(call, map);
             if (timing.first < 0 && timing.pending) return Inbound(call, timing.firstExpected);
             if (timing.first >= 0 && timing.pending)

@@ -467,6 +467,12 @@ namespace SuperDestroyer.PelicanConcept
             if (reason != null) return false;
             launchSource = VisualFrame.GroundPosition;
             landingCell = cell; Position = cell; lastReason = null;
+            // The original throw stays in requested. Both renderers use beacon
+            // for the active pickup marker, including after saving and loading.
+            var pickup = SDService.Registry?.GetCall(callId);
+            if (pickup != null && pickup.kind == StratagemKind.Pelican && pickup.phase == CallPhase.Effect
+                && pickup.map == Map && pickup.contractId == contractId)
+                pickup.beacon = cell;
             SetPhase(ConceptPelicanPhase.Approach);
             return true;
         }
@@ -480,8 +486,9 @@ namespace SuperDestroyer.PelicanConcept
         {
             if (BoardingOpen)
             {
-                var launch = new Command_Action { defaultLabel = "Launch Pelican", defaultDesc = "Launch with the passengers aboard. Pawns still boarding remain outside.\n" + string.Join(", ", Aboard.Select(p => p.LabelShortCap)), icon = PelicanPresentation.Extraction,
-                    action = () => { if (!TryLaunch(out string reason)) SDService.Reject(reason); } };
+                var launch = PelicanPresentation.Command("Launch Pelican",
+                    "Launch with the passengers aboard. Pawns still boarding remain outside.\n" + string.Join(", ", Aboard.Select(p => p.LabelShortCap)),
+                    PelicanPresentation.Launch, () => { if (!TryLaunch(out string reason)) SDService.Reject(reason); });
                 if (!Aboard.Contains(caller)) launch.Disable("The requesting pawn must be aboard.");
                 yield return launch;
             }
@@ -489,20 +496,20 @@ namespace SuperDestroyer.PelicanConcept
             {
                 Pawn passenger = p;
                 bool mapHeld = PassengerOwner.Contains(passenger);
-                yield return new Command_Action { defaultLabel = (mapHeld ? "Select " : "Info: ") + passenger.LabelShortCap, defaultDesc = "Inspect this passenger.", icon = PelicanPresentation.Passenger,
-                    action = () => {
+                yield return PelicanPresentation.Command((mapHeld ? "Select " : "Info: ") + passenger.LabelShortCap,
+                    "Inspect this passenger.", PelicanPresentation.Passenger, () => {
                         if (mapHeld) { Find.Selector.ClearSelection(); Find.Selector.Select(passenger, false, false); }
                         else Find.WindowStack.Add(new Dialog_InfoCard(passenger));
-                    } };
+                    });
             }
             if (!launchLocked && !handoffCommitted)
-                yield return new Command_Action { defaultLabel = "Cancel pickup", defaultDesc = "Unload passengers and dismiss the Pelican. If disembarking is blocked, the Pelican waits.", icon = PelicanPresentation.Cancel,
-                    action = () => { if (!TryCancel(out string reason)) SDService.Reject(reason); } };
+                yield return PelicanPresentation.Command("Cancel pickup", "Unload passengers and dismiss the Pelican. If disembarking is blocked, the Pelican waits.",
+                    PelicanPresentation.Cancel, () => { if (!TryCancel(out string reason)) SDService.Reject(reason); });
             if (phase == ConceptPelicanPhase.RecoveryHold && !recoveryGrounded && !handoffCommitted)
-                yield return new Command_Action { defaultLabel = "Retarget landing", defaultDesc = lastReason, icon = PelicanPresentation.Drop,
-                    action = () => Find.Targeter.BeginTargeting(new TargetingParameters { canTargetLocations = true, canTargetPawns = false, canTargetBuildings = false, canTargetItems = false }, t => { if (!TryRetarget(t.Cell, out string reason)) SDService.Reject(reason); }) };
+                yield return PelicanPresentation.Command("Retarget landing", lastReason, PelicanPresentation.Retarget,
+                    () => Find.Targeter.BeginTargeting(new TargetingParameters { canTargetLocations = true, canTargetPawns = false, canTargetBuildings = false, canTargetItems = false }, t => { if (!TryRetarget(t.Cell, out string reason)) SDService.Reject(reason); }));
             if (phase == ConceptPelicanPhase.RecoveryHold && handoffCommitted)
-                yield return new Command_Action { defaultLabel = "Retry docking", defaultDesc = lastReason, icon = PelicanPresentation.Board, action = CompleteDocking };
+                yield return PelicanPresentation.Command("Retry docking", lastReason, PelicanPresentation.Dock, CompleteDocking);
         }
 
         public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn selPawn)
@@ -705,18 +712,18 @@ namespace SuperDestroyer.PelicanConcept
             Thing_ConceptPelican aboard = AircraftFor(pawn);
             if (aboard != null)
             {
-                var disembark = new Command_Action { defaultLabel = "Disembark Pelican", defaultDesc = "Leave the Pelican through the rear ramp.", icon = PelicanPresentation.Disembark,
-                    action = () => { if (!aboard.TryDisembark(pawn, out string reason)) SDService.Reject(reason); } };
+                var disembark = PelicanPresentation.Command("Disembark Pelican", "Leave the Pelican through the rear ramp.",
+                    PelicanPresentation.Disembark, () => { if (!aboard.TryDisembark(pawn, out string reason)) SDService.Reject(reason); });
                 if (!aboard.BoardingOpen) disembark.Disable("Wait for the grounded aircraft's ramp to open.");
                 yield return disembark;
-                yield return new Command_Action { defaultLabel = "Select Pelican", defaultDesc = aboard.GetInspectString(), icon = PelicanPresentation.Aircraft,
-                    action = () => { Find.Selector.ClearSelection(); Find.Selector.Select(aboard, false, false); } };
+                yield return PelicanPresentation.Command("Select Pelican", aboard.GetInspectString(), PelicanPresentation.Aircraft,
+                    () => { Find.Selector.ClearSelection(); Find.Selector.Select(aboard, false, false); });
                 yield break;
             }
             Thing_ConceptPelican plane = Current;
             if (pawn?.Spawned != true || plane == null || !plane.BoardingOpen || pawn.Map != plane.Map || pawn.Faction != Faction.OfPlayer) yield break;
-            var board = new Command_Action { defaultLabel = "Board Pelican", defaultDesc = "Board through the rear ramp. Four seats.", icon = PelicanPresentation.Board,
-                action = () => { if (!plane.OrderBoard(pawn, out string reason)) SDService.Reject(reason); } };
+            var board = PelicanPresentation.Command("Board Pelican", "Board through the rear ramp. Four seats.",
+                PelicanPresentation.Board, () => { if (!plane.OrderBoard(pawn, out string reason)) SDService.Reject(reason); });
             if (!plane.CanBoard(pawn, out string blocked)) board.Disable(blocked);
             yield return board;
         }

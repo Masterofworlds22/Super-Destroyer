@@ -13,6 +13,7 @@ namespace SuperDestroyer
         public static Func<Map, IntVec3, string> LandingFailure;
         public static Func<CallRecord, string> BeginDelivery;
         public static Func<CallRecord, bool> DeliveryFinished;
+        public static Func<CallRecord, SDStratagemPresentation> PickupPresentation;
         public static Func<Pawn, IEnumerable<Gizmo>> PawnCommands;
         public static Func<Map, bool> FleetTransferPending;
         public static Action<Map, int, int> FleetExtension;

@@ -102,11 +102,15 @@ namespace SuperDestroyer
         }
         public static Status SupportStatus(ContractRecord c, StratagemKind kind)
         {
-            Status current = AvailabilityStatus(c, kind);
+            return SupportStatusFor(c.owner, c, kind);
+        }
+        public static Status SupportStatusFor(Pawn caller, ContractRecord c, StratagemKind kind)
+        {
+            Status current = AvailabilityStatus(caller, c, kind);
             current.presentation = StratagemPhases.For(c, kind);
             return current;
         }
-        static Status AvailabilityStatus(ContractRecord c, StratagemKind kind)
+        static Status AvailabilityStatus(Pawn caller, ContractRecord c, StratagemKind kind)
         {
             int now = SDService.Tick;
             if (EquipmentCatalogue.IsEquipment(kind))
@@ -127,7 +131,7 @@ namespace SuperDestroyer
             int readyTick = c.ReadyTick(kind);
             if (now < readyTick) return new Status { badge = "CD " + Countdown(readyTick - now), remaining = readyTick - now, duration = StratagemDef.For(kind).cooldownTicks };
             if (c.reservation && c.preparedKind == kind) return new Status { badge = "ENTERING" };
-            int position = SDSequencer.QueuePosition(c.owner, c, kind);
+            int position = SDSequencer.QueuePosition(caller, c, kind);
             if (position > 0) return new Status { badge = "QUEUED " + position };
             return new Status { badge = "READY", ready = true };
         }
@@ -165,7 +169,7 @@ namespace SuperDestroyer
         }
         public static Texture2D WhiteIcon(StratagemKind kind)
         {
-            if (kind == StratagemKind.Activate || kind == StratagemKind.Pelican || kind == StratagemKind.AbsoluteDemocracy) return Icon(kind);
+            if (kind == StratagemKind.Activate || kind == StratagemKind.AbsoluteDemocracy) return Icon(kind);
             string path = EquipmentCatalogue.IsResupply(kind) ? "UI/Resupply" : StratagemDef.For(kind).iconPath;
             string name = path.NullOrEmpty() ? null : path.Substring(path.LastIndexOf('/') + 1);
             return name == null ? BaseContent.BadTex : ContentFinder<Texture2D>.Get("UI/White/" + name, false) ?? BaseContent.BadTex;

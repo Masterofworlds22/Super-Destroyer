@@ -12,16 +12,30 @@ namespace SuperDestroyer.PelicanConcept
     [StaticConstructorOnStartup]
     internal static class PelicanPresentation
     {
-        // These base-game paths are also used by the native transporter,
-        // launchable and caravan controls. They do not require a DLC.
-        public static readonly Texture2D Board = ContentFinder<Texture2D>.Get("UI/Commands/LoadTransporter");
-        public static readonly Texture2D Aircraft = ContentFinder<Texture2D>.Get("UI/Commands/SelectAllTransporters");
-        public static readonly Texture2D Drop = ContentFinder<Texture2D>.Get("UI/Overlays/LaunchableMouseAttachment");
-        public static readonly Texture2D Destination = ContentFinder<Texture2D>.Get("UI/Commands/FormCaravan");
-        public static readonly Texture2D Extraction = ContentFinder<Texture2D>.Get("UI/Extraction");
-        public static Texture2D Passenger => TexCommand.SelectCarriedPawn;
-        public static Texture2D Disembark => TexCommand.DropCarriedPawn;
-        public static Texture2D Cancel => TexCommand.ClearPrioritizedWork;
+        public const string AircraftPath = "UI/SDPelicanAircraft";
+        public static readonly Texture2D Aircraft = ContentFinder<Texture2D>.Get(AircraftPath);
+        public static readonly Texture2D Board = Icon("Board");
+        public static readonly Texture2D Disembark = Icon("Disembark");
+        public static readonly Texture2D Passenger = Icon("Passenger");
+        public static readonly Texture2D Carry = Icon("Carry");
+        public static readonly Texture2D Cancel = Icon("Cancel");
+        public static readonly Texture2D Launch = Icon("Launch");
+        public static readonly Texture2D Drop = Icon("Drop");
+        public static readonly Texture2D Destination = Icon("Destination");
+        public static readonly Texture2D Return = Icon("Return");
+        public static readonly Texture2D Retarget = Icon("Retarget");
+        public static readonly Texture2D Dock = Icon("Dock");
+        public static readonly Texture2D Status = Icon("Status");
+
+        static Texture2D Icon(string name) => ContentFinder<Texture2D>.Get("UI/SDPelican" + name);
+
+        // These are direct actions. Use the same framed canvas as the call-in
+        // without inventing a stratagem timer or a charge count for each one.
+        public static Command_SDStatus Command(string label, string description, Texture2D image, Action action)
+            => new Command_SDStatus {
+                defaultLabel = label, defaultDesc = description, icon = image,
+                frameColor = SDCommands.IconFrameColor(StratagemKind.Pelican), action = action
+            };
 
         public static string PhaseLabel(ConceptPelicanPhase phase) => phase switch {
             ConceptPelicanPhase.Approach => "Approaching",
@@ -124,33 +138,18 @@ namespace SuperDestroyer.PelicanConcept
         public static IEnumerable<Gizmo> ForFlight(ExpeditionFlight flight)
         {
             if (flight.IsTerminal) yield break;
-            yield return new Command_Action {
-                defaultLabel = "Expedition status",
-                defaultDesc = flight.Status,
-                icon = SDCommands.Icon(StratagemKind.Activate),
-                action = () => Messages.Message(flight.Status, MessageTypeDefOf.NeutralEvent, false)
-            };
+            yield return PelicanPresentation.Command("Expedition status", flight.Status, PelicanPresentation.Status,
+                () => Messages.Message(flight.Status, MessageTypeDefOf.NeutralEvent, false));
             if (flight.Phase == ExpeditionPhase.AwaitingDrop || flight.Phase == ExpeditionPhase.RecoveryHold)
-            {
-                yield return new Command_Action {
-                    defaultLabel = flight.IsReturning ? "Choose home drop" : "Choose squad drop",
-                    defaultDesc = "Choose a drop zone and a Hellpod landing cell for each passenger within eight tiles. Thick mountain roofs and impassable terrain are blocked.",
-                    icon = PelicanPresentation.Drop,
-                    action = () => BeginDropTarget(flight)
-                };
-            }
-            if (flight.Phase == ExpeditionPhase.AwaitingDestination) {
-                yield return new Command_Action {
-                    defaultLabel = "Choose destination", defaultDesc = "Choose a surface destination for the squad aboard the destroyer.",
-                    icon = PelicanPresentation.Destination, action = () => BeginDestinationTarget(flight)
-                };
-            }
-            if (flight.CanRecoverToPickup) {
-                yield return new Command_Action {
-                    defaultLabel = "Return to pickup map", defaultDesc = "Return the passengers aboard to the pickup map in Hellpods.",
-                    icon = PelicanPresentation.Extraction, action = () => { if (!flight.TryReturnToPickupMap(out string reason)) SDService.Reject(reason); }
-                };
-            }
+                yield return PelicanPresentation.Command(flight.IsReturning ? "Choose home drop" : "Choose squad drop",
+                    "Choose a drop zone and a Hellpod landing cell for each passenger within eight tiles. Thick mountain roofs and impassable terrain are blocked.",
+                    PelicanPresentation.Drop, () => BeginDropTarget(flight));
+            if (flight.Phase == ExpeditionPhase.AwaitingDestination)
+                yield return PelicanPresentation.Command("Choose destination", "Choose a surface destination for the squad aboard the destroyer.",
+                    PelicanPresentation.Destination, () => BeginDestinationTarget(flight));
+            if (flight.CanRecoverToPickup)
+                yield return PelicanPresentation.Command("Return to pickup map", "Return the passengers aboard to the pickup map in Hellpods.",
+                    PelicanPresentation.Return, () => { if (!flight.TryReturnToPickupMap(out string reason)) SDService.Reject(reason); });
         }
         public static void NotifyDocked(ExpeditionFlight flight) => Defer(() => BeginDestinationTarget(flight));
         public static void BeginDestinationTarget(ExpeditionFlight flight) {
@@ -261,7 +260,7 @@ namespace SuperDestroyer.PelicanConcept
             Thing thing = __instance.iconThing;
             if (___iconTex != null
                 || thing is not Thing_ConceptPelican
-                || thing.def?.uiIconPath != "UI/Extraction")
+                || thing.def?.uiIconPath != PelicanPresentation.AircraftPath)
                 return;
 
             // ThingIconWorker discards GetIconFor's aspect and reads map size.
@@ -269,9 +268,9 @@ namespace SuperDestroyer.PelicanConcept
             Texture selected = Widgets.GetIconFor(thing, Vector2.one, null, false,
                 out _, out _, out _, out _, out _);
             if (ReferenceEquals(selected, thing.def.uiIcon)
-                && ReferenceEquals(selected, PelicanPresentation.Extraction))
+                && ReferenceEquals(selected, PelicanPresentation.Aircraft))
             {
-                ___iconTex = PelicanPresentation.Extraction;
+                ___iconTex = PelicanPresentation.Aircraft;
             }
         }
     }

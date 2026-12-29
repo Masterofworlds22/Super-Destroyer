@@ -40,7 +40,8 @@ namespace SuperDestroyer
                 {
                     var pivot = new Vector2(r.x + v.x * r.width, r.y + v.y * r.height);
                     float width = r.width * .515f, height = width * 88f / 216f;
-                    GUIUtility.RotateAroundPivot(141, pivot);
+                    // The ship pivots are in UI units, including inside a clipped phase fill.
+                    Verse.UI.RotateAroundPivot(141f, pivot);
                     GUI.DrawTextureWithTexCoords(new Rect(pivot.x - width / 2, pivot.y - height / 2, width, height),
                         destroyer, new Rect(20f/256f, 84f/256f, 216f/256f, 88f/256f));
                     GUI.matrix = matrix;

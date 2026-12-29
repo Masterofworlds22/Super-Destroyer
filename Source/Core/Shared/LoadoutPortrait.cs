@@ -95,7 +95,7 @@ namespace SuperDestroyer
             Matrix4x4 old = GUI.matrix;
             try
             {
-                if (angle != 0f) GUIUtility.RotateAroundPivot(angle, new Vector2(rect.center.x, rect.y + rect.height * .82f));
+                if (angle != 0f) Verse.UI.RotateAroundPivot(angle, new Vector2(rect.center.x, rect.y + rect.height * .82f));
                 GUI.DrawTexture(rect, texture, ScaleMode.ScaleToFit);
             }
             finally { GUI.matrix = old; }

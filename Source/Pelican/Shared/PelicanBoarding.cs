@@ -158,8 +158,8 @@ namespace SuperDestroyer.PelicanConcept
             if (ConceptPelicanBoarding.CanCarry(plane, selPawn, passenger, out string reason))
                 yield return new FloatMenuOption(label, () => {
                     if (!plane.OrderCarry(selPawn, passenger, out string failed)) SDService.Reject(failed);
-                }, passenger, Color.white);
-            else yield return new FloatMenuOption(label + ": " + reason, null, passenger, Color.white);
+                }, PelicanPresentation.Carry, Color.white);
+            else yield return new FloatMenuOption(label + ": " + reason, null, PelicanPresentation.Carry, Color.white);
         }
     }
 }
