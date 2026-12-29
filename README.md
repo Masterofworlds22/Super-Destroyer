@@ -1,6 +1,6 @@
 # Super Destroyer
 
-**RimWorld 1.7** · **Source snapshot 0.4.93** · Vanilla and Combat Extended
+**RimWorld 1.7** · **Source snapshot 0.4.94** · Vanilla and Combat Extended
 
 [Super Destroyer](https://github.com/Masterofworlds22/Super-Destroyer) by **Masterofworlds22** brings orbital fire support and Pelican expeditions to RimWorld. At a powered Galactic War Table, up to four colonists can assemble individual loadouts and pay for their contracts. Each destroyer arrives over the map and provides a limited window of support.
 
@@ -8,6 +8,10 @@
 - Drop sentries in Hellpods. With SEAF Weapons Lite, request compatible support weapons and their resupplies.
 - Board a Pelican, travel to another surface tile and deploy the crew in personnel Hellpods.
 - Spend the entire loadout on **Absolute Democracy** to direct a four-ship assault at one target area.
+
+## Changes in 0.4.94
+
+Absolute Democracy leaves RimWorld music on its normal schedule. The fleet remix has been removed. The War Table theme, picker sounds, combat effects and strike timings are unchanged.
 
 ## What you can build
 

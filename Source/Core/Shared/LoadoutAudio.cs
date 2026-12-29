@@ -31,69 +31,6 @@ namespace SuperDestroyer
         static SongDef song;
         static float started, end, next, fade;
         static bool paused, failed;
-        static CallRecord score;
-        static float sampleTime, lastRate, measuredRate;
-        static int sampleTick;
-        static bool held;
-
-        // The foreground map owns the music. Return to the correct bar on
-        // loading a save or switching back without persisting a native voice.
-        static CallRecord CurrentScore()
-        {
-            if (ContractTableSessions.Loading || Find.CurrentMap == null) return null;
-            var contracts = SDService.Registry?.contracts;
-            if (contracts != null)
-                foreach (var c in contracts)
-                    if (c.state == ContractState.Directing && c.map == Find.CurrentMap)
-                    {
-                        var root = SDService.Registry.GetCall(c.fleetOrderId);
-                        if (root?.phase == CallPhase.Effect && SDService.Tick < root.endTick) return root;
-                    }
-            return null;
-        }
-
-        static void SyncScore(bool initial)
-        {
-            var ticks = Find.TickManager;
-            int tick = ticks.TicksGame;
-            float cursor = (tick - score.startTick) / 60f;
-            float rate = ticks.Paused ? 0f : ticks.TickRateMultiplier;
-            float now = Time.realtimeSinceStartup;
-            bool changed = initial || rate != lastRate;
-            if (changed)
-            {
-                measuredRate = lastRate = rate;
-                sampleTime = now;
-                sampleTick = tick;
-            }
-            if (rate <= 0f)
-            {
-                if (!held) { Source.Pause(); held = true; }
-                if (initial || Mathf.Abs(Source.time - cursor) > .02f) Source.time = cursor;
-                return;
-            }
-            // Heavy combat can run below the selected speed. Estimate the
-            // delivered rate over several frames, ignoring normal tick jitter.
-            if (now - sampleTime >= .25f)
-            {
-                float effective = (tick - sampleTick) / (60f * (now - sampleTime));
-                // Never bend a normal-speed track for a one-frame stall.
-                measuredRate = rate <= 1f || effective >= .90f * rate ? rate
-                    : Mathf.Lerp(measuredRate, Mathf.Max(.25f, effective), .55f);
-                sampleTick = tick;
-                sampleTime = now;
-            }
-            float offset = cursor - Source.time;
-            if (changed || Mathf.Abs(offset) > .115f || !Source.isPlaying && !held)
-            {
-                Source.time = cursor;
-                offset = 0f;
-            }
-            float correction = rate <= 1f || Mathf.Abs(offset) < .05f ? 0f : Mathf.Clamp(offset * 1.6f, -.12f, .12f);
-            Source.pitch = Mathf.Clamp(measuredRate + correction, .2f, 15f);
-            if (held) { Source.UnPause(); held = false; }
-            if (!Source.isPlaying && score.endTick - tick > 3) Source.Play();
-        }
 
         static bool Eligible(Dialog_SDContract dialog)
             => dialog.Session != null && !dialog.Session.Closed && !ContractTableSessions.Loading
@@ -115,15 +52,14 @@ namespace SuperDestroyer
             try
             {
                 var manager = (Current.Root as Root_Play)?.musicManagerPlay;
-                var requested = CurrentScore();
-                if (manager == null || requested == null && !HasLoadout())
+                if (manager == null || !HasLoadout())
                 {
                     failed = false;
                     Release();
                     return;
                 }
                 if (failed) return;
-                if (owner != null && (owner != manager || score != requested)) Release();
+                if (owner != null && owner != manager) Release();
                 if (owner == null)
                 {
                     // Leave an already-disabled manager under its existing owner's control.
@@ -132,7 +68,7 @@ namespace SuperDestroyer
                         throw new MissingFieldException("Unsupported RimWorld music scheduler.");
                     var native = (AudioSource)Native.GetValue(manager);
                     if (native == null) return;
-                    Begin(manager, native, requested);
+                    Begin(manager, native);
                 }
                 else if (!manager.disabled || background == null || Source == null || PickerSource == null ||
                     manager.CurrentSong != song || background.clip != backgroundClip || background.isPlaying)
@@ -142,7 +78,6 @@ namespace SuperDestroyer
                     Release();
                     return;
                 }
-                if (score != null) SyncScore(false);
                 Source.volume = .72f * Prefs.VolumeMusic;
                 float ui = .65f * Prefs.VolumeUI;
                 PickerSource.volume = ui;
@@ -212,16 +147,16 @@ namespace SuperDestroyer
             catch { UnityEngine.Object.Destroy(root); throw; }
         }
 
-        static void Begin(MusicManagerPlay manager, AudioSource native, CallRecord requested)
+        static void Begin(MusicManagerPlay manager, AudioSource native)
         {
             // Resolve every asset before making any change to the normal player.
-            var theme = Clip(requested == null ? "MissionPreparation" : "AbsoluteDemocracy");
+            var theme = Clip("MissionPreparation");
             var open = Clip("LoadoutOpen");
             offensive = Clip("LoadoutOffensive");
             supply = Clip("LoadoutSupply");
             defensive = Clip("LoadoutDefensive");
             var parent = native.transform.parent;
-            Source = MakeSource(parent, requested == null ? "LoadoutTheme" : "FleetScore", theme, requested == null, .72f * Prefs.VolumeMusic);
+            Source = MakeSource(parent, "LoadoutTheme", theme, true, .72f * Prefs.VolumeMusic);
             PickerSource = MakeSource(parent, "LoadoutOpen", open, false, .65f * Prefs.VolumeUI);
             for (int i = 0; i < choices.Length; i++)
                 choices[i] = MakeSource(parent, "LoadoutChoice" + i, null, false, .65f * Prefs.VolumeUI);
@@ -236,14 +171,6 @@ namespace SuperDestroyer
             owner.disabled = true;
             paused = native.isPlaying;
             if (paused) native.Pause();
-            score = requested;
-            if (score != null)
-            {
-                Source.time = Mathf.Max(0, SDService.Tick - score.startTick) / 60f;
-                Source.Play();
-                SyncScore(true);
-                return;
-            }
             Source.Play();
             if (!Source.isPlaying) throw new InvalidOperationException("Loadout theme did not start.");
         }
@@ -272,7 +199,6 @@ namespace SuperDestroyer
             finally
             {
                 Source = PickerSource = SelectionSource = null;
-                score = null; held = false;
                 Array.Clear(choices, 0, choices.Length);
                 nextChoice = 0;
                 offensive = supply = defensive = null;
@@ -310,7 +236,7 @@ namespace SuperDestroyer
             failed = true;
             try { Release(); }
             catch (Exception cleanup) { error = new AggregateException(error, cleanup); }
-            Log.WarningOnce("[SuperDestroyer] Table or fleet audio unavailable. " + error, 438171);
+            Log.WarningOnce("[SuperDestroyer] Loadout audio unavailable. " + error, 438171);
         }
     }
 }
