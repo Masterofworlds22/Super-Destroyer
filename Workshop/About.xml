@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ModMetaData>
+  <name>Super Destroyer</name>
+  <author>Masterofworlds22</author>
+  <packageId>mow.superdestroyer</packageId>
+  <modVersion>0.4.94</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>ceteam.combatextended</li>
+    <li>mow.seafweapons.lite</li>
+    <li>nals.facialanimation</li>
+    <li>nals.facialanimationexperimentals</li>
+  </loadAfter>
+  <description>Hire a Super Destroyer to call in orbital strikes, Eagle air support and supplies.</description>
+  <incompatibleWith>
+    <li>superdestroyer.prototype</li>
+    <li>superdestroyer.pelicanconcept</li>
+  </incompatibleWith>
+</ModMetaData>

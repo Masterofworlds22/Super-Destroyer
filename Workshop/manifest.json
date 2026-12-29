@@ -1,0 +1,85 @@
+{
+  "files": {
+    "About/About.xml": "c844fa3b7f37f16199698b9b8459a78d563b7318c5ec56775b0f303d489bc78d",
+    "About/ModIcon.png": "cc2d8b9d1008f61abebd08a16c9dc4cacaee9403dbc1caf1109797376ba8541b",
+    "About/Preview.png": "4c9dbf62562dc1b195597b98ed497166093560e2d651d35cf4bd50ee28cd1e84",
+    "CE/Assemblies/PelicanConcept.dll": "25f644ce5aeab61d0c496e770047af2216b5d8f3985d287d65c4a53f8388492f",
+    "CE/Assemblies/PelicanConcept.pdb": "e044468823cabb08ce01a2c1133f2729d3830f7bd515f6f0af73dd58a24381d9",
+    "CE/Assemblies/SuperDestroyer.dll": "eaea88f50fee8a424c2e277b207a8b4b2147edf840cdafd087482c1dd6c7ccec",
+    "CE/Assemblies/SuperDestroyer.pdb": "ffcfcf805fed3890daa37b61e1c903a1002034fa11e12508b6223eb8b397dee4",
+    "Vanilla/Assemblies/PelicanConcept.dll": "da6a2d80b4cbc0af088d4839e12c8f38c64d4f07421193e487b803154814fc6c",
+    "Vanilla/Assemblies/PelicanConcept.pdb": "f613a3bc4c122bfed02da4113f492937568c64f4e2b88cbb7ae93ee2067dc5cd",
+    "Vanilla/Assemblies/SuperDestroyer.dll": "6e76f5149831f4b225ba3c6157d685939e712120d9c030452d42bb2d5722634a",
+    "Vanilla/Assemblies/SuperDestroyer.pdb": "e9e0dfbb42919dd219e418acad047532383891b764779aea30381f82c6de1133"
+  },
+  "outputs": {
+    "About/About.xml": "Mod/About/About.xml",
+    "CE/Assemblies/PelicanConcept.dll": "Build/CE/PelicanConcept.dll",
+    "CE/Assemblies/PelicanConcept.pdb": "Build/CE/PelicanConcept.pdb",
+    "CE/Assemblies/SuperDestroyer.dll": "Build/CE/SuperDestroyer.dll",
+    "CE/Assemblies/SuperDestroyer.pdb": "Build/CE/SuperDestroyer.pdb",
+    "Vanilla/Assemblies/PelicanConcept.dll": "Build/Vanilla/PelicanConcept.dll",
+    "Vanilla/Assemblies/PelicanConcept.pdb": "Build/Vanilla/PelicanConcept.pdb",
+    "Vanilla/Assemblies/SuperDestroyer.dll": "Build/Vanilla/SuperDestroyer.dll",
+    "Vanilla/Assemblies/SuperDestroyer.pdb": "Build/Vanilla/SuperDestroyer.pdb"
+  },
+  "packageId": "mow.superdestroyer",
+  "player": "SuperDestroyer-0.4.94-RW1.7.zip",
+  "playerSha256": "345a671700008fa8d0560f3c047c20b3d6d86c7ff2ff3d2a6d3feba666441ad9",
+  "sources": {
+    "Source/Core/CE/EquipmentContracts.cs": {
+      "original": "1a168862c94471850691715bdb252396c3ccef8921960f29ba0a53b35969cad7",
+      "patched": "85cb341c3f4d0cf06209ae40aeb1e97857ae2a33504fbd8cab0199e499f43821",
+      "replace": [
+        [
+          "seaf.helldivers2.lite",
+          "mow.seafweapons.lite",
+          1
+        ],
+        [
+          "SEAF Weapons LITE",
+          "SEAF Weapons Lite",
+          2
+        ],
+        [
+          "string.Equals(m.PackageId, LitePackageId",
+          "string.Equals(m.PackageIdPlayerFacing, LitePackageId",
+          1
+        ]
+      ]
+    },
+    "Source/Core/Vanilla/VanillaEquipmentContracts.cs": {
+      "original": "e2c4ded7a37deb36e2a1c4b0a4d71adbe89ac4aeb77419c8f03da9e17660da5d",
+      "patched": "f5111215d3d4a5a75b1fc181f33f858302cae8ad372997a60c1dd18cb2f81646",
+      "replace": [
+        [
+          "seaf.helldivers2.lite",
+          "mow.seafweapons.lite",
+          1
+        ],
+        [
+          "SEAF Weapons LITE",
+          "SEAF Weapons Lite",
+          2
+        ],
+        [
+          "string.Equals(m.PackageId, LitePackageId",
+          "string.Equals(m.PackageIdPlayerFacing, LitePackageId",
+          1
+        ]
+      ]
+    },
+    "Source/Pelican/Shared/ConceptContracts.cs": {
+      "original": "3482853d94e1d71e2fa5451f566c7f85acafeee627606e059454044243a1d9a1",
+      "patched": "11dedf61e1ad5f2701bd6d7258b103afd58ec10316f37b1e5a2b55571da8c927",
+      "replace": [
+        [
+          "superdestroyer.prototype",
+          "mow.superdestroyer",
+          1
+        ]
+      ]
+    }
+  },
+  "version": "0.4.94"
+}
