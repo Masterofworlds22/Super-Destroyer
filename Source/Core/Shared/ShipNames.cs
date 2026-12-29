@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using UnityEngine;
@@ -7,6 +8,14 @@ using Verse;
 
 namespace SuperDestroyer
 {
+    // ShipNames also serves save and contract code, which can run on a loader thread.
+    // Schedule only the rendering work here, once the main thread has the GUI atlas.
+    [StaticConstructorOnStartup]
+    static class HullLetteringLoading
+    {
+        static HullLetteringLoading() => LongEventHandler.ExecuteWhenFinished(ShipNames.PrepareFont);
+    }
+
     public static class ShipNames
     {
         // Snapshot of the linked post's main table, retrieved2026-10-18. This is
@@ -150,14 +159,55 @@ namespace SuperDestroyer
         static bool requestedGlyphs;
         public static int CachedMeshCount => Meshes.Count;
         public static bool UsesDedicatedFont => decalFont != null && decalFont != Resources.Load<Font>("Fonts/Arial_medium");
-        static bool EnsureFont()
+        const string DecalName = "SuperDestroyerHullNameFont";
+        static int installedFace = -1;
+
+        internal static void PrepareFont() => EnsureFont(preloading: true);
+
+        // On 1.7, the first lookup by family reads every installed font. Register
+        // the same Windows face and import settings directly when available.
+        static Font TryInstalledArial()
         {
+            if (!OperatingSystem.IsWindows()) return null;
+            if (installedFace < 0)
+            {
+                try
+                {
+                    string folder = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
+                    if (string.IsNullOrEmpty(folder)) return null;
+                    byte[] data = File.ReadAllBytes(Path.Combine(folder, "arial.ttf"));
+                    installedFace = UnityStubs.Gui.GuiBackend.Current.RegisterFont(DecalName, data, DynamicFontPixels, 0);
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is System.Security.SecurityException)
+                {
+                    return null;
+                }
+                if (installedFace < 0) return null;
+                // Setting GameFontIndex borrows the handle. Only our direct path
+                // owns a registration. Keep it for all colonies in this process.
+                Application.quitting += ReleaseInstalledFace;
+            }
+            return new Font(DecalName) { GameFontIndex = installedFace };
+        }
+
+        static void ReleaseInstalledFace()
+        {
+            Application.quitting -= ReleaseInstalledFace;
+            if (installedFace >= 0 && UnityData.IsInMainThread)
+                UnityStubs.Gui.GuiBackend.Current?.UnregisterFont(installedFace);
+            installedFace = -1;
+        }
+
+        static bool EnsureFont(bool preloading = false)
+        {
+            if (!UnityData.IsInMainThread) return false;
+            var atlas = UnityStubs.Gui.TextMeshProBackend.Current;
+            if (atlas == null || UnityStubs.Gui.GuiBackend.Current == null) return false;
             if (decalFont == null)
             {
-                // The decal face is private, but Waylith packs glyphs in a shared atlas.
-                decalFont = Font.CreateDynamicFontFromOSFont(
+                decalFont = TryInstalledArial() ?? Font.CreateDynamicFontFromOSFont(
                     new[] { "Arial", "Liberation Sans", "DejaVu Sans" }, DynamicFontPixels);
-                decalFont.name = "SuperDestroyerHullNameFont";
+                decalFont.name = DecalName;
                 requestedGlyphs = false;
             }
             if (!requestedGlyphs)
@@ -165,21 +215,29 @@ namespace SuperDestroyer
                 // In 1.7 RequestCharactersInTexture and textureRebuilt are stubs.
                 // Resolve the full lettering set before reading material or caching
                 // any UVs. A growing atlas can invalidate the first name's prefix.
+                // If the backend is still starting up, retry once at draw time.
+                // Then let BuildMesh check only the letters in the actual name.
                 if (decalFont.dynamic)
                     foreach (char ch in Glyphs)
-                        decalFont.GetCharacterInfo(ch, out _, DynamicFontPixels, FontStyle.Bold);
+                        if (!decalFont.GetCharacterInfo(ch, out _, DynamicFontPixels, FontStyle.Bold) && preloading)
+                            return false;
                 requestedGlyphs = true;
                 fontRevision++;
             }
             // The shared texture can be repacked in place between frames.
             // A texture reference alone cannot identify stale letter coordinates.
-            int version = UnityStubs.Gui.TextMeshProBackend.Current?.AtlasVersion ?? -1;
-            if (atlasVersion != version)
+            // Font.material caches its first texture, even when it is null.
+            // Retry on the next draw if the loading callback ran too early.
+            var texture = atlas.GetAtlasTexture(decalFont.GameFontIndex);
+            if (texture == null) return false;
+            int version = atlas.AtlasVersion;
+            if (atlasVersion != version || decalFont.material.mainTexture != texture)
             {
+                decalFont.material.mainTexture = texture;
                 atlasVersion = version;
                 fontRevision++;
             }
-            return decalFont.material?.mainTexture != null;
+            return true;
         }
         static void DestroyEntry(int id)
         {

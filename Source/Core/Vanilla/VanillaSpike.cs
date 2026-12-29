@@ -33,7 +33,7 @@ namespace SuperDestroyer
             if (LoadedModManager.RunningModsListForReading.Any(m => m.PackageIdPlayerFacing.Equals("ceteam.combatextended", StringComparison.OrdinalIgnoreCase)))
                 throw new InvalidOperationException("Combat Extended is active. Load the matching Super Destroyer combat backend.");
             new Harmony("superdestroyer.prototype").PatchAll(typeof(SDMod).Assembly);
-            Log.Message("[SuperDestroyer] 0.4.96 RimWorld combat backend initialized.");
+            Log.Message("[SuperDestroyer] 0.4.96.1 RimWorld combat backend initialized.");
         }
     }
     public static class SDArgs
