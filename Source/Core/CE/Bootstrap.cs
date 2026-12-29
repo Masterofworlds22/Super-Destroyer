@@ -5,16 +5,17 @@ using Verse;
 
 namespace SuperDestroyer
 {
-    public sealed class SDMod : Mod
+    public sealed partial class SDMod : Mod
     {
         public new static ModContentPack Content;
         public SDMod(ModContentPack content) : base(content)
         {
             Content = content;
+            Settings = GetSettings<SDSettings>();
             new Harmony("superdestroyer.prototype").PatchAll(typeof(SDMod).Assembly);
             SentryAutoloaderFence.InstallDeferred();
             SentryFragments.InstallDeferred();
-            Log.Message("[SuperDestroyer] 0.4.95.1 initialized. CE-first contracts, four-operator table loadouts, optional LITE equipment and physical transport bridge.");
+            Log.Message("[SuperDestroyer] 0.4.96 initialized. CE-first contracts, four-operator table loadouts, optional LITE equipment and physical transport bridge.");
         }
     }
 

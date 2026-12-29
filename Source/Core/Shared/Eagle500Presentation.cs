@@ -132,7 +132,7 @@ namespace SuperDestroyer
                     // incoming heading, including a head-on or rear approach.
                     float settle=Depth(step)/.365f;
                     aft=(aft+Vector3.forward*(.62f*settle*Mathf.Abs(aft.x))).normalized;
-                    EagleBlastRenderer.Entry(nose,aft,map,cell.GetTerrain(map).IsFloor,settle);
+                    if (GroundEffects.Enabled) EagleBlastRenderer.Entry(nose,aft,map,cell.GetTerrain(map).IsFloor,settle);
                 }
             }
             var matrix = Matrix4x4.TRS(nose.WithY(Effects.SignalDrawAltitude + .005f),

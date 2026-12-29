@@ -26,7 +26,7 @@ namespace SuperDestroyer
 
         internal static SentryGatlingContact Capture(Map map, Vector3 point, Vector3 direction, int projectile, Thing hit)
         {
-            if (map == null || map != Find.CurrentMap) return default;
+            if (!GroundEffects.Enabled || map == null || map != Find.CurrentMap) return default;
             if (hit != null)
             {
                 if (hit.TryGetComp<CompProjectileInterceptor>() != null ||

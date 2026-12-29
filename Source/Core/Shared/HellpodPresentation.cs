@@ -1,3 +1,4 @@
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -5,12 +6,26 @@ namespace SuperDestroyer
 {
     public static partial class SentryPresentation
     {
+        // Consumers such as Patriot can retire their dust-only event as soon as it ends.
+        internal const int LandingDustTicks = 54;
+        // External Hellbomb providers use their own CCE profile and our ground mark.
+        public static bool EagleCloudsEnabled => GroundEffects.DrawEagle500 != null;
+        public static int PersonnelLandingTicks => GroundEffects.Enabled ? 420 : LandingDustTicks;
+
+        public static void PodImpact(Map map, Vector3 point)
+        {
+            SentrySupport.Cue("SD_SentryDropImpact", map, point);
+            // Emit the stock puff once on impact, never from a repaint or a reload.
+            if (!GroundEffects.Enabled && map != null && map == Find.CurrentMap)
+                FleckMaker.ThrowDustPuff(point, map, 2.5f);
+        }
+
         public static void DrawHellpod(Thing_SDSentryDelivery pod)
         {
             if (!pod.FlightVisible) return;
             HellpodArtExtension art = pod.Art;
             int impactDust = 0, impactChunks = 0;
-            if (pod.Landed && pod.impactSucceeded)
+            if (pod.Landed && pod.impactSucceeded && GroundEffects.Enabled)
                 EagleBlastRenderer.HellpodLanding(pod.Map, pod.anchor, art, pod.impactTick, pod.DebrisSeed,
                     pod.lidEjected, pod.Opacity, out impactDust, out impactChunks);
             // Keep the real buried shell beneath the entire active turret. Its
@@ -82,6 +97,9 @@ namespace SuperDestroyer
         public static void DrawPersonnelLanding(Map map, IntVec3 cell, HellpodArtExtension art, int impact,
             int id, bool lidEjected, float opacity)
         {
+            // Patriot requests just the dust with null pod art. Its touchdown
+            // plume is independent of our pod impact switch and leaves no print.
+            if (art != null && !GroundEffects.Enabled) return;
             EagleBlastRenderer.HellpodLanding(map, cell, art, impact, unchecked(id * 486187739),
                 lidEjected, opacity, out _, out _);
         }
@@ -100,7 +118,7 @@ namespace SuperDestroyer
                 foreshortening -= .74f * tilt * tilt;
             }
             int landed = SDService.Tick - lid.landTick;
-            if (landed < 16)
+            if (landed < 0 || (landed < 16 && GroundEffects.Enabled))
                 EagleBlastRenderer.HellpodLid(lid, landed);
             Plane(MaterialFor(PodArt?.lidPath ?? "Things/Sentries/PodLid", queue), position,
                 lid.DrawYaw, new Vector3(size, 1, size * foreshortening), new Color(1, 1, 1, lid.Opacity));

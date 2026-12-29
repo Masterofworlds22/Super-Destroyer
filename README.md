@@ -1,6 +1,6 @@
 # Super Destroyer
 
-**RimWorld 1.7** · **Source snapshot 0.4.95.1** · Vanilla and Combat Extended
+**RimWorld 1.7** · **Source snapshot 0.4.96** · Vanilla and Combat Extended
 
 [Super Destroyer](https://github.com/Masterofworlds22/Super-Destroyer) by **Masterofworlds22** brings orbital fire support and Pelican expeditions to RimWorld. At a powered Galactic War Table, up to four colonists can assemble individual loadouts and pay for their contracts. Each destroyer arrives over the map and provides a limited window of support.
 
@@ -9,13 +9,29 @@
 - Board a Pelican, travel to another surface tile and deploy the crew in personnel Hellpods.
 - Spend the entire loadout on **Absolute Democracy** to direct a four-ship assault at one target area.
 
-## Workshop build 0.4.95.1
+## Workshop build 0.4.96
 
 The public build uses `mow.superdestroyer`, resolves `mow.seafweapons.lite` through the player-facing ID and includes the Pelican under the same ship package. The retired music track is absent from both variants.
 
 After configuring the build environment below, run `python Workshop/build.py ../workshop-overlay` to compile both backends in a temporary copy. Apply the files from that new folder to a clean copy of the pinned player package. The default build still reproduces the original developer package.
 
 [Workshop inputs and hashes](Workshop/manifest.json) identify the player ZIP and the changed files, including the external native icon and preview. The artwork is distributed separately.
+
+## Changes in 0.4.96
+
+Open **Options → Mod settings → Super Destroyer** to set the price of new loadouts from free to 10× in steps of 0.05×. The default is 1×. Each stratagem and the ship or fleet fee round up separately to whole silver. Absolute Democracy costs 28,000 silver at 1× and 280,000 at 10×. A free contract still requires a pawn at a powered War Table and follows the usual loadout, delivery and cooldown rules. Changing the price leaves existing contracts and item market values alone.
+
+The War Table closes about one real second after everyone at the table is ready, including while the game is paused. Open slots do not count. An incoming operator or an open Join menu keeps the table open.
+
+### Optional cinematic impacts
+
+Without **Cinematic Combat Effects**, strikes use standard RimWorld or Combat Extended impacts. Ships, aircraft, pods, projectiles, targeting beams, laser paths, audio and damage still work. The enhanced blast effects, landing prints and persistent scorch trails require a version of Cinematic Combat Effects that provides FieldEffects.GroundMarksV1 (1.0.0 RC 2 or compatible). Load it after Super Destroyer. Keep only one copy of each mod active.
+
+For mushroom clouds, use Cinematic Combat Effects 1.0.0 RC 3 or later with the MushroomCloudsV1 interface. It draws the Eagle 500 kg explosion and the compatible Patriot Hellbomb as separate effects. A Hellbomb never requests the Eagle cloud. Without this interface the 500 kg bomb keeps its ordinary explosion.
+
+In **Mod settings → Cinematic Combat Effects**, set crater and burn lifetimes independently. The default is five dry days each. Marks hold full strength for the first fifth of their lifetime, then fade. Rain speeds up outdoor weathering. The same settings cover compatible Patriot Hellbomb craters. The short-lived strafing pits, landing dust, real fires and flammable debris have their own timers.
+
+Home area cleaning starts off. When enabled, pawns assigned to Cleaning can remove settled cosmetic marks one tile at a time. Physical craters still need filling. To remove Cinematic Combat Effects, switch off Home cleaning, let time run until pending ground-cleaning jobs end, then save to a new slot before disabling the mod. Loading without it hides the old cosmetic overlays. A subsequent save discards them. Keep the original if you want to restore them.
 
 ## Changes in 0.4.95.1
 

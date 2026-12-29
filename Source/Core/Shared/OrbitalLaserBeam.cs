@@ -175,6 +175,7 @@ namespace SuperDestroyer
             Pool(hit,4.4f,3.75f,1.12f*pulse,.965f,.135f);
             Pool(hit,1.96f,1.74f,1.4f*pulse,.94f,.95f);
             Pool(hit,10f+4f*flash,.116f,.82f*pulse,.94f,.32f);
+            if (!GroundEffects.Enabled) return;
             if (age<21)
             {
                 float r = age/21f, diam = .75f+8f*(1-(1-r)*(1-r));

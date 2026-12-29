@@ -261,7 +261,7 @@ namespace SuperDestroyer.PelicanConcept
                 if (!PersonnelPods.CanTargetLanding(Map, LandingCell, out string invalid))
                 { Hold("Landing invalid before impact: " + invalid); return; }
                 Impacted = true;
-                SentrySupport.Cue("SD_SentryDropImpact", Map, LandingCell.ToVector3Shifted());
+                SentryPresentation.PodImpact(Map, LandingCell.ToVector3Shifted());
                 if (Map == Find.CurrentMap && Find.CameraDriver != null && Find.CameraDriver.CurrentViewRect.Contains(LandingCell))
                     Find.CameraDriver.shaker.DoShake(.12f);
                 ApplyLandingImpact();

@@ -3,7 +3,7 @@
   <name>Super Destroyer</name>
   <author>Masterofworlds22</author>
   <packageId>mow.superdestroyer</packageId>
-  <modVersion>0.4.95.1</modVersion>
+  <modVersion>0.4.96</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -21,7 +21,7 @@
     <li>nals.facialanimation</li>
     <li>nals.facialanimationexperimentals</li>
   </loadAfter>
-  <description>Hire a Super Destroyer to call in orbital strikes, Eagle air support and supplies.</description>
+  <description>Hire a Super Destroyer to call in orbital strikes, Eagle air support and supplies. Enable Cinematic Combat Effects for enhanced impacts, craters, burn trails and optional Home area cleaning.</description>
   <incompatibleWith>
     <li>superdestroyer.prototype</li>
     <li>superdestroyer.pelicanconcept</li>

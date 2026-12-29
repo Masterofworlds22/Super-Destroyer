@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
@@ -21,7 +22,7 @@ namespace SuperDestroyer
         {
             public Vector3 point, forward;
             public int born, seed, projectile;
-            public bool main, water, hard, airstrike, elevated, precision, heavy;
+            public bool main, eagle, water, hard, airstrike, elevated, precision, heavy;
             // Screen feedback belongs only to the person watching a live hit.
             // A load or a map change must never reissue a camera impulse.
             public bool sustain;
@@ -34,6 +35,7 @@ namespace SuperDestroyer
                 Scribe_Values.Look(ref seed,"seed");
                 Scribe_Values.Look(ref projectile,"id");
                 Scribe_Values.Look(ref main,"blast");
+                if (main) Scribe_Values.Look(ref eagle,"eagle500");
                 Scribe_Values.Look(ref airstrike,"airstrike");
                 Scribe_Values.Look(ref precision,"precision");
                 Scribe_Values.Look(ref heavy,"heavy");
@@ -99,6 +101,7 @@ namespace SuperDestroyer
                 this.map=map; kind=explosionDef; payload=round.def; projectile=round.thingIDNumber;
                 this.direction=direction; this.effect=effect;
                 prior=null;
+                if (!GroundEffects.Enabled) return;
                 foreach (var thing in map.listerThings.ThingsOfDef(kind))
                     if (thing is Explosion e && e.projectile==payload)
                         (prior ??= new HashSet<int>()).Add(e.thingIDNumber);
@@ -106,6 +109,7 @@ namespace SuperDestroyer
 
             public void Finish()
             {
+                if (!GroundEffects.Enabled) return;
                 foreach (var thing in map.listerThings.ThingsOfDef(kind))
                 {
                     if (!(thing is Explosion e) || e.projectile!=payload || prior?.Contains(e.thingIDNumber)==true) continue;
@@ -190,6 +194,16 @@ namespace SuperDestroyer
             Vector3 hit = bomb.contactPosition.Yto0();
             IntVec3 cell = hit.ToIntVec3();
             if (!cell.InBounds(map) || tick != SDService.Tick) return;
+            if (!GroundEffects.Enabled || (main && call.bomb500 == null && GroundEffects.DrawEagle500 == null))
+            {
+                // A regular 500 kg explosion supplies its own flash. External
+                // visual-only callers such as Patriot suppress the native one.
+                if (map == Find.CurrentMap && !main)
+                    FleckMaker.Static(cell, map, FleckDefOf.ShotHit_Dirt, 2f);
+                else if (map == Find.CurrentMap && call.bomb500 == null && main)
+                    FleckMaker.Static(cell, map, FleckDefOf.ExplosionFlash, 36f);
+                return;
+            }
             bursts ??= new List<Burst>(4);
             foreach (Burst b in bursts)
                 if (b.projectile == bomb.projectileId && b.main == main) return;
@@ -197,6 +211,7 @@ namespace SuperDestroyer
             Burst current = new Burst {
                 point = hit, forward = Eagle500Bombs.AircraftDirection(call), born = tick,
                 seed = unchecked(call.seed*31+call.id), projectile = bomb.projectileId, main = main,
+                eagle = main && call.bomb500 != null,
                 water = terrain.IsWater, hard = terrain.IsFloor
             };
             bursts.Add(current);
@@ -244,6 +259,31 @@ namespace SuperDestroyer
             }
         }
 
+        internal void CollectCraters(HashSet<IntVec3> cells)
+        {
+            if (marks == null || disposed) return;
+            int now = SDService.Tick, life = GroundEffects.CraterLifetime;
+            foreach (var mark in marks) mark.Collect(map, cells, now, life);
+        }
+
+        internal bool CraterAt(IntVec3 cell, bool clear)
+        {
+            if (marks == null || disposed) return false;
+            int now = SDService.Tick, life = GroundEffects.CraterLifetime;
+            bool changed = false;
+            for (int i = marks.Count - 1; i >= 0; --i)
+            {
+                var mark = marks[i];
+                if (!mark.MarkAt(cell, now, life, clear)) continue;
+                if (!clear) return true;
+                changed = true;
+                if (!mark.Empty) continue;
+                mark.Dispose();
+                marks.RemoveAt(i);
+            }
+            return changed;
+        }
+
         void SurfaceChanged(IntVec3 cell)
         {
             if (marks != null)
@@ -264,7 +304,14 @@ namespace SuperDestroyer
                 if (age < 0 || age >= b.Lifetime || !view.Contains(b.point.ToIntVec3())) continue;
                 if (b.precision) EagleBlastRenderer.Precision(map,b.point,b.forward,b.seed,b.water,b.hard,age,b.heavy,b.elevated);
                 else if (b.airstrike) EagleBlastRenderer.Airstrike(map,b.point,b.forward,b.seed,b.water,b.hard,b.elevated,age);
-                else EagleBlastRenderer.Draw(map,b.point,b.forward,b.seed,b.main,b.water,b.hard,age);
+                else if (b.main)
+                {
+                    // Only real Eagle bombs use this profile. A Patriot fuse draws
+                    // its own CCE cloud and uses this event just for shake and soot.
+                    if (!b.eagle || GroundEffects.DrawEagle500 == null) continue;
+                    GroundEffects.DrawEagle500(map,b.point,age,b.seed,b.water,b.hard);
+                }
+                else EagleBlastRenderer.DrawLanding(map,b.point,b.forward,b.seed,b.water,b.hard,age);
                 DrawCount++;
             }
         }
@@ -279,8 +326,16 @@ namespace SuperDestroyer
         {
             base.FinalizeInit();
             map.events.TerrainChanged -= SurfaceChanged;
+            // Read old saves normally but never replay a disabled cosmetic layer.
+            if (!GroundEffects.Enabled) { marks = null; bursts = null; return; }
             map.events.TerrainChanged += SurfaceChanged;
             bursts?.RemoveAll(b=>b==null || !b.point.ToIntVec3().InBounds(map));
+            // Older saves stored the same main event for both types. Only
+            // restore the cloud when it matches an actual Eagle projectile.
+            if (bursts != null && SDService.Registry?.calls is List<CallRecord> calls)
+                foreach (Burst b in bursts)
+                    if (b.main && !b.eagle)
+                        b.eagle = calls.Exists(c => c?.map == map && c.bomb500?.projectileId == b.projectile);
             Prune(SDService.Tick);
         }
 

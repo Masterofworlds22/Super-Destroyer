@@ -194,8 +194,13 @@ namespace SuperDestroyer
     public static class SDService
     {
         public const int ShipFee = 1000, FleetFee = 4 * ShipFee;
+        // Keep base prices and saved equipment manifests independent of the current discount.
+        // Round once per line so the picker, fee breakdown and final debit always agree.
+        static long Scale(int cost) => ((long)cost * (SDMod.Settings?.PricePercent ?? 100) + 99) / 100;
+        public static int SingleShipPrice => (int)Scale(ShipFee);
+        public static int FleetPrice => (int)Scale(FleetFee);
         public static int HireFee(IEnumerable<StratagemKind> selection)
-            => selection.Contains(StratagemKind.AbsoluteDemocracy) ? FleetFee : ShipFee;
+            => selection.Contains(StratagemKind.AbsoluteDemocracy) ? FleetPrice : SingleShipPrice;
 #if SD_VANILLA
         public static readonly IReadOnlyList<StratagemKind> SupportedKinds = Array.AsReadOnly(new[] { StratagemKind.Precision, StratagemKind.Gatling, StratagemKind.Laser, StratagemKind.Barrage380, StratagemKind.Barrage120, StratagemKind.BarrageWalking, StratagemKind.Strafe, StratagemKind.Airstrike, StratagemKind.Bomb500, StratagemKind.SentryGatling, StratagemKind.SupportEAT17, StratagemKind.SentryAutocannon, StratagemKind.SupportMG43, StratagemKind.SupportGR8, StratagemKind.SupportAC8, StratagemKind.SupportAPW1, StratagemKind.SupportLAS98, StratagemKind.SupportGL21, StratagemKind.SupportMG206, StratagemKind.SupportFLAM40, StratagemKind.SupportARC3, StratagemKind.SupportLAS99, StratagemKind.SupportM105, StratagemKind.SupportCQC1, StratagemKind.SupportMLS4X, StratagemKind.SentryRocket, StratagemKind.AbsoluteDemocracy });
 #else
@@ -221,27 +226,55 @@ namespace SuperDestroyer
         public static StratagemKind[] LegacyLoadout() => new[] { StratagemKind.Precision, StratagemKind.Gatling, StratagemKind.Laser, StratagemKind.Strafe };
 #endif
         public static bool TryQuote(IEnumerable<StratagemKind> selection, out int quote, out string reason)
+            => TryQuote(selection?.ToList(), null, out quote, out reason);
+
+        internal static bool TryQuote(List<StratagemKind> chosen, List<EquipmentManifest> purchases,
+            out int quote, out string reason)
         {
             quote = 0; reason = null;
-            List<StratagemKind> chosen = selection?.ToList();
             if (chosen == null || chosen.Count < 1 || chosen.Count > 4) reason = "Choose between one and four stratagems.";
             else if (chosen.Count > 1 && chosen.Contains(StratagemKind.AbsoluteDemocracy)) reason = FleetAssault.Exclusive;
             else if (chosen.Distinct().Count() != chosen.Count) reason = "Each stratagem may occupy only one slot.";
             else if (chosen.Any(kind => !NewPurchaseAllowed(kind))) reason = "The selected stratagem is not available.";
             if (reason != null) return false;
-            int total = HireFee(chosen);
+            long total = HireFee(chosen);
             foreach (StratagemKind kind in chosen)
             {
-                if (EquipmentCatalogue.IsWeapon(kind))
-                {
-                    if (!EquipmentCatalogue.TryInclusionCost(kind, out int equipmentCost, out reason)) return false;
-                    total = checked(total + equipmentCost); continue;
-                }
                 StratagemDef def = DefDatabase<StratagemDef>.AllDefsListForReading.FirstOrDefault(d => d.kind == kind);
-                if (def == null || def.inclusionCost <= 0) { reason = "The selected stratagem does not have an available hire price."; return false; }
-                total = checked(total + def.inclusionCost);
+                if (!TryPrice(def, purchases, out int price, out reason)) return false;
+                total += price;
             }
-            quote = total; return true;
+            if (total > int.MaxValue) { reason = "This loadout exceeds the silver limit."; return false; }
+            quote = (int)total;
+            return true;
+        }
+
+        internal static bool TryPrice(StratagemDef def, List<EquipmentManifest> purchases, out int price, out string reason)
+        {
+            price = 0;
+            reason = "The selected stratagem does not have an available hire price.";
+            if (def == null) return false;
+            int cost = def.inclusionCost;
+            if (EquipmentCatalogue.IsWeapon(def.kind))
+            {
+                if (purchases == null)
+                {
+                    if (!EquipmentCatalogue.TryInclusionCost(def.kind, out cost, out reason)) return false;
+                }
+                else
+                {
+                    // Re-resolve the exact bundle before taking payment, even when it is free.
+                    if (!EquipmentCatalogue.TrySnapshot(def.kind, out EquipmentManifest paid, out reason)) return false;
+                    purchases.Add(paid);
+                    cost = paid.quotedInclusionCost;
+                }
+            }
+            if (cost <= 0) { reason = "The selected stratagem does not have an available hire price."; return false; }
+            long scaled = Scale(cost);
+            if (scaled > int.MaxValue) { reason = "This stratagem exceeds the silver limit."; return false; }
+            price = (int)scaled;
+            reason = null;
+            return true;
         }
         public static GameComponent_SD Registry => Current.Game?.GetComponent<GameComponent_SD>();
         public static int Tick => Find.TickManager?.TicksGame ?? 0;
@@ -349,23 +382,13 @@ namespace SuperDestroyer
             if (!AtContractTable(pawn, console)) { reason = "Operator must be at a powered Galactic War table."; return false; }
             // Copy before validating or debiting: callers cannot mutate the purchased loadout.
             List<StratagemKind> snapshot = selected?.ToList();
-            if (!SDService.TryQuote(snapshot, out int quote, out reason)) return false;
             List<EquipmentManifest> equipmentSnapshots = new List<EquipmentManifest>();
-            quote = SDService.HireFee(snapshot);
-            foreach (StratagemKind kind in snapshot)
-            {
-                if (EquipmentCatalogue.IsWeapon(kind))
-                {
-                    if (!EquipmentCatalogue.TrySnapshot(kind, out EquipmentManifest paid, out reason)) return false;
-                    equipmentSnapshots.Add(paid); quote = checked(quote + paid.quotedInclusionCost);
-                }
-                else quote = checked(quote + StratagemDef.For(kind).inclusionCost);
-            }
+            if (!SDService.TryQuote(snapshot, equipmentSnapshots, out int quote, out reason)) return false;
             if (expectedQuote.HasValue && expectedQuote.Value != quote)
             { reason = "The price changed to " + quote.ToString("N0") + " silver. Review and confirm the new total."; return false; }
             if (!AtContractTable(pawn, console)) { reason = "Operator must be at a powered Galactic War table."; return false; }
-            List<Thing> silver = AvailableSilver(pawn);
-            if (silver.Sum(t => t.stackCount) < quote) { reason = "Requires " + quote.ToString("N0") + " reachable, unforbidden silver."; return false; }
+            IEnumerable<Thing> silver = quote == 0 ? Enumerable.Empty<Thing>() : AvailableSilver(pawn);
+            if (silver.Sum(t => (long)t.stackCount) < quote) { reason = "Requires " + quote.ToString("N0") + " reachable, unforbidden silver."; return false; }
             if (!CanQueueContract(pawn, out reason)) return false;
             // On RimWorld's single simulation thread, validation and the completed debit form one transaction.
             int remaining = quote;

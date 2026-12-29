@@ -43,6 +43,7 @@ namespace SuperDestroyer
             if (!tracks.TryGetValue(call.id, out Track t))
             {
                 tracks.Add(call.id, t = new Track { lastSeen = tick });
+                if (!GroundEffects.Enabled) return t;
                 // Rebuild only the missing part of this stroke after a reload.
                 // Never join a previous stroke to the new one across a dark gap.
                 if (call.globeRadius>0f)
@@ -64,6 +65,7 @@ namespace SuperDestroyer
             Track t = GetTrack(call, tick);
             t.lastSeen = tick;
             t.beam.Observe(call, tick);
+            if (!GroundEffects.Enabled) return;
             if (t.line.Count == 0) t.line.Add(call.position);
             Vector3 a = t.line[t.line.Count-1];
             float d2 = (a-call.position).MagnitudeHorizontalSquared();
@@ -79,7 +81,7 @@ namespace SuperDestroyer
 
         public void BeginPulse(CallRecord call)
         {
-            if (!tracks.TryGetValue(call.id, out Track t)) return;
+            if (!GroundEffects.Enabled || !tracks.TryGetValue(call.id, out Track t)) return;
             t.reached.Clear();
             t.tracing = true;
         }
@@ -175,25 +177,43 @@ namespace SuperDestroyer
             if (marks.TryGetValue(cell, out Mark mark) && Covered(mark)) Remove(cell);
         }
 
-        // One dry day at full opacity, then four days of fading. Full rain
-        // doubles the outdoor weathering rate. Heat always cools in game ticks.
-        const int Day = 60000, Lifetime = 5*Day;
+        internal void CollectBurns(HashSet<IntVec3> cells)
+        {
+            int now = SDService.Tick, life = Lifetime;
+            foreach (Mark mark in marks.Values)
+                if (map.areaManager.Home[mark.cell] && mark.Cleanable(now, life)) cells.Add(mark.cell);
+        }
+
+        internal bool BurnAt(IntVec3 cell, bool clear)
+        {
+            if (!marks.TryGetValue(cell, out Mark mark)) return false;
+            int now = SDService.Tick;
+            if (!mark.Cleanable(now, Lifetime)) return false;
+            if (clear) Remove(cell);
+            return true;
+        }
+
+        // Hold the first fifth at full strength. Rain ages outdoor cells faster.
+        // The texture cache and the heat clock are independent of this setting.
+        const int Day = 60000;
+        static int Lifetime => GroundEffects.BurnLifetime;
         void Weather(int tick, float rain)
         {
             int elapsed = Mathf.Clamp(tick-lastWeatherTick,0,250);
             lastWeatherTick = tick;
             int extra = Mathf.RoundToInt(elapsed*Mathf.Clamp01(rain));
+            int life = Lifetime, full = life/5;
             foreach (Mark m in marks.Values)
             {
                 if (extra > 0 && !m.cell.Roofed(map))
                     m.rain += Mathf.Min(extra,Mathf.Max(0,tick-m.born));
-                if (m.Age(tick) >= Lifetime || Covered(m)) expired.Add(m.cell);
+                if (m.Age(tick) >= life || Covered(m)) expired.Add(m.cell);
                 else
                 {
                     if (tick-m.born >= TimeHot) m.Cool();
                     // A cold mark does not need another upload until its
                     // opacity changes by a visible step.
-                    int fade = Math.Max(0,m.Age(tick)-Day)/800;
+                    int fade = 300 * Math.Max(0,m.Age(tick)-full) / (life-full);
                     if (fade != m.fadeStep) { m.fadeStep=fade; m.patch.dirty=true; }
                 }
             }
@@ -251,6 +271,7 @@ namespace SuperDestroyer
         {
             base.FinalizeInit();
             map.events.TerrainChanged -= OnTerrainChanged;
+            if (!GroundEffects.Enabled) { saved = null; return; }
             map.events.TerrainChanged += OnTerrainChanged;
             if (saved == null) return;
             int now = SDService.Tick;

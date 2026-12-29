@@ -718,7 +718,7 @@ namespace SuperDestroyer
                 Thing[] occupants = footprint.SelectMany(c => c.GetThingList(map)).Where(t => t != this && !t.Destroyed
                     && (t is Pawn || t.def.useHitPoints) && !(t is Projectile)).Distinct().OrderBy(t => t.thingIDNumber).ToArray();
                 SentrySupport.DeliveryImpacts++;
-                SentrySupport.Cue("SD_SentryDropImpact", map, SentrySupport.Center(anchor));
+                SentryPresentation.PodImpact(map, SentrySupport.Center(anchor));
                 if (map == Find.CurrentMap && Find.CameraDriver != null && Find.CameraDriver.CurrentViewRect.Contains(anchor))
                 {
                     Find.CameraDriver.shaker.DoShake(.12f);

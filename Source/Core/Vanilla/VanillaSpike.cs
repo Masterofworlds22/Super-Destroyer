@@ -23,16 +23,17 @@ namespace SuperDestroyer
                 throw new InvalidOperationException("This save contains stratagem data for a different combat backend. Restore the original mod configuration before loading.");
         }
     }
-    public sealed class SDMod : Mod
+    public sealed partial class SDMod : Mod
     {
         public new static ModContentPack Content;
         public SDMod(ModContentPack content) : base(content)
         {
             Content = content;
+            Settings = GetSettings<SDSettings>();
             if (LoadedModManager.RunningModsListForReading.Any(m => m.PackageIdPlayerFacing.Equals("ceteam.combatextended", StringComparison.OrdinalIgnoreCase)))
                 throw new InvalidOperationException("Combat Extended is active. Load the matching Super Destroyer combat backend.");
             new Harmony("superdestroyer.prototype").PatchAll(typeof(SDMod).Assembly);
-            Log.Message("[SuperDestroyer] 0.4.95.1 RimWorld combat backend initialized.");
+            Log.Message("[SuperDestroyer] 0.4.96 RimWorld combat backend initialized.");
         }
     }
     public static class SDArgs

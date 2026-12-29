@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -16,12 +17,13 @@ namespace SuperDestroyer
         int Scale => Side==LegacySide ? 16 : 12;
         int Width => Side*Scale;
         float Radius => Side==SmallSide ? 3f : Side==PrecisionSide ? 4f : Side==LegacySide ? 4.8f : Side==HeavySide ? 5.5f : 7.5f;
-        const int Day = 60000, Lifetime = 5*Day;
         float x, z;
         int seed, born, lastWeather, lastView;
         int[] rain;
         TerrainDef[] surfaces;
         byte[] opacity;
+        struct Coverage { public ushort scanned; public byte peak; }
+        Coverage[] coverage;
         int left, bottom, count;
         bool dirty;
         Material mat;
@@ -99,7 +101,8 @@ namespace SuperDestroyer
 
         public bool Alive(Map map, int now)
         {
-            if (map == null || rain == null || born < 0 || now < born || now-born >= Lifetime) return false;
+            int lifetime = GroundEffects.CraterLifetime;
+            if (map == null || rain == null || born < 0 || now < born || now-born >= lifetime) return false;
             if (surfaces == null)
             {
                 if (!float.IsFinite(x) || !float.IsFinite(z) || x<0 || x>=map.Size.x || z<0 || z>=map.Size.z)
@@ -112,7 +115,7 @@ namespace SuperDestroyer
                 {
                     var c = Cell(i);
                     float dx = c.x+.5f-x, dz = c.z+.5f-z;
-                    if (rain[i]<0 || rain[i]>=Lifetime || dx*dx+dz*dz > (Radius+.8f)*(Radius+.8f) ||
+                    if (rain[i]<0 || rain[i]>=lifetime || dx*dx+dz*dz > (Radius+.8f)*(Radius+.8f) ||
                         !c.InBounds(map) || !Accepts(c.GetTerrain(map)) || c.GetRoof(map)?.isThickRoof == true)
                     { rain[i]=-1; continue; }
                     count++;
@@ -126,7 +129,7 @@ namespace SuperDestroyer
                 if (rain[i]<0) continue;
                 IntVec3 c = Cell(i);
                 if (extra>0 && !c.Roofed(map)) rain[i]+=extra;
-                UpdateCell(map,c,i,now);
+                UpdateCell(map,c,i,now,lifetime);
             }
             if (texture != null && now-lastView>600) ReleaseView();
             return count>0;
@@ -134,14 +137,79 @@ namespace SuperDestroyer
 
         IntVec3 Cell(int i) => new IntVec3(left+i%Side,0,bottom+i/Side);
 
+        // A nonnegative rain entry can still be transparent padding. Check until
+        // the first surviving pixel after a cleaning job, without allocating a view.
+        internal bool Empty
+        {
+            get
+            {
+                if (count == 0) return true;
+                for (int i=0; i<Cells; ++i)
+                    if (rain[i]>=0 && HasInk(i)) return false;
+                return true;
+            }
+        }
+
+        // Only resume sampling if all previous pixels have faded below Draw's
+        // integer cutoff. Offscreen marks do not need a full texture for cleaning.
+        bool HasInk(int i)
+        {
+            int alpha=opacity[i];
+            if (alpha==0) return false;
+            coverage ??= new Coverage[Cells];
+            ref Coverage c=ref coverage[i];
+            if (c.peak*alpha>=255) return true;
+            int s=Scale, x0=i%Side*s, z0=i/Side*s;
+            while (c.scanned<s*s)
+            {
+                int j=c.scanned++, u=x0+j%s, v=z0+j/s;
+                byte a=density==null ? Soot(u,v).a : density[v*Width+u];
+                if (a<=c.peak) continue;
+                c.peak=a;
+                if (a*alpha>=255) return true;
+            }
+            return false;
+        }
+
+        bool Cleanable(int i, int age, int life)
+            => rain[i]>=0 && age+rain[i]<life && HasInk(i);
+
+        internal void Collect(Map map, HashSet<IntVec3> cells, int now, int life)
+        {
+            if (opacity == null || now-born < GroundEffects.Settled || now-born >= life) return;
+            for (int i=0; i<Cells; i++)
+            {
+                if (rain[i] < 0) continue;
+                var c=Cell(i);
+                if (map.areaManager.Home[c] && Cleanable(i, now-born, life)) cells.Add(c);
+            }
+        }
+
+        internal bool MarkAt(IntVec3 cell, int now, int life, bool clear)
+        {
+            int u=cell.x-left, v=cell.z-bottom;
+            if (opacity == null || (uint)u >= Side || (uint)v >= Side || now-born < GroundEffects.Settled) return false;
+            int i=v*Side+u;
+            if (!Cleanable(i, now-born, life)) return false;
+            if (clear)
+            {
+                // The existing excluded-cell sentinel also survives save/load.
+                rain[i]=-1;
+                opacity[i]=0;
+                count--;
+                dirty=true;
+            }
+            return true;
+        }
+
         public void TerrainChanged(Map map, IntVec3 cell)
         {
             int u=cell.x-left, v=cell.z-bottom;
             if (surfaces==null || (uint)u>=Side || (uint)v>=Side || rain[v*Side+u]<0) return;
-            UpdateCell(map,cell,v*Side+u,SDService.Tick);
+            UpdateCell(map,cell,v*Side+u,SDService.Tick,GroundEffects.CraterLifetime);
         }
 
-        void UpdateCell(Map map, IntVec3 cell, int i, int now)
+        void UpdateCell(Map map, IntVec3 cell, int i, int now, int lifetime)
         {
             TerrainDef t = map.terrainGrid.TerrainAtIgnoreTemp(map.cellIndices.CellToIndex(cell));
             int age = now-born+rain[i];
@@ -149,13 +217,13 @@ namespace SuperDestroyer
             // back down must then remove the char, even within a single tick.
             bool covered = surfaces[i]!=null && surfaces[i]!=t && t!=null && t.IsFloor;
             surfaces[i] = t;
-            if (age>=Lifetime || covered || !Accepts(t) || cell.GetRoof(map)?.isThickRoof==true)
+            if (age>=lifetime || covered || !Accepts(t) || cell.GetRoof(map)?.isThickRoof==true)
             {
                 rain[i]=-1;
                 count--;
-                age=Lifetime;
+                age=lifetime;
             }
-            byte a=(byte)Mathf.RoundToInt(255f*Mathf.Clamp01((Lifetime-age)/(float)(Lifetime-Day)));
+            byte a=(byte)Mathf.RoundToInt(255f*Mathf.Clamp01((lifetime-age)/(float)(lifetime-lifetime/5)));
             if (a!=opacity[i]) { dirty=true; opacity[i]=a; }
         }
 
@@ -234,7 +302,7 @@ namespace SuperDestroyer
 
         public void Draw(Map map, int now)
         {
-            if (map!=Find.CurrentMap || now-born<4 || now-born>=Lifetime || count==0 ||
+            if (map!=Find.CurrentMap || now-born<4 || now-born>=GroundEffects.CraterLifetime || count==0 ||
                 rain==null || Find.CameraDriver==null) return;
             CellRect view=Find.CameraDriver.CurrentViewRect;
             if (left>view.maxX || left+Side<=view.minX || bottom>view.maxZ || bottom+Side<=view.minZ) return;
@@ -262,7 +330,7 @@ namespace SuperDestroyer
         public void Dispose()
         {
             ReleaseView();
-            rain=null; surfaces=null; opacity=null;
+            rain=null; surfaces=null; opacity=null; coverage=null;
         }
     }
 }

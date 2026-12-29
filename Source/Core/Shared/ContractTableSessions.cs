@@ -107,7 +107,7 @@ namespace SuperDestroyer
         }
         public bool TryPreview(int column, out int quote, out int available, out string reason)
         {
-            quote = SDService.ShipFee; available = 0;
+            quote = SDService.SingleShipPrice; available = 0;
             if (!Editable(column, out ContractTableParticipant participant, out reason)) return false;
             // Each preview describes this pawn's access to the same live stacks;
             // four previews must never be added into an invented resource pool.
@@ -115,7 +115,7 @@ namespace SuperDestroyer
             GameComponent_SD registry = SDService.Registry;
             if (registry == null) { reason = "The contract registry is unavailable."; return false; }
             if (!registry.CanQueueContract(participant.Pawn, out reason)) return false;
-            available = GameComponent_SD.AvailableSilver(participant.Pawn).Sum(t => t.stackCount);
+            available = (int)Math.Min(int.MaxValue, GameComponent_SD.AvailableSilver(participant.Pawn).Sum(t => (long)t.stackCount));
             if (!SDService.TryQuote(participant.SelectedKinds, out int current, out reason)) return false;
             quote = current; return true;
         }

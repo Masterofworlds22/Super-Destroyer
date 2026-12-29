@@ -127,6 +127,7 @@ namespace SuperDestroyer
         {
             base.FinalizeInit();
             map.events.TerrainChanged-=SurfaceChanged;
+            if (!GroundEffects.Enabled) { strikes = null; return; }
             map.events.TerrainChanged+=SurfaceChanged;
             strikes?.RemoveAll(s=>s==null || !s.cell.InBounds(map));
             Prune(SDService.Tick);

@@ -76,7 +76,7 @@ namespace SuperDestroyer
                 if (map == Find.CurrentMap && call.emissionCursor % 3 == 0)
                 {
                     FleckMaker.Static(call.position, map, FleckDefOf.ShotHit_Dirt, 1.4f);
-                    if (HeatContacts > before)
+                    if (GroundEffects.Enabled && HeatContacts > before)
                         FleckMaker.Static(call.position, map, DefDatabase<FleckDef>.GetNamed("SD_LaserScorch"), 3f);
                 }
             }
@@ -249,6 +249,8 @@ namespace SuperDestroyer
 
     public sealed class Thing_SDLaserEmbers : Filth
     {
+        // The flammable thing and its expiry are gameplay, even with stock visuals.
+        public override Graphic Graphic => GroundEffects.Enabled ? base.Graphic : ThingDefOf.Filth_Ash.graphicData.Graphic;
         int expires = -1;
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
         { base.SpawnSetup(map, respawningAfterLoad); if (!respawningAfterLoad) expires = SDService.Tick + 600; }

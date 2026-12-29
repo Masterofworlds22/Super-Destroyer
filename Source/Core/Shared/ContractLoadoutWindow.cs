@@ -50,6 +50,8 @@ namespace SuperDestroyer
         readonly int[] shownQuote = { -1, -1, -1, -1 };
         readonly string[] notices = new string[4];
         string openingFailure;
+        FloatMenu joinMenu;
+        float closeAt = -1f;
         Vector2 pickerScroll;
         int pickerColumn = -1, pickerSlot = -1, keyboardIndex;
         SDLoadoutCategory pickerCategory;
@@ -240,8 +242,31 @@ namespace SuperDestroyer
             SDLoadoutAudio.Update();
         }
 
+        public override void WindowUpdate()
+        {
+            base.WindowUpdate();
+            if (!ContractTableSessions.ValidTable(session) || joinMenu?.IsOpen == true)
+            {
+                closeAt = -1f;
+                return;
+            }
+            bool occupied = false;
+            for (int i = 0; i < session.Participants.Count; i++)
+            {
+                ContractTableParticipant p = session.Participants[i];
+                if (p == null) continue;
+                if (!p.Committed) { closeAt = -1f; return; }
+                occupied = true;
+            }
+            // Give the last READY state a moment on screen, even while paused.
+            if (!occupied) closeAt = -1f;
+            else if (closeAt < 0f) closeAt = Time.realtimeSinceStartup + 1f;
+            else if (Time.realtimeSinceStartup >= closeAt) Close();
+        }
+
         public override void PreClose()
         {
+            if (joinMenu?.IsOpen == true) joinMenu.Close(false);
             ReleasePortraits();
             session?.Close();
             SDLoadoutAudio.Update();
@@ -427,9 +452,10 @@ namespace SuperDestroyer
             int fee = Mathf.Max(0, quote - hire);
             string total = quote.ToString("N0") + " silver";
             string cost = p.Committed ? "PREPAID · #" + p.CommittedContractId
+                : valid && quote == 0 ? "Free loadout"
                 : valid ? "Cost  " + (l.Compact ? "" : hire.ToString("N0") + " + " + fee.ToString("N0") + " = ") + total
-                : previewFleet ? SDService.FleetFee.ToString("N0") + " fleet fee + legendary stratagem"
-                : "1,000 ship fee + selected items";
+                : previewFleet ? SDService.FleetPrice.ToString("N0") + " fleet fee + legendary stratagem"
+                : SDService.SingleShipPrice.ToString("N0") + " ship fee + selected items";
             Rect costRect = new Rect(card.x + 10, costsY, card.width - 20, 21);
             SDLoadoutDrawing.FittedLabel(costRect, cost, styles.Cost, 10);
             Rect hintRect = new Rect(card.x + 10, costsY + 21, card.width - 20, Mathf.Max(20, l.PayButtons[column].y - costsY - 24));
@@ -449,7 +475,7 @@ namespace SuperDestroyer
                     SDLoadoutDrawing.FittedLabel(note, line, styles.Muted, 10);
                 }
                 SDLoadoutDrawing.FittedLabel(new Rect(hintRect.x, hintRect.y, hintRect.width, 19), balance, shortfall > 0 ? styles.YellowSmall : styles.Small, 10);
-                string feeLabel = hire == SDService.FleetFee ? " fleet fee + " : " ship fee + ";
+                string feeLabel = p.SelectionSlots.Contains(StratagemKind.AbsoluteDemocracy) ? " fleet fee + " : " ship fee + ";
                 TooltipHandler.TipRegion(costRect, hire.ToString("N0") + feeLabel + fee.ToString("N0") + " loadout = " + total);
                 TooltipHandler.TipRegion(hintRect, tip);
                 if (!ready) TooltipHandler.TipRegion(l.PayButtons[column], shortfall > 0 ? tip : "Wait for this pawn to reach the table before paying.");
@@ -462,7 +488,7 @@ namespace SuperDestroyer
             }
             string button = p.Committed ? "READY" : !valid ? "CHOOSE STRATAGEMS"
                 : shortfall > 0 ? shortfall.ToString("N0") + " SILVER SHORT"
-                : !ready ? "AWAITING ARRIVAL" : "PAY " + quote.ToString("N0") + " & READY";
+                : !ready ? "AWAITING ARRIVAL" : quote == 0 ? "READY FOR FREE" : "PAY " + quote.ToString("N0") + " & READY";
             if (SDLoadoutDrawing.Button(l.PayButtons[column], button, styles.Button, ready, p.Committed || ready)
                 && !PayReady(column, out string failed) && !string.IsNullOrEmpty(failed)) SDService.Reject(failed);
             if (!p.Committed && !session.Closed && SDLoadoutDrawing.Button(l.CancelButtons[column], "Leave table", styles.SmallCenter, true, false))
@@ -480,11 +506,13 @@ namespace SuperDestroyer
             List<FloatMenuOption> options = table.Map.mapPawns.FreeColonistsSpawned.Where(p => !joined.Contains(p) && GameComponent_SD.ConsoleReady(p, table))
                 .OrderBy(p => p.LabelShort).Select(p => new FloatMenuOption(p.LabelShortCap, () =>
                 {
+                    if (!IsOpen || !ContractTableSessions.ValidTable(session)) return;
                     if (!ContractTableSessions.TryJoin(table, new[] { p }, out _, out string reason)) SDService.Reject(reason);
                 })).ToList();
             if (options.Count == 0) { SDService.Reject("No eligible unjoined operator can reach this Galactic War table."); return; }
-            FloatMenu menu = new FloatMenu(options) { forcePause = false };
-            Find.WindowStack.Add(menu);
+            closeAt = -1f;
+            joinMenu = new FloatMenu(options) { forcePause = false };
+            Find.WindowStack.Add(joinMenu);
         }
 
         void DrawPicker(SDContractLoadoutLayout l)
@@ -569,8 +597,8 @@ namespace SuperDestroyer
             bool priced = TryDisplayPrice(def, out int price, out string reason);
             string inclusion = priced ? "INCLUSION  " + price.ToString("N0") + " SILVER" : "UNAVAILABLE · " + reason;
             if (priced && def.kind == StratagemKind.AbsoluteDemocracy)
-                inclusion = l.Compact ? "TOTAL  " + (price + SDService.FleetFee).ToString("N0") + " SILVER"
-                    : (price + SDService.FleetFee).ToString("N0") + " SILVER · FLEET FEE INCLUDED";
+                inclusion = l.Compact ? "TOTAL  " + ((long)price + SDService.FleetPrice).ToString("N0") + " SILVER"
+                    : ((long)price + SDService.FleetPrice).ToString("N0") + " SILVER · FLEET FEE INCLUDED";
             string statistics = StatisticsText(def);
             Rect stats, desc;
             GUIStyle statisticsStyle;
@@ -678,10 +706,7 @@ namespace SuperDestroyer
         }
         public static float CatalogueRowHeight(StratagemDef def, float rowWidth) => Mathf.Max(178, 68 + DescriptionContentHeight(def, rowWidth - 16));
         static bool TryDisplayPrice(StratagemDef def, out int price, out string reason)
-        {
-            price = def.inclusionCost; reason = null;
-            return EquipmentCatalogue.IsWeapon(def.kind) ? EquipmentCatalogue.TryInclusionCost(def.kind, out price, out reason) : price > 0;
-        }
+            => SDService.TryPrice(def, null, out price, out reason);
     }
 
     // Drag selection has no click chronology: correct this list before dispatching jobs.

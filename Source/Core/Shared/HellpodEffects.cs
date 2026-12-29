@@ -235,20 +235,20 @@ namespace SuperDestroyer
             int age=SDService.Tick-impact;
             // No extra simulation entities or lingering map updates. The
             // saved shell is the clock, including after a mid-deployment load.
-            if (age<0 || age>=420 || !VisiblePodCell(map,cell)) return;
+            if (age<0 || age>=SentryPresentation.PersonnelLandingTicks || !VisiblePodCell(map,cell)) return;
             var terrain=cell.GetTerrain(map);
             if (terrain==null || terrain==TerrainDefOf.Space) return;
             PreparePod();
             var p=(cell.ToVector3Shifted()+(art?.GroundWellOffset ?? Vector3.zero)).WithY(Effects.SignalDrawAltitude);
             bool water=terrain.IsWater, hard=terrain.IsFloor || terrain.IsRock || terrain.IsRoad || terrain.IsIce;
             Color soil=PodDust(terrain);
-            if (!water)
+            if (GroundEffects.Enabled && !water)
             {
                 float fade=(1-Ease((age-150)/270f))*opacity;
                 Sheet(podPrint,p.WithY(AltitudeLayer.Filth.AltitudeFor()),4.12f,3.4f,seed%19,
                     soil*(hard ? 1.35f : 1.08f),fade*(hard ? .50f : .93f));
             }
-            if (age>=54) return;
+            if (age>=SentryPresentation.LandingDustTicks) return;
             Color sky=SDMapLighting.AmbientTintFor(map);
             float pulse=Bell(age/3.1f);
             Color lit=Color.Lerp(soil*sky,water?Color.white:warm,pulse*.62f);

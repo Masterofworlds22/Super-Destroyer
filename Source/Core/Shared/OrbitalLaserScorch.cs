@@ -25,6 +25,8 @@ namespace SuperDestroyer
             float[] heat;
             Vector2 stationary;
             bool repeatable;
+            int probed;
+            byte peak;
             public int Age(int now) => Math.Max(0,now-born)+rain;
 
             public void ExposeData()
@@ -60,7 +62,7 @@ namespace SuperDestroyer
                 // mask can be refreshed by advancing its time origin alone.
                 if (until==0 && repeatable && stationary.x == point.x && stationary.y == point.z)
                 {
-                    if (hot != null || Age(now) > Day) patch.dirty = true;
+                    if (hot != null || Age(now) > Lifetime/5) patch.dirty = true;
                     born = now;
                     rain = 0;
                     return true;
@@ -97,7 +99,11 @@ namespace SuperDestroyer
                         }
                         int i = z*Scale+x;
                         byte level = (byte)(255-Mathf.RoundToInt(Mathf.Sqrt(d2)*96f));
-                        if (level > mask[i]) mask[i] = level;
+                        if (level > mask[i])
+                        {
+                            mask[i] = level;
+                            if (probed>0) { probed=0; peak=0; }
+                        }
                         if (d2 < 1.45f*1.45f) (hot ??= new byte[Pixels])[i] = TimeHot;
                     }
                 }
@@ -108,6 +114,35 @@ namespace SuperDestroyer
                         if (hot[i] != 0 && hot[i] != TimeHot) { repeatable=false; break; }
                 }
                 return touched;
+            }
+
+            public bool Cleanable(int now, int life)
+            {
+                if (now-born < GroundEffects.Settled || Age(now) >= life) return false;
+                // Match Paint's byte conversion and fade even for an offscreen mark.
+                // Resume the scan only if the brightest known pixel has faded to zero.
+                float opacity = Opacity(now,life);
+                if (Mathf.RoundToInt(peak*opacity)>0) return true;
+                while (probed < Pixels)
+                {
+                    int i=probed++;
+                    if (mask[i]==0) continue;
+                    byte a=painted!=null && painted[i]==mask[i] ? cold[i].a : ((Color32)Ink(i).cold).a;
+                    if (a<=peak) continue;
+                    peak=a;
+                    if (Mathf.RoundToInt(peak*opacity)>0) return true;
+                }
+                return false;
+            }
+
+            float Opacity(int now, int life) => Mathf.Clamp01((life-Age(now))/(float)(life-life/5));
+
+            Char Ink(int i)
+            {
+                Char sample = default;
+                sample.Texture(cell.x*Scale+i%Scale,cell.z*Scale+i/Scale);
+                sample.Deposit((255-mask[i])/96f);
+                return sample;
             }
 
             public void Cool()
@@ -124,7 +159,8 @@ namespace SuperDestroyer
                 cold ??= new Color32[Pixels];
                 heat ??= new float[Pixels];
                 int elapsed = now-born;
-                float opacity = Mathf.Clamp01((Lifetime-Age(now))/(float)(Lifetime-Day));
+                int life = Lifetime;
+                float opacity = Opacity(now,life);
                 // Only the real, hit-tested mark glows, through the 500 kg blast.
                 // Cold patches remain cached until the short fade begins.
                 float ember=emberUntil>now ? Mathf.Clamp01((emberUntil-now)/480f) : 0f;
@@ -136,9 +172,7 @@ namespace SuperDestroyer
                     if (mask[i] == 0) continue;
                     if (painted[i] != mask[i])
                     {
-                        Char sample = default;
-                        sample.Texture(cell.x*Scale+x,cell.z*Scale+z);
-                        sample.Deposit((255-mask[i])/96f);
+                        Char sample = Ink(i);
                         painted[i] = mask[i];
                         cold[i] = sample.cold;
                         heat[i] = sample.heat;
