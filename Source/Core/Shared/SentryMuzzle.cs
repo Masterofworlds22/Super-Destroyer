@@ -8,8 +8,27 @@ namespace SuperDestroyer
         // The registered launch points sit inside the top-down sprites.
         // Keep those points for ballistics. Rows are measured on the 512 px art.
         const float BarrelLip = 38f / 512f;
+        const float MachineGunLip = 39f / 512f;
         const float TubeLip = 55f / 512f;
         static readonly bool recordTracers = SDArgs.Native;
+
+        // The A/MG head shares the fixed Hellpod rails. Scale the receiver about
+        // its bearing without widening the barrel or moving the firing socket.
+        // ClipMesh resolves eight-pixel steps on the 512px art. Match both
+        // pieces at the same point so no gap opens as the head turns or rises.
+        const float MachineGunTubeEnd = 192f / 512f;
+        const float MachineGunCollar = 264f / 512f;
+        static void DrawMachineGunHead(Building_SDSentry gun, Vector3 head, Vector2 pivot,
+            float angle, float size, float opacity)
+        {
+            Material material = MaterialFor(HeadPathFor(gun));
+            Color tint = new Color(1f, 1f, 1f, opacity);
+            float scale = (pivot.y - MachineGunTubeEnd) / (pivot.y - MachineGunCollar);
+            Vector3 arm = new Vector3(pivot.x - .5f, 0f, .5f - pivot.y).RotatedBy(angle) * size;
+            Vector3 receiver = head + arm * (1f - scale);
+            AffinePlane(material, head, angle, size, Vector2.right, Vector2.up, tint, 0f, MachineGunTubeEnd);
+            AffinePlane(material, receiver, angle, size * scale, Vector2.right, Vector2.up, tint, MachineGunCollar, 1f);
+        }
 
         internal static float LipOffset(Building_SDSentry gun)
         {
@@ -18,7 +37,8 @@ namespace SuperDestroyer
             if (reg?.muzzles == null || reg.muzzles.Count == 0) return 0f;
             float row = gun.kind == StratagemKind.SentryGatling ? reg.rotorMuzzle.y
                 : reg.muzzles[gun.lastMuzzleIndex % reg.muzzles.Count].y;
-            float lip = gun.kind == StratagemKind.SentryRocket ? TubeLip : BarrelLip;
+            float lip = gun.kind == StratagemKind.SentryRocket ? TubeLip
+                : gun.kind == StratagemKind.SentryMachineGun ? MachineGunLip : BarrelLip;
             return (row - lip) * HeadSizeFor(gun);
         }
 

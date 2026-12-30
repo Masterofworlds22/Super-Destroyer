@@ -194,6 +194,7 @@ namespace SuperDestroyer
             UpdateRocketReload(now);
             if (state == SentryState.Retracting)
             {
+                CheckMachineGunRelease(now);
                 EndFiringSound();
                 NonSnapTurretRot = Mathf.MoveTowardsAngle(NonSnapTurretRot, 0, 6f);
                 spinFraction = Mathf.MoveTowards(spinFraction, 0, 1f / 30f);
@@ -237,6 +238,7 @@ namespace SuperDestroyer
             // returning false from TryCastShot would cancel the remaining volley.
             if (!stunned) ownedVerb?.GateBurstAim();
             base.Tick();
+            CheckMachineGunRelease(now);
             // If a burst ended inside VerbsTick, CE also updates its idle top in
             // this same tick. Keep that combined traverse within the same limit.
             NonSnapTurretRot = Mathf.MoveTowardsAngle(previousAim, NonSnapTurretRot, SentrySupport.TurnSpeed(kind));
@@ -381,7 +383,7 @@ namespace SuperDestroyer
                 StartGatlingAudio();
             }
             else if (kind == StratagemKind.SentryMachineGun)
-                SentrySupport.Cue("SD_SentryMachineGunShot", Map, source);
+                PlayMachineGunShot(verb);
             else if (kind == StratagemKind.SentryAutocannon)
             {
                 using (StratagemImpactAudio.EnterSentryShot(this))

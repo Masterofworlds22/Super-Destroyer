@@ -3,6 +3,30 @@ using Verse;
 
 namespace SuperDestroyer
 {
+    public sealed partial class Building_SDSentry
+    {
+        // Transient audio only. Loading a saved burst must never replay an old tail.
+        int machineGunReleaseTick = -1;
+
+        void PlayMachineGunShot(Verb_SDSentry verb)
+        {
+            if (Map != Find.CurrentMap) { machineGunReleaseTick = -1; return; }
+            SentrySupport.Cue("SD_SentryMachineGunShot", Map, lastEmissionSource);
+            // A shot can resume after a one-tick hold. Check the deadline after
+            // the verb advances so that shot can extend the current burst.
+            machineGunReleaseTick = lastEmissionTick + verb.verbProps.ticksBetweenBurstShots + 1;
+        }
+
+        void CheckMachineGunRelease(int now)
+        {
+            if (machineGunReleaseTick < 0) return;
+            if (Map != Find.CurrentMap) { machineGunReleaseTick = -1; return; }
+            if (now < machineGunReleaseTick) return;
+            machineGunReleaseTick = -1;
+            SentrySupport.Cue("SD_SentryMachineGunRelease", Map, lastEmissionSource);
+        }
+    }
+
     public sealed partial class Verb_SDSentry
     {
         internal bool Recovering(StratagemKind kind, int lastShot)

@@ -109,7 +109,9 @@ namespace SuperDestroyer
             Vector3 head = center + registrationOffset;
             head.y += .04f;
             if (!topDown) head += new Vector3(pose.headOffset.x, 0, -pose.headOffset.y).RotatedBy(delta) * size;
-            if (!topDown || !DrawRecoil(sentry, head, delta, headSize))
+            if (topDown && sentry.kind == StratagemKind.SentryMachineGun && pivot.y > MachineGunCollar)
+                DrawMachineGunHead(sentry, head, pivot, delta, headSize, pose.headOpacity * exposure);
+            else if (!topDown || !DrawRecoil(sentry, head, delta, headSize))
                 AffinePlane(MaterialFor(HeadPathFor(sentry)), head, delta, headSize,
                     topDown ? Vector2.right : pose.headAxisX, topDown ? Vector2.up : pose.headAxisY,
                     new Color(1, 1, 1, pose.headOpacity * exposure), topDown ? 0 : pose.headClipTop, topDown ? 1 : pose.headClipBottom);

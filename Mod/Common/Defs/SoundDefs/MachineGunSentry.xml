@@ -10,8 +10,29 @@
       <grains>
         <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryMachineGunShotA</clipPath></li>
         <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryMachineGunShotB</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryMachineGunShotC</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryMachineGunShotD</clipPath></li>
       </grains>
       <volumeRange>21~24</volumeRange>
+      <pitchRange>0.96~1.04</pitchRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+      <distRange>10~80</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SentryMachineGunRelease</defName>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices>
+    <maxSimultaneous>12</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryMachineGunReleaseA</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryMachineGunReleaseB</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryMachineGunReleaseC</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryMachineGunReleaseD</clipPath></li>
+      </grains>
+      <volumeRange>14~17</volumeRange>
       <pitchRange>0.96~1.04</pitchRange>
       <repeatMode>NeverLastHalf</repeatMode>
       <distRange>10~80</distRange>

@@ -81,7 +81,8 @@ namespace SuperDestroyer
                 Vector3 axis = Vector3.forward.RotatedBy(sentry.AimAngle);
                 Vector3 tip = VisibleMuzzle(sentry, axis).WithY(AltitudeLayer.Building.AltitudeFor() + .052f);
                 float scale = HeadSizeFor(sentry);
-                EagleBlastRenderer.HotBarrel(tip - axis * (.31f * scale), tip, .037f * scale, warmth, .83f);
+                float exposed = (MachineGunTubeEnd - MachineGunLip) * scale;
+                EagleBlastRenderer.HotBarrel(tip - axis * exposed, tip, 16f / 512f * scale, warmth, .83f);
                 EagleBlastRenderer.HotTip(tip, warmth * .76f);
                 return;
             }
