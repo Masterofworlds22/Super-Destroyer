@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_OrbitalEMS</defName>
+    <label>Orbital EMS Strike</label>
+    <kind>OrbitalEMS</kind>
+    <inclusionCost>350</inclusionCost>
+    <category>Orbitals</category>
+    <role>A nonlethal static field stuns pawns on both sides for up to 15 seconds. Aim at open ground.</role>
+    <code>RRLD</code>
+    <iconPath>UI/OrbitalEMS</iconPath>
+    <cooldownTicks>4500</cooldownTicks>
+    <callInTicks>180</callInTicks>
+    <effectTicks>26</effectTicks>
+    <footprintRadius>13</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

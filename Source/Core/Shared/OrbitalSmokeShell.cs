@@ -79,7 +79,10 @@ namespace SuperDestroyer
             if (Destroyed || Map == null) return;
             try
             {
-                if (!arrived || !SmokeStrike.Release(Map, visual.destination.ToIntVec3(), visual.callId))
+                IntVec3 cell = visual.destination.ToIntVec3();
+                if (!arrived || !(def.defName == "SD_OrbitalSmokeShell"
+                    ? SmokeStrike.Release(Map, cell, visual.callId)
+                    : OrbitalFields.Release(Map, cell, visual.callId, def)))
                     Effects.ShieldOrRoofStops++;
             }
             finally { if (!Destroyed) Destroy(); }

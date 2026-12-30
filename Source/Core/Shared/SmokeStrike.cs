@@ -75,12 +75,14 @@ namespace SuperDestroyer
 
         internal static void Tick(CallRecord call, Map map)
         {
-            while (call.emissionCursor < Count && SDService.Tick >= Due(call, call.emissionCursor))
+            bool field = OrbitalFields.IsOrbital(call.kind);
+            int rounds = field ? 1 : Count;
+            while (call.emissionCursor < rounds && SDService.Tick >= Due(call, call.emissionCursor))
             {
                 int index = call.emissionCursor++;
                 IntVec3 cell = Center(call.beacon, index);
                 if (!cell.InBounds(map) || SDService.Tick >= Due(call, index) + FlightTicks) continue;
-                var shell = (SDOrbitalSmokeShell)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("SD_OrbitalSmokeShell"));
+                var shell = (SDOrbitalSmokeShell)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(field ? OrbitalFields.Shell(call.kind) : "SD_OrbitalSmokeShell"));
                 try
                 {
                     Vector3 source = Effects.CallSkySource(call, map);
@@ -97,7 +99,7 @@ namespace SuperDestroyer
                 catch (Exception error)
                 {
                     if (shell.Spawned && !shell.Destroyed) shell.Destroy();
-                    Log.Error("[SuperDestroyer] Smoke shell launch failed for call " + call.id + ", round " + index + ". " + error);
+                    Log.Error("[SuperDestroyer] Canister launch failed for call " + call.id + ", round " + index + ". " + error);
                 }
             }
         }

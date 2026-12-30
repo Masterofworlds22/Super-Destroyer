@@ -177,6 +177,15 @@ namespace SuperDestroyer
                     first = call.presentationFirstContactTick, last = call.presentationLastContactTick
                 };
             }
+            if (OrbitalFields.IsOrbital(call.kind))
+            {
+                int impact = EmissionStart(call, map) + SmokeStrike.FlightTicks;
+                return new Timeline {
+                    pending = call.phase == CallPhase.Beacon || call.phase == CallPhase.Effect,
+                    firstExpected = impact, lastExpected = impact,
+                    first = call.presentationFirstContactTick, last = call.presentationLastContactTick
+                };
+            }
             if (call.kind == StratagemKind.OrbitalSmoke)
             {
                 int first = -1, last = -1;

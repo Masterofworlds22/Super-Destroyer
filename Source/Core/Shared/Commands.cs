@@ -138,6 +138,7 @@ namespace SuperDestroyer
         public static string ShortLabel(StratagemKind kind)
         {
             if (kind == StratagemKind.Airburst) return "Airburst";
+            if (kind == StratagemKind.OrbitalEMS) return "Orbital EMS";
             if (kind == StratagemKind.OrbitalSmoke) return "Orbital smoke";
             if (kind == StratagemKind.RocketPods) return "110mm pods";
             if (kind == StratagemKind.ClusterBomb) return "Cluster bomb";
@@ -281,6 +282,8 @@ namespace SuperDestroyer
                 extra = "\nThe gold ring shows the field boundary. Pawns inside can shoot out. Enemies can walk inside.";
             if (def.kind == StratagemKind.ClusterBomb)
                 extra = "\nThe bomb line crosses the throw direction. Keep friendlies clear of the entire red zone.";
+            if (def.kind == StratagemKind.OrbitalEMS)
+                extra = "\nAffects allies and machines. A roof or high shield can intercept the shell.";
             if (def.kind == StratagemKind.Airburst)
                 extra = "\nFour salvos, four seconds apart. Keep clear until the last burst.";
             if (def.kind == StratagemKind.Railcannon)
@@ -366,6 +369,8 @@ namespace SuperDestroyer
             else if (!target.InBounds(pawn.Map)) reason = "Target is outside the map.";
             else if (pawn.Position.DistanceTo(target) > ThrowRange) reason = "Signal-ball throw range is 45 cells.";
             else if (!BeaconRoofAllowed(pawn.Map, target)) reason = "A beacon cannot land on thick mountain roofing. Choose an open cell, a thin natural roof or a constructed roof.";
+            else if (OrbitalFields.IsOrbital(kind) && !OrbitalFields.Open(pawn.Map, target))
+                reason = "Aim the field at open ground. Roofs and walls block the shell.";
             else if (SmokeStrike.IsSmoke(kind) && !SmokeStrike.HasOpenCenter(pawn.Map, kind, target, heading))
                 reason = "No smoke canister has a clear landing. Aim at open ground.";
             else if (SentrySupport.IsDefensePod(kind) && !SentrySupport.ValidateLanding(pawn.Map, target, out reason)) { }
@@ -399,6 +404,7 @@ namespace SuperDestroyer
             if (kind == StratagemKind.Pelican) cells = CellRect.CenteredOn(target, 9, 3).Cells.ToList();
             else if (SentrySupport.IsDefensePod(kind)) cells = SentrySupport.Footprint(target).Cells.ToList();
             else if (EquipmentCatalogue.IsEquipment(kind)) cells = EquipmentSupport.Footprint(target).Cells.ToList();
+            else if (OrbitalFields.IsOrbital(kind)) return OrbitalFields.Footprint(map, target, StratagemDef.For(kind).footprintRadius, clip);
             else if (SmokeStrike.IsSmoke(kind)) return SmokeStrike.Footprint(map, kind, target, heading, clip);
             else if (kind == StratagemKind.ClusterBomb) return EagleCluster.Preview(map, target, heading, clip);
             else if (kind == StratagemKind.Airstrike) cells = EagleAirstrikes.PreviewCells(map, target, heading).ToList();

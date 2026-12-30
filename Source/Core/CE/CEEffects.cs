@@ -201,7 +201,7 @@ namespace SuperDestroyer
         public static void TickCall(CallRecord call, Map map)
         {
             if (call.kind == StratagemKind.Airburst) { AirburstStrike.Tick(call, map); return; }
-            if (call.kind == StratagemKind.OrbitalSmoke) { SmokeStrike.Tick(call, map); return; }
+            if (call.kind == StratagemKind.OrbitalSmoke || OrbitalFields.IsOrbital(call.kind)) { SmokeStrike.Tick(call, map); return; }
             if (EagleAirstrikes.IsAirstrike(call.kind)) { EagleAirstrikes.Tick(call, map); return; }
             if (call.kind == StratagemKind.Bomb500) { Eagle500Bombs.Tick(call, map); return; }
             if (OrbitalBarrages.IsBarrage(call.kind)) { OrbitalBarrages.Tick(call, map); return; }
