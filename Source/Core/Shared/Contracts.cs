@@ -12,7 +12,7 @@ namespace SuperDestroyer
     public enum StratagemKind { Activate, Precision, Gatling, Laser, Strafe, SentryGatling, SentryAutocannon, SentryRocket, SupportMG43 = 8, Resupply = 9, Pelican = 10, Barrage380 = 11,
         SupportGR8 = 12, SupportEAT17 = 13, SupportAC8 = 14, SupportAPW1 = 15, SupportLAS98 = 16, SupportGL21 = 17, SupportMG206 = 18, SupportFLAM40 = 19, SupportARC3 = 20,
         ResupplyMG43 = 21, ResupplyGR8 = 22, ResupplyAC8 = 23, ResupplyAPW1 = 24, ResupplyLAS98 = 25, ResupplyGL21 = 26, ResupplyMG206 = 27, ResupplyFLAM40 = 28, Airstrike = 29, Bomb500 = 30,
-        Barrage120 = 31, BarrageWalking = 32, SupportLAS99 = 33, SupportM105 = 34, ResupplyM105 = 35, SupportCQC1 = 36, SupportMLS4X = 37, AbsoluteDemocracy = 38, SentryMachineGun = 39, Railcannon = 40, OrbitalSmoke = 41, EagleSmoke = 42, RocketPods = 43, Airburst = 44, ClusterBomb = 46 }
+        Barrage120 = 31, BarrageWalking = 32, SupportLAS99 = 33, SupportM105 = 34, ResupplyM105 = 35, SupportCQC1 = 36, SupportMLS4X = 37, AbsoluteDemocracy = 38, SentryMachineGun = 39, Railcannon = 40, OrbitalSmoke = 41, EagleSmoke = 42, RocketPods = 43, Airburst = 44, ClusterBomb = 46, ShieldRelay = 47 }
     public enum ContractState { Queued, Preparing, Incoming, Operational, Withdrawing, Terminated, Directing }
     public enum CallPhase { Flight, Beacon, Effect, Complete, Cancelled }
 
@@ -202,17 +202,17 @@ namespace SuperDestroyer
         public static int HireFee(IEnumerable<StratagemKind> selection)
             => selection.Contains(StratagemKind.AbsoluteDemocracy) ? FleetPrice : SingleShipPrice;
 #if SD_VANILLA
-        public static readonly IReadOnlyList<StratagemKind> SupportedKinds = Array.AsReadOnly(new[] { StratagemKind.Precision, StratagemKind.Gatling, StratagemKind.Laser, StratagemKind.Railcannon, StratagemKind.OrbitalSmoke, StratagemKind.Airburst, StratagemKind.Barrage380, StratagemKind.Barrage120, StratagemKind.BarrageWalking, StratagemKind.Strafe, StratagemKind.Airstrike, StratagemKind.ClusterBomb, StratagemKind.Bomb500, StratagemKind.EagleSmoke, StratagemKind.RocketPods, StratagemKind.SentryMachineGun, StratagemKind.SentryGatling, StratagemKind.SupportEAT17, StratagemKind.SentryAutocannon, StratagemKind.SupportMG43, StratagemKind.SupportGR8, StratagemKind.SupportAC8, StratagemKind.SupportAPW1, StratagemKind.SupportLAS98, StratagemKind.SupportGL21, StratagemKind.SupportMG206, StratagemKind.SupportFLAM40, StratagemKind.SupportARC3, StratagemKind.SupportLAS99, StratagemKind.SupportM105, StratagemKind.SupportCQC1, StratagemKind.SupportMLS4X, StratagemKind.SentryRocket, StratagemKind.AbsoluteDemocracy });
+        public static readonly IReadOnlyList<StratagemKind> SupportedKinds = Array.AsReadOnly(new[] { StratagemKind.Precision, StratagemKind.Gatling, StratagemKind.Laser, StratagemKind.Railcannon, StratagemKind.OrbitalSmoke, StratagemKind.Airburst, StratagemKind.Barrage380, StratagemKind.Barrage120, StratagemKind.BarrageWalking, StratagemKind.Strafe, StratagemKind.Airstrike, StratagemKind.ClusterBomb, StratagemKind.Bomb500, StratagemKind.EagleSmoke, StratagemKind.RocketPods, StratagemKind.ShieldRelay, StratagemKind.SentryMachineGun, StratagemKind.SentryGatling, StratagemKind.SupportEAT17, StratagemKind.SentryAutocannon, StratagemKind.SupportMG43, StratagemKind.SupportGR8, StratagemKind.SupportAC8, StratagemKind.SupportAPW1, StratagemKind.SupportLAS98, StratagemKind.SupportGL21, StratagemKind.SupportMG206, StratagemKind.SupportFLAM40, StratagemKind.SupportARC3, StratagemKind.SupportLAS99, StratagemKind.SupportM105, StratagemKind.SupportCQC1, StratagemKind.SupportMLS4X, StratagemKind.SentryRocket, StratagemKind.AbsoluteDemocracy });
 #else
         public static readonly IReadOnlyList<StratagemKind> SupportedKinds = Array.AsReadOnly(new[] {
             StratagemKind.Precision, StratagemKind.Gatling, StratagemKind.Laser, StratagemKind.Railcannon, StratagemKind.OrbitalSmoke, StratagemKind.Airburst, StratagemKind.Strafe, StratagemKind.Airstrike, StratagemKind.ClusterBomb, StratagemKind.Bomb500, StratagemKind.EagleSmoke, StratagemKind.RocketPods,
-            StratagemKind.SentryMachineGun, StratagemKind.SentryGatling, StratagemKind.SentryAutocannon, StratagemKind.SentryRocket, StratagemKind.SupportMG43, StratagemKind.Barrage380,
+            StratagemKind.ShieldRelay, StratagemKind.SentryMachineGun, StratagemKind.SentryGatling, StratagemKind.SentryAutocannon, StratagemKind.SentryRocket, StratagemKind.SupportMG43, StratagemKind.Barrage380,
             StratagemKind.SupportGR8, StratagemKind.SupportEAT17, StratagemKind.SupportAC8, StratagemKind.SupportAPW1, StratagemKind.SupportLAS98,
             StratagemKind.SupportGL21, StratagemKind.SupportMG206, StratagemKind.SupportFLAM40, StratagemKind.SupportARC3,
             // New development choices keep separate saved profiles and audio.
             StratagemKind.Barrage120, StratagemKind.BarrageWalking, StratagemKind.SupportLAS99, StratagemKind.SupportM105, StratagemKind.SupportCQC1, StratagemKind.SupportMLS4X, StratagemKind.AbsoluteDemocracy });
 #endif
-        public static bool UsesStoredCooldown(StratagemKind kind) => SentrySupport.IsSentry(kind) || OrbitalBarrages.IsBarrage(kind) || kind == StratagemKind.Railcannon || kind == StratagemKind.OrbitalSmoke || kind == StratagemKind.Airburst || kind == StratagemKind.SupportCQC1;
+        public static bool UsesStoredCooldown(StratagemKind kind) => SentrySupport.IsDefensePod(kind) || OrbitalBarrages.IsBarrage(kind) || kind == StratagemKind.Railcannon || kind == StratagemKind.OrbitalSmoke || kind == StratagemKind.Airburst || kind == StratagemKind.SupportCQC1;
         public static bool IsContractTable(Thing table) => table is Building_SDWarTable && table.def?.defName == "SD_GalacticWarTable" && table.TryGetComp<CompSDConsole>() != null;
         public static bool ContractTablePowered(Thing table) => IsContractTable(table) && !table.Destroyed && table.Spawned && table.Faction == Faction.OfPlayer && table.TryGetComp<CompPowerTrader>()?.PowerOn == true;
         // Older builds can still deliver a paid CE Quasar. Only offer new ones with the finished LITE visuals.
@@ -536,7 +536,7 @@ namespace SuperDestroyer
             ContractRecord c = GetContract(call.contractId);
             if (call.kind == StratagemKind.Activate && (c == null || c.state != ContractState.Incoming || c.owner == null || c.owner.Dead)) { call.phase = CallPhase.Cancelled; call.result = "activation_owner_or_contract_terminal"; return; }
             if (call.map == null || !actual.InBounds(call.map) || !SDCommands.BeaconRoofAllowed(call.map, actual)) { call.phase = CallPhase.Cancelled; call.result = "signal_landed_without_sky_access"; if (call.kind == StratagemKind.Activate) BeginDeparture(c, call.result); return; }
-            if (SentrySupport.IsSentry(call.kind) && !SentrySupport.ValidateLanding(call.map, actual, out string landingReason)) { call.phase = CallPhase.Cancelled; call.result = "sentry_landing_invalid: " + landingReason; return; }
+            if (SentrySupport.IsDefensePod(call.kind) && !SentrySupport.ValidateLanding(call.map, actual, out string landingReason)) { call.phase = CallPhase.Cancelled; call.result = "sentry_landing_invalid: " + landingReason; return; }
             if (EquipmentCatalogue.IsEquipment(call.kind) && !EquipmentSupport.ValidateLanding(call.map, actual, out string equipmentLandingReason)) { call.phase = CallPhase.Cancelled; call.result = "equipment_landing_invalid: " + equipmentLandingReason; return; }
             if (call.kind == StratagemKind.Pelican && !TransportSupport.ValidateLanding(call.map, actual, out string transportLandingReason)) { call.phase = CallPhase.Cancelled; call.result = transportLandingReason; SDService.Reject(transportLandingReason); return; }
             call.beacon = actual; call.position = actual.ToVector3Shifted(); call.lastPosition = call.position; call.phase = CallPhase.Beacon;
@@ -643,10 +643,10 @@ namespace SuperDestroyer
                     if (now >= call.endTick && call.phase == CallPhase.Effect && (!OrbitalBarrages.IsBarrage(call.kind) || OrbitalBarrages.DeliveryComplete(call)) &&
                         (call.kind != StratagemKind.OrbitalSmoke || !Effects.HasLiveProjectiles(call, call.map)) &&
                         (call.kind != StratagemKind.Airburst || AirburstStrike.Complete(call)) &&
-                        (!EagleAirstrikes.IsAirstrike(call.kind) || EagleAirstrikes.DeliveryComplete(call)) && (call.kind != StratagemKind.Bomb500 || Eagle500Bombs.DeliveryComplete(call)) && (!SentrySupport.IsSentry(call.kind) || SentrySupport.DeliveryComplete(call)) && (!EquipmentCatalogue.IsEquipment(call.kind) || EquipmentSupport.DeliveryComplete(call)) && (call.kind != StratagemKind.Pelican || TransportSupport.Complete(call)))
+                        (!EagleAirstrikes.IsAirstrike(call.kind) || EagleAirstrikes.DeliveryComplete(call)) && (call.kind != StratagemKind.Bomb500 || Eagle500Bombs.DeliveryComplete(call)) && (!SentrySupport.IsDefensePod(call.kind) || SentrySupport.DeliveryComplete(call)) && (!EquipmentCatalogue.IsEquipment(call.kind) || EquipmentSupport.DeliveryComplete(call)) && (call.kind != StratagemKind.Pelican || TransportSupport.Complete(call)))
                     {
                         call.phase = CallPhase.Complete;
-                        if (!SentrySupport.IsSentry(call.kind) && !EquipmentCatalogue.IsEquipment(call.kind)) call.result = "effect_finished";
+                        if (!SentrySupport.IsDefensePod(call.kind) && !EquipmentCatalogue.IsEquipment(call.kind)) call.result = "effect_finished";
                     }
                 }
                 if (call.phase == CallPhase.Flight && now - call.committedTick > 600 && SentrySupport.SignalFor(call.map, call.id) == null) { call.phase = CallPhase.Cancelled; call.result = "flight_thing_missing"; if (call.kind == StratagemKind.Activate) BeginDeparture(GetContract(call.contractId), call.result); }

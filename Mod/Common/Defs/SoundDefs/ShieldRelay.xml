@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>SD_RelayStart</defName>
+    <context>MapOnly</context><maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RelayStart</clipPath></li>
+      </grains>
+      <volumeRange>34~38</volumeRange><pitchRange>0.97~1.03</pitchRange>
+      <distRange>14~62</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_RelayStop</defName>
+    <context>MapOnly</context><maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RelayStop</clipPath></li>
+      </grains>
+      <volumeRange>27~30</volumeRange><pitchRange>0.97~1.03</pitchRange>
+      <distRange>14~62</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_RelayBreak</defName>
+    <context>MapOnly</context><maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RelayBreak</clipPath></li>
+      </grains>
+      <volumeRange>33~36</volumeRange><pitchRange>0.97~1.03</pitchRange>
+      <distRange>14~62</distRange>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

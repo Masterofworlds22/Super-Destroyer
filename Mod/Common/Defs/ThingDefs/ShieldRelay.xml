@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef>
+    <defName>SD_ShieldRelay</defName>
+    <label>FX-12 shield generator relay</label>
+    <description>A stationary projector that stops incoming projectiles from either side. Shoot out through the field, but watch for enemies walking in. The barrier restores 60 points per second until it breaks or the relay runs out of power.</description>
+    <thingClass>SuperDestroyer.Building_SDShieldRelay</thingClass>
+    <category>Building</category>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <neverMultiSelect>true</neverMultiSelect>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.85</fillPercent>
+    <stealable>false</stealable>
+    <tradeability>None</tradeability>
+    <smeltable>false</smeltable>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <graphicData>
+      <texPath>Things/Relay/Emitter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>450</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Mass>120</Mass>
+    </statBases>
+    <building>
+      <canBeDamagedByAttacks>true</canBeDamagedByAttacks>
+      <claimable>false</claimable>
+      <repairable>false</repairable>
+      <deconstructible>false</deconstructible>
+    </building>
+    <comps>
+      <li Class="CompProperties_ProjectileInterceptor">
+        <compClass>SuperDestroyer.CompSDRelay</compClass>
+        <radius>15</radius>
+        <interceptAirProjectiles>true</interceptAirProjectiles>
+        <interceptGroundProjectiles>true</interceptGroundProjectiles>
+        <interceptNonHostileProjectiles>true</interceptNonHostileProjectiles>
+        <interceptOutgoingProjectiles>false</interceptOutgoingProjectiles>
+        <color>(1, 0.76, 0.23)</color>
+        <activeSound>BulletShield_Ambience</activeSound>
+        <hitPoints>600</hitPoints>
+        <startWithMaxHitPoints>false</startWithMaxHitPoints>
+        <hitPointsRestoreInstantlyAfterCharge>false</hitPointsRestoreInstantlyAfterCharge>
+        <rechargeHitPointsIntervalTicks>1</rechargeHitPointsIntervalTicks>
+        <chargeIntervalTicks>0</chargeIntervalTicks>
+        <chargeDurationTicks>2700</chargeDurationTicks>
+        <cooldownTicks>0</cooldownTicks>
+        <disarmedByEmpForTicks>180</disarmedByEmpForTicks>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

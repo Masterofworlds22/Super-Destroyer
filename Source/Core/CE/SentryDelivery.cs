@@ -31,17 +31,17 @@ namespace SuperDestroyer
         public static bool ValidateLanding(Map map, IntVec3 anchor, out string reason)
         {
             reason = null;
-            if (map == null) { reason = "Sentry landing map is unavailable."; return false; }
+            if (map == null) { reason = "Hellpod landing map is unavailable."; return false; }
             foreach (IntVec3 cell in Footprint(anchor))
             {
-                if (!cell.InBounds(map)) { reason = "The sentry landing cell must be inside the map."; return false; }
+                if (!cell.InBounds(map)) { reason = "The Hellpod landing cell must be inside the map."; return false; }
                 RoofDef roof = cell.GetRoof(map);
-                if (roof != null && roof.isNatural) { reason = "A sentry pod cannot pass through natural roofing."; return false; }
+                if (roof != null && roof.isNatural) { reason = "A Hellpod cannot pass through natural roofing."; return false; }
                 TerrainDef terrain = cell.GetTerrain(map);
                 if (terrain == null || terrain.passability == Traversability.Impassable)
-                { reason = "A sentry pod needs passable underlying terrain."; return false; }
+                { reason = "A Hellpod needs passable underlying terrain."; return false; }
                 if (terrain.dangerous || terrain.burnDamage > 0)
-                { reason = "A sentry pod cannot deploy on hazardous terrain."; return false; }
+                { reason = "A Hellpod cannot deploy on hazardous terrain."; return false; }
                 // The anchored Hellpod is the turret's support. Core marsh and
                 // shallow lake/ocean/river water expose ShallowWater instead of
                 // Light; ordinary construction footing is not required here.
@@ -49,21 +49,23 @@ namespace SuperDestroyer
                 // water only exposes Walkable/Bridgeable and remains invalid.
                 bool shallow = terrain.affordances?.Any(a => a?.defName == "ShallowWater") == true;
                 if (terrain.IsWater && !shallow)
-                { reason = "A sentry pod cannot deploy into deep or chest-deep water."; return false; }
+                { reason = "A Hellpod cannot deploy into deep or chest-deep water."; return false; }
                 if (terrain.affordances?.Contains(TerrainAffordanceDefOf.Light) != true && !shallow)
-                { reason = "A sentry pod needs supported ground, marsh or shallow water."; return false; }
+                { reason = "A Hellpod needs supported ground, marsh or shallow water."; return false; }
             }
             // Constructed roofing and occupied buildings are deliberately legal.
             // Actual impact damage, rather than preflight deletion, clears them.
             return true;
         }
-        static bool Terminal(CallRecord call) => call != null && (call.result == "sentry_deployed"
+        static bool Terminal(CallRecord call) => call != null && (call.result == "sentry_deployed" || call.result == "relay_deployed"
             || (call.result ?? "").StartsWith("sentry_failed:", StringComparison.Ordinal));
 
         public static void BeginDelivery(CallRecord call)
         {
-            if (call == null || !IsSentry(call.kind) || Terminal(call)) return;
-            Building_SDSentry existing = SentryFor(call);
+            if (call == null || !IsDefensePod(call.kind) || Terminal(call)) return;
+            bool relay = call.kind == StratagemKind.ShieldRelay;
+            if (relay && RelayAt(call.map, call.beacon, call.id) != null) return;
+            Building_SDSentry existing = relay ? null : SentryFor(call);
             if (existing != null) { if (existing.state != SentryState.Deploying) CompleteDeployment(existing); return; }
             if (DeliveryFor(call) != null) return;
             // The persistent call cursor is a second fence against duplication
@@ -82,7 +84,7 @@ namespace SuperDestroyer
             delivery.InitializeFlightPath(legacyCall);
             delivery.lidEjectTick = call.startTick + LidEjectionDelayTicks;
             GenSpawn.Spawn(delivery, call.beacon, call.map);
-            call.emissionCursor = 1; call.result = "sentry_delivering";
+            call.emissionCursor = 1; call.result = relay ? "relay_delivering" : "sentry_delivering";
             delivery.EnsureLaunchSourceLatched();
             if (SDService.Tick >= delivery.impactTick) delivery.ImpactNow();
         }
@@ -90,12 +92,14 @@ namespace SuperDestroyer
         {
             if (call == null || Terminal(call)) return;
             BeginDelivery(call);
+            if (call.kind == StratagemKind.ShieldRelay) return;
             Building_SDSentry sentry = SentryFor(call);
             if (sentry != null && sentry.state != SentryState.Deploying) CompleteDeployment(sentry);
         }
         public static bool DeliveryComplete(CallRecord call)
         {
             if (Terminal(call)) return true;
+            if (call?.kind == StratagemKind.ShieldRelay) return false;
             Building_SDSentry sentry = SentryFor(call);
             return sentry != null && sentry.state != SentryState.Deploying;
         }
@@ -116,7 +120,7 @@ namespace SuperDestroyer
             if (call == null || Terminal(call)) return;
             call.result = "sentry_failed:" + reason; DeliveryFailures++;
             if (call.map == Find.CurrentMap)
-                Messages.Message("Sentry delivery failed: " + reason.Replace('_', ' ') + (call.fleetOrderId == 0 ? ". Deployment cooldown remains spent." : "."), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message((call.kind == StratagemKind.ShieldRelay ? "Shield relay" : "Sentry") + " delivery failed: " + reason.Replace('_', ' ') + (call.fleetOrderId == 0 ? ". Deployment cooldown remains spent." : "."), MessageTypeDefOf.NeutralEvent, false);
         }
         internal static void ObserveEmission(Building_SDSentry sentry, SentryEmission observation)
         {
@@ -657,7 +661,11 @@ namespace SuperDestroyer
                 if (!waitingCargo && shellEndTick >= 0 && SDService.Tick >= shellEndTick) Destroy(DestroyMode.Vanish);
                 return;
             }
-            if (impactSucceeded && sentry == null)
+            if (impactSucceeded && kind == StratagemKind.ShieldRelay)
+            {
+                if (shellFadeStartTick < 0 && SentrySupport.RelayAt(Map, anchor, callId) != null) return;
+            }
+            else if (impactSucceeded && sentry == null)
                 sentry = SentrySupport.FindSentry(Map, callId);
             if ((!impactSucceeded || sentry == null || sentry.Destroyed || !sentry.Spawned) && shellFadeStartTick < 0)
             {
@@ -738,20 +746,27 @@ namespace SuperDestroyer
                     return;
                 }
 
-                ThingDef turretDef = DefDatabase<ThingDef>.GetNamed(SentrySupport.DefName(kind));
+                bool relay = kind == StratagemKind.ShieldRelay;
+                ThingDef payloadDef = DefDatabase<ThingDef>.GetNamed(relay ? "SD_ShieldRelay" : SentrySupport.DefName(kind));
                 // A surviving pawn is not a structural blocker. These one-cell
-                // sentries are PassThroughOnly, and native spawning preserves
+                // buildings are PassThroughOnly, and native spawning preserves
                 // pawns on that cell, including downed survivors. Keep the real
                 // once-only crush above; never delete or move a survivor merely
                 // to deploy. Walls, turrets, frames and items must still have
                 // been cleared by that damage before native spawn can wipe them.
                 Thing blocker = footprint.SelectMany(c => c.GetThingList(map)).Distinct()
                     .FirstOrDefault(t => t != this && !t.Destroyed && !(t is Filth) && !(t is Pawn)
-                        && GenSpawn.SpawningWipes(turretDef, t.def, false));
+                        && GenSpawn.SpawningWipes(payloadDef, t.def, false));
                 if (blocker != null)
                 { FailImpact("surviving_" + blocker.def.defName); return; }
 
-                Building_SDSentry turret = (Building_SDSentry)ThingMaker.MakeThing(turretDef);
+                if (relay)
+                {
+                    SentrySupport.SpawnRelay(payloadDef, this);
+                    impactSucceeded = true;
+                    return;
+                }
+                Building_SDSentry turret = (Building_SDSentry)ThingMaker.MakeThing(payloadDef);
                 turret.InitializeDelivery(call, impactTick); turret.SetFaction(Faction.OfPlayer);
                 GenSpawn.Spawn(turret, anchor, map, Rot4.North);
                 sentry = turret; impactSucceeded = true;

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_ShieldRelay</defName>
+    <label>FX-12 Shield Generator Relay</label>
+    <kind>ShieldRelay</kind>
+    <inclusionCost>450</inclusionCost>
+    <category>Defensive</category>
+    <role>Projects a dome that stops incoming fire and lets defenders shoot out.</role>
+    <catalogueDetails>15-cell radius. Lasts 40 seconds or until overwhelmed. A depleted shield cannot restart.</catalogueDetails>
+    <code>DDLRLR</code>
+    <authoredCode>false</authoredCode>
+    <iconPath>UI/ShieldRelay</iconPath>
+    <cooldownTicks>5400</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

@@ -38,7 +38,7 @@ namespace SuperDestroyer
         public static string BeaconPosePath(int index) => BeaconPoses[Mathf.Clamp(index, 0, 7)];
         public static readonly Vector2 BeaconEmitterAnchor = new Vector2(.5027103917f, .4560434355f);
         public static Color BeaconColor(StratagemKind kind) => EquipmentCatalogue.IsResupply(kind) ? new Color(1f, .9f, .62f)
-            : kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsSentry(kind) || EquipmentCatalogue.IsWeapon(kind)
+            : kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsDefensePod(kind) || EquipmentCatalogue.IsWeapon(kind)
                 ? new Color(.12f, .55f, 1f) : new Color(1f, .08f, .025f);
         public static int BeaconLandingTick(CallRecord call) => call.landedTick >= 0 ? call.landedTick : call.startTick >= 0 ? call.startTick - StratagemDef.For(call.kind).callInTicks : call.committedTick;
         public static float BeaconOpening(CallRecord call, int tick) => Mathf.Clamp01((tick - BeaconLandingTick(call)) / (float)BeaconOpenTicks);
@@ -47,7 +47,7 @@ namespace SuperDestroyer
             if (call == null || call.map != map || call.fleetOrderId != 0 || call.flagRetaliation) return false;
             // The physical capsule buries the signal on contact. Deployment
             // continues for another second with no beam through the hardware.
-            if (SentrySupport.IsSentry(call.kind) || EquipmentCatalogue.IsEquipment(call.kind))
+            if (SentrySupport.IsDefensePod(call.kind) || EquipmentCatalogue.IsEquipment(call.kind))
             {
                 if (call.phase == CallPhase.Complete) return false;
                 if (call.startTick >= 0 && Tick >= call.startTick &&
@@ -68,10 +68,10 @@ namespace SuperDestroyer
         { if (call.kind == StratagemKind.Gatling) VanillaGatlingAudio.MaintainIncoming(call, map); MaintainLaserAudio(call, map); }
         public static void PruneAudio(IEnumerable<CallRecord> calls) { VanillaGatlingAudio.Prune(calls); PruneLaserAudio(calls); VanillaBarrageAudio.Prune(calls); }
         public static void OnCallStart(CallRecord call, Map map)
-        { call.position = call.lastPosition = call.beacon.ToVector3Shifted(); if (call.kind == StratagemKind.Pelican) { TransportSupport.Begin(call); return; } if (SentrySupport.IsSentry(call.kind)) { SentrySupport.BeginDelivery(call); return; } if (EquipmentCatalogue.IsEquipment(call.kind)) { EquipmentSupport.BeginDelivery(call); return; } if (Eagle500Bombs.IsBomb500(call.kind)) { Eagle500Bombs.TickPending(call, map); return; } if (EagleAirstrikes.IsAirstrike(call.kind)) { EagleAirstrikes.TickPending(call, map); return; } if (OrbitalBarrages.IsBarrage(call.kind)) { OrbitalBarrages.Prepare(call, map); return; } if (call.kind == StratagemKind.Strafe) { PlayCue("SD_EagleGun", map, call.position); return; } if (call.kind == StratagemKind.Laser) { StartLaser(call, map); return; } if (call.kind != StratagemKind.Precision && call.kind != StratagemKind.Gatling && call.kind != StratagemKind.OrbitalSmoke && call.kind != StratagemKind.Airburst) VanillaSpike.RequireUnsupportedNeverDispatched(); }
+        { call.position = call.lastPosition = call.beacon.ToVector3Shifted(); if (call.kind == StratagemKind.Pelican) { TransportSupport.Begin(call); return; } if (SentrySupport.IsDefensePod(call.kind)) { SentrySupport.BeginDelivery(call); return; } if (EquipmentCatalogue.IsEquipment(call.kind)) { EquipmentSupport.BeginDelivery(call); return; } if (Eagle500Bombs.IsBomb500(call.kind)) { Eagle500Bombs.TickPending(call, map); return; } if (EagleAirstrikes.IsAirstrike(call.kind)) { EagleAirstrikes.TickPending(call, map); return; } if (OrbitalBarrages.IsBarrage(call.kind)) { OrbitalBarrages.Prepare(call, map); return; } if (call.kind == StratagemKind.Strafe) { PlayCue("SD_EagleGun", map, call.position); return; } if (call.kind == StratagemKind.Laser) { StartLaser(call, map); return; } if (call.kind != StratagemKind.Precision && call.kind != StratagemKind.Gatling && call.kind != StratagemKind.OrbitalSmoke && call.kind != StratagemKind.Airburst) VanillaSpike.RequireUnsupportedNeverDispatched(); }
         public static void TickPendingAudio(CallRecord call, Map map)
         {
-            if (SentrySupport.IsSentry(call.kind)) { SentrySupport.BeginDelivery(call); return; } if (EquipmentCatalogue.IsEquipment(call.kind)) { EquipmentSupport.BeginDelivery(call); return; }
+            if (SentrySupport.IsDefensePod(call.kind)) { SentrySupport.BeginDelivery(call); return; } if (EquipmentCatalogue.IsEquipment(call.kind)) { EquipmentSupport.BeginDelivery(call); return; }
             if (Eagle500Bombs.IsBomb500(call.kind)) { Eagle500Bombs.TickPending(call, map); return; } if (EagleAirstrikes.IsAirstrike(call.kind)) { EagleAirstrikes.TickPending(call, map); return; }
             if (call.kind == StratagemKind.Activate)
             {
@@ -88,7 +88,7 @@ namespace SuperDestroyer
         public static void TickCall(CallRecord call, Map map)
         {
             if (call.kind == StratagemKind.Pelican) return;
-            if (SentrySupport.IsSentry(call.kind)) { SentrySupport.TickDelivery(call); return; }
+            if (SentrySupport.IsDefensePod(call.kind)) { SentrySupport.TickDelivery(call); return; }
             if (EquipmentCatalogue.IsEquipment(call.kind)) { EquipmentSupport.TickDelivery(call); return; }
             if (Eagle500Bombs.IsBomb500(call.kind)) { Eagle500Bombs.Tick(call, map); return; }
             if (call.kind == StratagemKind.Airburst) { AirburstStrike.Tick(call, map); return; }

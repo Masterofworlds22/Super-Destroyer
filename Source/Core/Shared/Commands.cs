@@ -143,6 +143,7 @@ namespace SuperDestroyer
             if (kind == StratagemKind.ClusterBomb) return "Cluster bomb";
             if (kind == StratagemKind.EagleSmoke) return "Eagle smoke";
             if (kind == StratagemKind.Railcannon) return "Railcannon";
+            if (kind == StratagemKind.ShieldRelay) return "Shield relay";
             if (kind == StratagemKind.SentryMachineGun) return "MG sentry";
             if (kind == StratagemKind.AbsoluteDemocracy) return FleetAssault.Title;
             if (kind == StratagemKind.Barrage120) return "120 mm barrage";
@@ -170,7 +171,7 @@ namespace SuperDestroyer
             if (kind == StratagemKind.AbsoluteDemocracy) return FleetAssault.Gold;
             if (EquipmentCatalogue.IsResupply(kind)) return new Color(204f / 255f, 189f / 255f, 102f / 255f);
             if (EquipmentCatalogue.IsWeapon(kind) || kind == StratagemKind.Pelican) return new Color(69f / 255f, 172f / 255f, 199f / 255f);
-            if (SentrySupport.IsSentry(kind)) return new Color(102f / 255f, 151f / 255f, 70f / 255f);
+            if (SentrySupport.IsDefensePod(kind)) return new Color(102f / 255f, 151f / 255f, 70f / 255f);
             if (kind == StratagemKind.Activate) return SDStratagemButton.Hd2IvoryColor;
             return new Color(203f / 255f, 87f / 255f, 70f / 255f);
         }
@@ -267,7 +268,7 @@ namespace SuperDestroyer
         }
         static string SupportDescription(ContractRecord contract, StratagemDef def)
         {
-            string landing = SentrySupport.IsSentry(def.kind) || EquipmentCatalogue.IsEquipment(def.kind)
+            string landing = SentrySupport.IsDefensePod(def.kind) || EquipmentCatalogue.IsEquipment(def.kind)
                 ? "Pods breach constructed roofs. Choose a landing cell without natural roofing."
                 : "Thick mountain roofs block signal balls.";
 #if SD_VANILLA
@@ -276,6 +277,8 @@ namespace SuperDestroyer
             string extra = def.kind == StratagemKind.Precision ? "\nFragments can travel beyond the orange ring."
                 : def.kind == StratagemKind.SupportCQC1 ? "\nDirect pod or 500kg impacts can destroy the Flag and trigger an orbital strike at the caller." : "";
 #endif
+            if (def.kind == StratagemKind.ShieldRelay)
+                extra = "\nThe gold ring shows the field boundary. Pawns inside can shoot out. Enemies can walk inside.";
             if (def.kind == StratagemKind.ClusterBomb)
                 extra = "\nThe bomb line crosses the throw direction. Keep friendlies clear of the entire red zone.";
             if (def.kind == StratagemKind.Airburst)
@@ -365,7 +368,7 @@ namespace SuperDestroyer
             else if (!BeaconRoofAllowed(pawn.Map, target)) reason = "A beacon cannot land on thick mountain roofing. Choose an open cell, a thin natural roof or a constructed roof.";
             else if (SmokeStrike.IsSmoke(kind) && !SmokeStrike.HasOpenCenter(pawn.Map, kind, target, heading))
                 reason = "No smoke canister has a clear landing. Aim at open ground.";
-            else if (SentrySupport.IsSentry(kind) && !SentrySupport.ValidateLanding(pawn.Map, target, out reason)) { }
+            else if (SentrySupport.IsDefensePod(kind) && !SentrySupport.ValidateLanding(pawn.Map, target, out reason)) { }
             else if (EquipmentCatalogue.IsEquipment(kind) && !EquipmentSupport.ValidateLanding(pawn.Map, target, out reason)) { }
             else if (kind == StratagemKind.Pelican && !TransportSupport.ValidateLanding(pawn.Map, target, out reason)) { }
             else if (!Thing_SDSignalBall.ClearThrowPath(pawn.Map, pawn.DrawPos, target.ToVector3Shifted(),
@@ -394,7 +397,7 @@ namespace SuperDestroyer
         {
             List<IntVec3> cells;
             if (kind == StratagemKind.Pelican) cells = CellRect.CenteredOn(target, 9, 3).Cells.ToList();
-            else if (SentrySupport.IsSentry(kind)) cells = SentrySupport.Footprint(target).Cells.ToList();
+            else if (SentrySupport.IsDefensePod(kind)) cells = SentrySupport.Footprint(target).Cells.ToList();
             else if (EquipmentCatalogue.IsEquipment(kind)) cells = EquipmentSupport.Footprint(target).Cells.ToList();
             else if (SmokeStrike.IsSmoke(kind)) return SmokeStrike.Footprint(map, kind, target, heading, clip);
             else if (kind == StratagemKind.ClusterBomb) return EagleCluster.Preview(map, target, heading, clip);
@@ -434,7 +437,9 @@ namespace SuperDestroyer
                 GenDraw.DrawRadiusRing(target, OrbitalRailcannon.Radius, Color.red);
                 return;
             }
-            if (kind != StratagemKind.RocketPods) GenDraw.DrawFieldEdges(Footprint(pawn.Map, kind, target, Heading(pawn, target)), kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsSentry(kind) || EquipmentCatalogue.IsEquipment(kind) ? Color.cyan : Color.red);
+            if (kind != StratagemKind.RocketPods) GenDraw.DrawFieldEdges(Footprint(pawn.Map, kind, target, Heading(pawn, target)), kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsDefensePod(kind) || EquipmentCatalogue.IsEquipment(kind) ? Color.cyan : Color.red);
+            if (kind == StratagemKind.ShieldRelay)
+                GenDraw.DrawRadiusRing(target, Building_SDShieldRelay.Radius, new Color(1f, .77f, .21f));
             if (kind == StratagemKind.RocketPods)
             {
                 GenDraw.DrawRadiusRing(target, EagleRockets.SearchRadius, Color.red);

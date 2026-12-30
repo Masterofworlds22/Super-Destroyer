@@ -10,7 +10,7 @@ namespace SuperDestroyer
         internal static void ApplyPodCrush(Thing_SDSentryDelivery pod, Map map, Thing victim)
         {
             IntVec3 cell = pod.anchor;
-            ThingDef expected = victim is Plant tree && IsSentry(pod.kind)
+            ThingDef expected = victim is Plant tree && IsDefensePod(pod.kind)
                 ? ExpectedStump(tree, map, cell) : null;
 
             victim.TakeDamage(new DamageInfo(DamageDefOf.Blunt, CrushDamage, CrushPenetration,

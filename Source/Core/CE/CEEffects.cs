@@ -148,7 +148,7 @@ namespace SuperDestroyer
             if (OrbitalBarrages.IsBarrage(call.kind)) { OrbitalBarrages.Prepare(call, map); return; }
             if (call.kind == StratagemKind.Pelican) { TransportSupport.Begin(call); return; }
             if (EquipmentCatalogue.IsEquipment(call.kind)) { EquipmentSupport.BeginDelivery(call); return; }
-            if (SentrySupport.IsSentry(call.kind)) { SentrySupport.BeginDelivery(call); return; }
+            if (SentrySupport.IsDefensePod(call.kind)) { SentrySupport.BeginDelivery(call); return; }
             if (call.kind == StratagemKind.Laser) PlayOrbitalCue("SD_LaserStart", call, map);
             if (call.kind == StratagemKind.Strafe)
             {
@@ -162,7 +162,7 @@ namespace SuperDestroyer
             if (call.kind == StratagemKind.Bomb500) { Eagle500Bombs.TickPending(call, map); return; }
             if (OrbitalBarrages.IsBarrage(call.kind)) { OrbitalBarrages.Prepare(call, map); return; }
             if (EquipmentCatalogue.IsEquipment(call.kind)) { EquipmentSupport.BeginDelivery(call); return; }
-            if (SentrySupport.IsSentry(call.kind))
+            if (SentrySupport.IsDefensePod(call.kind))
             {
                 // The committed pod is visible from the issuing ship throughout
                 // its descent, including the braking interval before impact.
@@ -206,7 +206,7 @@ namespace SuperDestroyer
             if (call.kind == StratagemKind.Bomb500) { Eagle500Bombs.Tick(call, map); return; }
             if (OrbitalBarrages.IsBarrage(call.kind)) { OrbitalBarrages.Tick(call, map); return; }
             if (EquipmentCatalogue.IsEquipment(call.kind)) { EquipmentSupport.TickDelivery(call); return; }
-            if (SentrySupport.IsSentry(call.kind)) { SentrySupport.TickDelivery(call); return; }
+            if (SentrySupport.IsDefensePod(call.kind)) { SentrySupport.TickDelivery(call); return; }
             int elapsed = Math.Max(0, Tick - call.startTick);
             if (call.kind == StratagemKind.Precision)
             {
@@ -598,7 +598,7 @@ namespace SuperDestroyer
         static readonly string[] BeaconPoses = { "Things/BallClosed", "Things/BallDeploy01", "Things/BallDeploy02", "Things/BallDeploy03",
             "Things/BallDeploy04", "Things/BallDeploy05", "Things/BallDeploy06", "Things/BallOpen" };
         public static string BeaconPosePath(int index) => BeaconPoses[Mathf.Clamp(index, 0, 7)];
-        public static Color BeaconColor(StratagemKind kind) => kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsSentry(kind) || EquipmentCatalogue.IsEquipment(kind)
+        public static Color BeaconColor(StratagemKind kind) => kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsDefensePod(kind) || EquipmentCatalogue.IsEquipment(kind)
             ? new Color(.12f, .55f, 1f) : new Color(1f, .08f, .025f);
         // Visible emitter-mask center in the final model-guided BallOpen PNG:
         // normalized x from left, y from top; assets-ball-stylized.json schema3.
@@ -615,7 +615,7 @@ namespace SuperDestroyer
         }
         public static bool PodBeaconRetired(CallRecord call)
         {
-            if (call == null || (!SentrySupport.IsSentry(call.kind) && !EquipmentCatalogue.IsEquipment(call.kind))) return false;
+            if (call == null || (!SentrySupport.IsDefensePod(call.kind) && !EquipmentCatalogue.IsEquipment(call.kind))) return false;
             // The actual saved impact transaction buries the ground signal.
             // Retire its complete presentation (ball, lens, glow and column)
             // before the lid opens; transparent rack apertures cannot occlude
@@ -627,7 +627,7 @@ namespace SuperDestroyer
             if (call.fleetOrderId != 0 || OneTrueFlagSupport.IsRetaliation(call)) return false;
             if (PodBeaconRetired(call)) return false;
             if (EquipmentCatalogue.IsEquipment(call.kind) && EquipmentSupport.DeliveryComplete(call)) return false;
-            if (SentrySupport.IsSentry(call.kind) && SentrySupport.DeliveryComplete(call)) return false;
+            if (SentrySupport.IsDefensePod(call.kind) && SentrySupport.DeliveryComplete(call)) return false;
             if (call.phase == CallPhase.Beacon || call.phase == CallPhase.Effect) return true;
             // Complete means emission has finished, not necessarily that its last
             // real shell has impacted or the aircraft has left the map.
@@ -730,7 +730,7 @@ namespace SuperDestroyer
             if (OrbitalBarrages.IsBarrage(call.kind)) OrbitalBarrages.DrawMuzzleFlashes(call, map);
             else if (call.kind==StratagemKind.Precision && call.firingAnnounced && call.phase==CallPhase.Beacon)
                 EagleBlastRenderer.PrecisionMuzzle(call,map,Tick-(call.startTick-OrbitalFireLeadTicks));
-            if (SentrySupport.IsSentry(call.kind)) SentrySupport.DrawDelivery(call);
+            if (SentrySupport.IsDefensePod(call.kind)) SentrySupport.DrawDelivery(call);
             if (BeaconVisible(call, map))
             {
                 Vector3 p = call.beacon.ToVector3ShiftedWithAltitude(AltitudeLayer.MoteOverhead);

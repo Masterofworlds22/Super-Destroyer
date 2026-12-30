@@ -114,7 +114,7 @@ namespace SuperDestroyer
         {
             if (kind == StratagemKind.AbsoluteDemocracy) return SDLoadoutCategory.Legendary;
             if (EquipmentCatalogue.IsWeapon(kind)) return SDLoadoutCategory.Supply;
-            if (SentrySupport.IsSentry(kind)) return SDLoadoutCategory.Defensive;
+            if (SentrySupport.IsDefensePod(kind)) return SDLoadoutCategory.Defensive;
             return SDLoadoutCategory.Offensive;
         }
 
@@ -528,7 +528,7 @@ namespace SuperDestroyer
                 Tuple.Create(SDLoadoutCategory.Offensive, "OFFENSIVE / ORBITALS", kinds.Where(k => CategoryFor(k) == SDLoadoutCategory.Offensive && !EagleService.IsEagle(k)).ToList()),
                 Tuple.Create(SDLoadoutCategory.Offensive, "EAGLES", kinds.Where(EagleService.IsEagle).ToList()),
                 Tuple.Create(SDLoadoutCategory.Supply, "SUPPLY / SUPPORT WEAPONS", kinds.Where(k => CategoryFor(k) == SDLoadoutCategory.Supply).ToList()),
-                Tuple.Create(SDLoadoutCategory.Defensive, "DEFENSIVE / SENTRIES", kinds.Where(k => CategoryFor(k) == SDLoadoutCategory.Defensive).ToList()),
+                Tuple.Create(SDLoadoutCategory.Defensive, "DEFENSIVE", kinds.Where(k => CategoryFor(k) == SDLoadoutCategory.Defensive).ToList()),
                 Tuple.Create(SDLoadoutCategory.Legendary, "LEGENDARY", kinds.Where(k => CategoryFor(k) == SDLoadoutCategory.Legendary).ToList())
             }.Where(g => g.Item3.Count > 0).ToList();
             float contentHeight = 0;

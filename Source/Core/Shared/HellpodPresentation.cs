@@ -24,7 +24,7 @@ namespace SuperDestroyer
         // muzzle or target cell. Pelican's flight adapter has a negative ID
         // and borrows the Gatling kind. Equipment uses the original opening.
         internal static Vector3 SentryRimOffset(Thing_SDSentryDelivery pod) =>
-            pod.callId > 0 && SentrySupport.IsSentry(pod.kind) ? Vector3.forward * .115f : Vector3.zero;
+            pod.callId > 0 && SentrySupport.IsDefensePod(pod.kind) ? Vector3.forward * .115f : Vector3.zero;
 
         public static void DrawHellpod(Thing_SDSentryDelivery pod)
         {

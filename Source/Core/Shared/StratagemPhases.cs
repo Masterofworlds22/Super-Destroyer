@@ -43,7 +43,7 @@ namespace SuperDestroyer
         {
             if (kind == StratagemKind.AbsoluteDemocracy) return FleetAssault.Gold;
             if (kind == StratagemKind.Resupply || EquipmentCatalogue.IsResupply(kind)) return new Color(1f, .9f, .62f);
-            if (kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsSentry(kind) || EquipmentCatalogue.IsWeapon(kind)) return new Color(.25f, .65f, 1f);
+            if (kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsDefensePod(kind) || EquipmentCatalogue.IsWeapon(kind)) return new Color(.25f, .65f, 1f);
             return new Color(1f, .22f, .18f);
         }
         public static SDStratagemPresentation For(ContractRecord contract, StratagemKind kind)
@@ -229,7 +229,7 @@ namespace SuperDestroyer
                     Effects.GatlingExpectedContactTick(call, map, Effects.GatlingRoundCount - 1, emission));
                 return timing;
             }
-            if (SentrySupport.IsSentry(call.kind) || EquipmentCatalogue.IsEquipment(call.kind))
+            if (SentrySupport.IsDefensePod(call.kind) || EquipmentCatalogue.IsEquipment(call.kind))
             {
                 Thing_SDSentryDelivery pod = SentrySupport.DeliveryFor(call);
                 if (pod?.impactSucceeded == true) Actual(ref timing, pod.impactTick);
@@ -377,7 +377,7 @@ namespace SuperDestroyer
                     : (bomb.version >= 2 || bomb.launchTick < 0 ? bomb.firstReleaseTick : bomb.launchTick) + Math.Max(1, bomb.flightTicks);
                 Expected(ref timing, bomb.contactTick >= 0 ? bomb.detonationTick : contact);
             }
-            else if (SentrySupport.IsSentry(call.kind) || EquipmentCatalogue.IsEquipment(call.kind))
+            else if (SentrySupport.IsDefensePod(call.kind) || EquipmentCatalogue.IsEquipment(call.kind))
             {
                 Thing_SDSentryDelivery pod = SentrySupport.DeliveryFor(call);
                 if (pod?.impactSucceeded == true) Actual(ref timing, pod.impactTick);

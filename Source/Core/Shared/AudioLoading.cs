@@ -91,6 +91,7 @@ namespace SuperDestroyer
             "CodeIncorrect", "BallThrow", "CodeStart", "BeaconLand", "Beacon",
             "SentryPodLaunch", "SentryPodLaunch02", "SentryPodLaunch03", "SentryPodLaunch04", "HellpodFlight",
             "SentryDropIncoming", "SentryDropImpact", "SentryDeploy", "SentryGatlingDeploy", "SentryRetract",
+            "RelayStart", "RelayStop", "RelayBreak",
             "SentryGatlingSpinUp", "SentryGatlingSustain", "SentryGatlingSpinDown",
             "SentryMachineGunShotA", "SentryMachineGunShotB", "SentryMachineGunShotC", "SentryMachineGunShotD",
             "SentryMachineGunReleaseA", "SentryMachineGunReleaseB", "SentryMachineGunReleaseC", "SentryMachineGunReleaseD",
