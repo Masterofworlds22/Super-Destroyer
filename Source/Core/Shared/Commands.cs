@@ -140,6 +140,7 @@ namespace SuperDestroyer
             if (kind == StratagemKind.Airburst) return "Airburst";
             if (kind == StratagemKind.OrbitalSmoke) return "Orbital smoke";
             if (kind == StratagemKind.RocketPods) return "110mm pods";
+            if (kind == StratagemKind.ClusterBomb) return "Cluster bomb";
             if (kind == StratagemKind.EagleSmoke) return "Eagle smoke";
             if (kind == StratagemKind.Railcannon) return "Railcannon";
             if (kind == StratagemKind.SentryMachineGun) return "MG sentry";
@@ -275,6 +276,8 @@ namespace SuperDestroyer
             string extra = def.kind == StratagemKind.Precision ? "\nFragments can travel beyond the orange ring."
                 : def.kind == StratagemKind.SupportCQC1 ? "\nDirect pod or 500kg impacts can destroy the Flag and trigger an orbital strike at the caller." : "";
 #endif
+            if (def.kind == StratagemKind.ClusterBomb)
+                extra = "\nThe bomb line crosses the throw direction. Keep friendlies clear of the entire red zone.";
             if (def.kind == StratagemKind.Airburst)
                 extra = "\nFour salvos, four seconds apart. Keep clear until the last burst.";
             if (def.kind == StratagemKind.Railcannon)
@@ -394,6 +397,7 @@ namespace SuperDestroyer
             else if (SentrySupport.IsSentry(kind)) cells = SentrySupport.Footprint(target).Cells.ToList();
             else if (EquipmentCatalogue.IsEquipment(kind)) cells = EquipmentSupport.Footprint(target).Cells.ToList();
             else if (SmokeStrike.IsSmoke(kind)) return SmokeStrike.Footprint(map, kind, target, heading, clip);
+            else if (kind == StratagemKind.ClusterBomb) return EagleCluster.Preview(map, target, heading, clip);
             else if (kind == StratagemKind.Airstrike) cells = EagleAirstrikes.PreviewCells(map, target, heading).ToList();
             else if (kind == StratagemKind.RocketPods) cells = GenRadial.RadialCellsAround(target, EagleRockets.HazardRadius, true).ToList();
             else if (kind == StratagemKind.Airburst) cells = GenRadial.RadialCellsAround(target, StratagemDef.For(kind).footprintRadius, true).ToList();
@@ -440,7 +444,8 @@ namespace SuperDestroyer
             {
                 Vector3 heading = Heading(pawn, target), side = new Vector3(heading.z, 0, -heading.x);
                 Vector3 center = target.ToVector3Shifted();
-                Vector3 from = center - side * 18, to = center + side * 18;
+                float span = kind == StratagemKind.ClusterBomb ? EagleCluster.HalfSpan : 18f;
+                Vector3 from = center - side * span, to = center + side * span;
                 GenDraw.DrawLineBetween(from, to, SimpleColor.Red);
                 GenDraw.DrawLineBetween(to, to - side * 3 + heading * 2, SimpleColor.Red);
                 GenDraw.DrawLineBetween(to, to - side * 3 - heading * 2, SimpleColor.Red);

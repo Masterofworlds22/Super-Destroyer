@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_ClusterBomb</defName>
+    <label>Eagle Cluster Bomb</label>
+    <kind>ClusterBomb</kind>
+    <inclusionCost>600</inclusionCost>
+    <category>Eagle</category>
+    <role>The Eagle scatters bomblets across a wide strip perpendicular to the throw. Effective against exposed troops, weak against buildings.</role>
+    <code>URDDR</code>
+    <iconPath>UI/Cluster</iconPath>
+    <cooldownTicks>900</cooldownTicks>
+    <callInTicks>206</callInTicks>
+    <effectTicks>48</effectTicks>
+    <footprintRadius>28</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

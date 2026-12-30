@@ -113,10 +113,11 @@ namespace SuperDestroyer
             }
         }
 
-        static SDAirburstShell Spawn(CallRecord call, Map map, IntVec3 from, IntVec3 to, Vector3 source,
+        internal static SDAirburstShell Spawn(CallRecord call, Map map, IntVec3 from, IntVec3 to, Vector3 source,
                                      int salvo, int round, int ticks)
         {
-            var shell = (SDAirburstShell)ThingMaker.MakeThing(ThingDef.Named(round < 0 ? CarrierDef : PayloadDef));
+            var shell = (SDAirburstShell)ThingMaker.MakeThing(ThingDef.Named(
+                call.kind == StratagemKind.ClusterBomb ? EagleCluster.PayloadDef : round < 0 ? CarrierDef : PayloadDef));
             try
             {
                 shell.Visual = new SDProjectileVisual {

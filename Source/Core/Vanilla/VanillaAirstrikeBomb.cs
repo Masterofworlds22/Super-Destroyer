@@ -18,6 +18,16 @@ namespace SuperDestroyer
         public int InitialTicks => Math.Max(1, flightTicks);
         public bool ImpactCommitted => impactEntered;
         bool Smoke => def.defName == SmokeStrike.EagleDef;
+        bool Cluster => def.defName == EagleCluster.CarrierDef;
+
+        void Disperse()
+        {
+            if (impactEntered || Destroyed || Map == null) return;
+            impactEntered = true;
+            try { EagleCluster.Open(this); }
+            finally { if (!Destroyed) Destroy(); }
+        }
+
         internal bool Rocket => def.defName == EagleRockets.ProjectileDef;
         void Vent()
         {
@@ -36,12 +46,14 @@ namespace SuperDestroyer
         }
         // The aircraft's screen-space height offset must not trip shields far
         // from the drop. Check the incoming column at landing, as CE does.
-        public override Vector3 ExactPosition => (Smoke || Rocket ? destination : Vector3.Lerp(origin, destination, 1f - HeightFraction)).WithY(def.Altitude);
+        public override Vector3 ExactPosition => (Cluster || Smoke || Rocket ? destination : Vector3.Lerp(origin, destination, 1f - HeightFraction)).WithY(def.Altitude);
         public override void Launch(Thing launcher, Vector3 origin, LocalTargetInfo usedTarget, LocalTargetInfo intendedTarget,
             ProjectileHitFlags hitFlags, bool preventFriendlyFire = false, Thing equipment = null, ThingDef targetCoverDef = null)
         {
             base.Launch(launcher, origin, usedTarget, intendedTarget, hitFlags, preventFriendlyFire, equipment, targetCoverDef);
-            destination = visual?.destination ?? destination;
+            // TickInterval restores DestinationCell immediately before contact.
+            // The carrier terminates at the fuse column, upstream of the fan.
+            destination = Cluster ? origin : visual?.destination ?? destination;
             ticksToImpact = InitialTicks; lifetime = InitialTicks;
         }
         public override void ExposeData()
@@ -60,6 +72,7 @@ namespace SuperDestroyer
         {
             if (visual == null) { base.DrawAt(drawLoc, flip); return; }
             if (Rocket) { EagleRockets.Draw(this, ballistics); return; }
+            if (Cluster && ballistics != null) { EagleCluster.Draw(ballistics, Map); return; }
             Vector3 head = ballistics != null ? ballistics.PositionAt(SDService.Tick)
                 : Vector3.Lerp(visual.destination, visual.source, HeightFraction).WithY(Effects.SignalDrawAltitude);
             Vector3 aft = ballistics != null ? ballistics.AftAt(SDService.Tick) : (visual.source - visual.destination).Yto0().normalized;
@@ -68,6 +81,13 @@ namespace SuperDestroyer
         }
         protected override void ImpactSomething()
         {
+            if (Cluster)
+            {
+                var order = SDService.Registry?.GetCall(visual.callId);
+                if (order == null || Effects.OverheadIntercepted(this, order, Map, Position)) Impact(null, true);
+                else Disperse();
+                return;
+            }
             // Native overhead impact collapses constructed roofs before Impact.
             if (!Smoke && !Rocket) { base.ImpactSomething(); return; }
             CallRecord call = SDService.Registry?.GetCall(visual.callId);
@@ -79,7 +99,7 @@ namespace SuperDestroyer
         {
             if (impactEntered || Destroyed || Map == null) return;
             Map map = Map; IntVec3 cell = Position;
-            if (blockedByShield || !cell.InBounds(map) || cell.GetRoof(map)?.isThickRoof == true)
+            if (blockedByShield || Cluster || !cell.InBounds(map) || cell.GetRoof(map)?.isThickRoof == true)
             { Effects.ShieldOrRoofStops++; Destroy(); return; }
             if (Smoke) { Vent(); return; }
             impactEntered = true; Effects.NativeImpacts++;

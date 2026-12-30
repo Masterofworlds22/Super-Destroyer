@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>SD_ClusterSplit</defName>
+    <context>MapOnly</context><maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketImpact</clipPath></li>
+      </grains>
+      <volumeRange>16~19</volumeRange><pitchRange>1.23~1.45</pitchRange>
+      <distRange>16~125</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_ClusterImpact</defName>
+    <context>MapOnly</context><maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonImpact</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonImpact02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonImpact03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonImpact04</clipPath></li>
+      </grains>
+      <volumeRange>15~19</volumeRange><pitchRange>0.94~1.28</pitchRange>
+      <repeatMode>NeverLastHalf</repeatMode><distRange>10~92</distRange>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

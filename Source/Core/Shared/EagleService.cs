@@ -35,7 +35,7 @@ namespace SuperDestroyer
     {
         public const int RearmTicks = 5400;
         public static bool IsEagle(StratagemKind kind) => kind == StratagemKind.Strafe || EagleAirstrikes.IsAirstrike(kind) || kind == StratagemKind.Bomb500;
-        public static int MaximumStock(StratagemKind kind) => kind == StratagemKind.Strafe ? 5 : EagleAirstrikes.IsAirstrike(kind) ? 3 : kind == StratagemKind.Bomb500 ? 2 : 0;
+        public static int MaximumStock(StratagemKind kind) => kind == StratagemKind.Strafe || kind == StratagemKind.ClusterBomb ? 5 : EagleAirstrikes.IsAirstrike(kind) ? 3 : kind == StratagemKind.Bomb500 ? 2 : 0;
         public static int ReturnTicks(StratagemKind kind) => EagleAirstrikes.IsAirstrike(kind) || kind == StratagemKind.Bomb500 ? 900 : kind == StratagemKind.Strafe ? 660 : 0;
         public static IEnumerable<StratagemKind> SelectedKinds(ContractRecord c)
             => c?.loadout?.Where(IsEagle).Distinct() ?? Enumerable.Empty<StratagemKind>();

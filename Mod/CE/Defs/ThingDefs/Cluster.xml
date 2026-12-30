@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="SD_ProjectileBase">
+    <defName>SD_ClusterCanister</defName>
+    <label>Eagle cluster canister</label>
+    <thingClass>SuperDestroyer.SDAirstrikeBomb</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>Bullet</damageDef><damageAmountBase>0</damageAmountBase>
+      <armorPenetrationBlunt>0</armorPenetrationBlunt><armorPenetrationSharp>0</armorPenetrationSharp>
+      <suppressionFactor>0</suppressionFactor><airborneSuppressionFactor>0</airborneSuppressionFactor>
+      <dangerFactor>0</dangerFactor><castShadow>false</castShadow>
+      <speed>1</speed><flyOverhead>true</flyOverhead>
+      <explosionRadius>0</explosionRadius>
+    </projectile>
+  </ThingDef>
+  <!-- Each of the eight bomblets deals one blast. The canister is inert. -->
+  <ThingDef ParentName="SD_ProjectileBase">
+    <defName>SD_ClusterRound</defName>
+    <label>Eagle cluster bomblet</label>
+    <thingClass>SuperDestroyer.SDAirburstShell</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>SD_ClusterBlast</damageDef><damageAmountBase>33</damageAmountBase>
+      <armorPenetrationBlunt>13.2</armorPenetrationBlunt><armorPenetrationSharp>0</armorPenetrationSharp>
+      <castShadow>false</castShadow><suppressionFactor>0.28</suppressionFactor>
+      <airborneSuppressionFactor>0</airborneSuppressionFactor>
+      <explosionFalloffCurve><points>
+        <li>(0,1)</li><li>(1,0.84)</li><li>(2,0.52)</li><li>(2.6,0.14)</li>
+      </points></explosionFalloffCurve>
+      <speed>1</speed><flyOverhead>true</flyOverhead><explosionDelay>0</explosionDelay>
+      <explosionRadius>2.6</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
+      <soundExplode>SD_ClusterImpact</soundExplode><screenShakeFactor>0.07</screenShakeFactor>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+    </projectile>
+  </ThingDef>
+</Defs>

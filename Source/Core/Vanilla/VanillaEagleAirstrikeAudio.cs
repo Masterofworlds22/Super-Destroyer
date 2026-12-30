@@ -35,7 +35,7 @@ namespace SuperDestroyer
             events = SDArgs.Native ? evidence.ToArray() : Array.Empty<Observation>()
         };
         public static void Release(CallRecord call, Map map, Vector3 source)
-            => Issue(call, map, source, "AirstrikeIncoming", releases, call?.kind == StratagemKind.EagleSmoke);
+            => Issue(call, map, source, "AirstrikeIncoming", releases, call?.kind == StratagemKind.EagleSmoke || call?.kind == StratagemKind.ClusterBomb);
         public static void Approach(CallRecord call, Map map, Vector3 source)
             => Issue(call, map, source, "AirstrikeFlyby", approaches, true);
 

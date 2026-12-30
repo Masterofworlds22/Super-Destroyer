@@ -691,6 +691,7 @@ namespace SuperDestroyer
             int flight = def.kind == StratagemKind.Airburst ? AirburstStrike.FirstHitTicks
                 : def.kind == StratagemKind.OrbitalSmoke ? SmokeStrike.FlightTicks
                 : def.kind == StratagemKind.EagleSmoke ? EagleAirstrikes.FlightTicks
+                : def.kind == StratagemKind.ClusterBomb ? EagleCluster.FirstHit
                 : def.kind == StratagemKind.RocketPods ? EagleRockets.FlightTicks : 0;
             string clocks = (flight == 0 ? "Call-in " : SmokeStrike.IsSmoke(def.kind) ? "First smoke " : "First impact ") + TickSeconds(def.callInTicks + flight) + " · Cooldown " + (def.cooldownTicks > 0 ? TickSeconds(def.cooldownTicks) : "none");
             string uses;

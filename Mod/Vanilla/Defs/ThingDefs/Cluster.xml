@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_ClusterCanister</defName>
+    <label>Eagle cluster canister</label>
+    <thingClass>SuperDestroyer.SDAirstrikeBomb</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <graphicData><texPath>Things/Projectile/Bullet_Big</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef><damageAmountBase>0</damageAmountBase>
+      <armorPenetrationBase>0</armorPenetrationBase>
+      <speed>1</speed><flyOverhead>true</flyOverhead>
+      <explosionRadius>0</explosionRadius>
+    </projectile>
+  </ThingDef>
+  <!-- Each of the eight bomblets deals one blast. The canister is inert. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_ClusterRound</defName>
+    <label>Eagle cluster bomblet</label>
+    <thingClass>SuperDestroyer.SDAirburstShell</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <graphicData><texPath>Things/Projectile/Bullet_Big</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <projectile>
+      <damageDef>SD_ClusterBlast</damageDef><damageAmountBase>33</damageAmountBase>
+      <armorPenetrationBase>-1</armorPenetrationBase>
+      <speed>1</speed><flyOverhead>true</flyOverhead><explosionDelay>0</explosionDelay>
+      <explosionRadius>2.6</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
+      <soundExplode>SD_ClusterImpact</soundExplode><screenShakeFactor>0.07</screenShakeFactor>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+    </projectile>
+  </ThingDef>
+</Defs>

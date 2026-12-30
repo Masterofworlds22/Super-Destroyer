@@ -112,7 +112,7 @@ namespace SuperDestroyer
     }
 
 
-    public enum EagleAirstrikeShotState { Scheduled, InFlight, Impacted, Stopped, OutsideMap, Missing }
+    public enum EagleAirstrikeShotState { Scheduled, InFlight, Impacted, Stopped, OutsideMap, Missing, Dispersed }
 
     // The physical ball's landed center and the committed throw direction own
     // this immutable manifest. Neither a definition edit nor pawn motion can

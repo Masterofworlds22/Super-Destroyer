@@ -1,6 +1,6 @@
 # Super Destroyer
 
-**RimWorld 1.7** · **Unstable source snapshot 0.4.101** · Vanilla and Combat Extended
+**RimWorld 1.7** · **Unstable source snapshot 0.4.102** · Vanilla and Combat Extended
 
 [Super Destroyer](https://github.com/Masterofworlds22/Super-Destroyer) by **Masterofworlds22** brings orbital fire support and Pelican expeditions to RimWorld. At a powered Galactic War Table, up to four colonists can assemble individual loadouts and pay for their contracts. Each destroyer arrives over the map and provides a limited window of support.
 
@@ -10,13 +10,19 @@
 - Board a Pelican, travel to another surface tile and deploy the crew in personnel Hellpods.
 - Spend the entire loadout on **Absolute Democracy** to direct a four-ship assault at one target area.
 
-## Workshop build 0.4.101
+## Workshop build 0.4.102
 
 The production-identity test build uses `mow.superdestroyer`, resolves `mow.seafweapons.lite` through the player-facing ID and includes the Pelican under the same ship package. The retired music track is absent from both variants.
 
 After configuring the build environment below, run `python Workshop/build.py ../workshop-overlay` to compile both backends in a temporary copy. Apply the files from that new folder to a clean copy of the pinned player package. The default build still reproduces the original developer package.
 
 [Workshop inputs and hashes](Workshop/manifest.json) identify the player ZIP and the changed files, including the external native icon and preview. The artwork is distributed separately.
+
+## Changes in 0.4.102
+
+**Eagle Cluster Bomb** costs 600 silver before the price multiplier. Throw **↑ → ↓ ↓ →** toward the middle of the target line. The Eagle crosses the throw, releasing nine canisters that split into eight bomblets each. Keep friendly troops clear of the whole strip. Light charges do little damage to buildings.
+
+Five passes per rearm. All Eagle weapons share the turnaround and the 90-second rearm. Map edges discard off-map drops. Shields can intercept an intact canister or individual bomblets. Vanilla and Combat Extended use their own native projectiles and explosions. The new saved ID is 46. Use the matching 0.4.102 player package for the icon and active saves.
 
 ## Changes in 0.4.101
 

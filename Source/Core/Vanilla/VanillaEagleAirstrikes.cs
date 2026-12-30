@@ -27,12 +27,13 @@ namespace SuperDestroyer
         static readonly List<Observation> evidence = new List<Observation>();
         public static IReadOnlyList<Observation> Events => evidence;
         public static void ResetEvidence() => evidence.Clear();
-        public static bool IsAirstrike(StratagemKind kind) => kind == StratagemKind.Airstrike || kind == StratagemKind.EagleSmoke || kind == StratagemKind.RocketPods;
+        public static bool IsAirstrike(StratagemKind kind) => kind == StratagemKind.Airstrike || kind == StratagemKind.EagleSmoke || kind == StratagemKind.RocketPods || kind == StratagemKind.ClusterBomb;
         public static int EmissionOffset(int index) => index * ReleaseIntervalTicks;
         // New passes cross the midpoint after the original42-tick bomb flight.
         // Missing-version saves retain the old release-centered aircraft route.
         public static int PassTick(CallRecord call)
             => call?.kind == StratagemKind.RocketPods ? (call.airstrike?.firstReleaseTick ?? call.startTick) + EagleRockets.PassDelay
+                : call?.kind == StratagemKind.ClusterBomb ? (call.airstrike?.firstReleaseTick ?? call.startTick) + EagleCluster.PassDelay
                 : (call?.airstrike?.firstReleaseTick ?? call?.startTick ?? 0) + (ShotCount-1)*ReleaseIntervalTicks/2
                 + (call?.airstrike?.version>=2 ? Math.Max(1,call.airstrike.flightTicks) : 0);
 
@@ -66,6 +67,7 @@ namespace SuperDestroyer
             if (call == null || !IsAirstrike(call.kind) || call.airstrike != null || call.startTick < 0) return;
             Vector3 heading = call.heading.Yto0().normalized;
             if (heading.sqrMagnitude < .5f) heading = Vector3.forward;
+            if (call.kind == StratagemKind.ClusterBomb) { EagleCluster.Prepare(call, heading); return; }
             if (call.kind == StratagemKind.RocketPods) { EagleRockets.Prepare(call, heading); return; }
             call.airstrike = new EagleAirstrikeState { firstReleaseTick = call.startTick,
                 frozenCenter = call.beacon.ToVector3Shifted(), throwHeading = heading, flightHeading = FlightDirection(heading) };
@@ -93,7 +95,7 @@ namespace SuperDestroyer
             int first = plan?.firstReleaseTick ?? call.startTick;
             float speed = plan?.aircraftCellsPerTick ?? AircraftCellsPerTick;
             float along = -CenterlineSpan * .5f + (tick - first) * speed;
-            if (call.kind == StratagemKind.RocketPods) along = (tick - PassTick(call)) * speed;
+            if (call.kind == StratagemKind.RocketPods || call.kind == StratagemKind.ClusterBomb) along = (tick - PassTick(call)) * speed;
             else if (plan != null && plan.version >= 2) along -= Math.Max(1,plan.flightTicks)*speed;
             else if (plan != null && tick < first && plan.approachStartTick >= 0)
             {
@@ -216,17 +218,22 @@ namespace SuperDestroyer
         public static SDAirstrikeBomb LaunchForAcceptance(CallRecord call, int index, Vector3 destination, Map map)
         {
             if (call == null || map == null || !destination.ToIntVec3().InBounds(map)) return null;
+            // A split requires a real saved slot and a release cursor.
+            if (call.kind == StratagemKind.ClusterBomb) return null;
             return Launch(call, index, destination, map, false, null);
         }
         static SDAirstrikeBomb Launch(CallRecord call, int index, Vector3 destination, Map map, bool scheduled, EagleAirstrikeShot shot)
         {
             EagleAirstrikeState plan = call.airstrike;
+            bool cluster = call.kind == StratagemKind.ClusterBomb;
+            Vector3 fuse = cluster ? EagleCluster.FuseGround(plan, destination) : destination;
             float height = Mathf.Max(plan?.launchHeight ?? BaseLaunchHeight, Effects.SkyHeight(map));
             int flight = Math.Max(1, plan?.flightTicks ?? FlightTicks);
             if (plan?.version >= 2 && shot != null) flight = Math.Max(1, shot.dueTick + flight - SDService.Tick);
             float gravity = plan?.gravityPerHeight ?? 5.6f;
-            float speed = Mathf.Max(1f, (height + .01f - gravity * flight * (flight + 1f) / 7200f) * 60f / flight);
+            float speed = Mathf.Max(1f, (height - (cluster ? AirburstStrike.FuseHeight : 0f) + .01f - gravity * flight * (flight + 1f) / 7200f) * 60f / flight);
             var bomb = (SDAirstrikeBomb)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(
+                cluster ? EagleCluster.CarrierDef :
                 call.kind == StratagemKind.RocketPods ? EagleRockets.ProjectileDef :
                 call.kind == StratagemKind.EagleSmoke ? SmokeStrike.EagleDef : "SD_AirstrikeBomb"));
             bomb.shotIndex = index; bomb.contractId = call.contractId; bomb.scheduled = scheduled;
@@ -235,9 +242,10 @@ namespace SuperDestroyer
             Vector3 source = shot?.source ?? ReleasePosition(call, SDService.Tick);
             bomb.Visual = new SDProjectileVisual { callId = call.id, source = source, destination = destination, initialHeight = height };
             if (plan?.version >= 2) bomb.ballistics = EagleBombBallistics.Create(SDService.Tick, flight, plan.aircraftCellsPerTick,
-                plan.flightHeading, destination, source);
+                plan.flightHeading, fuse, source);
             if (shot != null) { shot.initialHeight = height; shot.initialSpeed = speed; }
-            IntVec3 entry = call.kind != StratagemKind.Airstrike ? destination.ToIntVec3() : source.ToIntVec3().ClampInsideMap(map);
+            IntVec3 entry = cluster ? EagleCluster.Column(plan, destination, map) :
+                call.kind != StratagemKind.Airstrike ? destination.ToIntVec3() : source.ToIntVec3().ClampInsideMap(map);
             GenSpawn.Spawn(bomb, entry, map);
             bomb.Launch(call.owner ?? (Thing)bomb, entry.ToVector3Shifted(), new LocalTargetInfo(destination.ToIntVec3()),
                 new LocalTargetInfo(destination.ToIntVec3()), ProjectileHitFlags.None, false, null, null);
