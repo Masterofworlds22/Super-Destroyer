@@ -43,6 +43,8 @@ namespace SuperDestroyer
         {
             internal Vector3 source, aim;
             internal int tick, seed;
+            internal bool split;
+            internal int Duration => split ? 34 : FlashTicks;
         }
         readonly List<Flash> flashes=new List<Flash>(4);
         List<Strike> strikes;
@@ -58,6 +60,16 @@ namespace SuperDestroyer
                 tick=SDService.Tick, seed=projectile, source=source.WithY(Effects.SignalDrawAltitude),
                 aim=aim.sqrMagnitude<.5f ? Vector3.back : aim
             });
+        }
+
+        internal void Airburst(int projectile, Vector3 point)
+        {
+            if (disposed || map != Find.CurrentMap) return;
+            if (GroundEffects.Enabled)
+                flashes.Add(new Flash { split = true, tick = SDService.Tick, seed = projectile,
+                    source = point.WithY(Effects.SignalDrawAltitude) });
+            else if (point.InBounds(map))
+                RimWorld.FleckMaker.Static(point, map, RimWorld.FleckDefOf.ExplosionFlash, 4.5f);
         }
 
         internal void Hit(Explosion explosion,int projectile,Vector3 heading,bool elevated=false)
@@ -115,7 +127,7 @@ namespace SuperDestroyer
         {
             if (Count>0 && SDService.Tick%12==0) Prune(SDService.Tick);
             for (int i=flashes.Count-1;i>=0;i--)
-                if (SDService.Tick-flashes[i].tick>=FlashTicks) flashes.RemoveAt(i);
+                if (SDService.Tick-flashes[i].tick>=flashes[i].Duration) flashes.RemoveAt(i);
         }
 
         public override void MapComponentDraw()
@@ -127,8 +139,9 @@ namespace SuperDestroyer
                 foreach (Flash f in flashes)
                 {
                     int age=SDService.Tick-f.tick;
-                    if (age>=0 && age<FlashTicks && view.Contains(f.source.ToIntVec3()))
-                        EagleBlastRenderer.GatlingMuzzle(f.source,f.aim,f.seed,age);
+                    if (age<0 || age>=f.Duration || !view.Contains(f.source.ToIntVec3())) continue;
+                    if (f.split) EagleBlastRenderer.Airburst(f.source, f.seed, age);
+                    else EagleBlastRenderer.GatlingMuzzle(f.source,f.aim,f.seed,age);
                 }
             }
             if (Count>0) EagleBlastRenderer.Strafe(map,strikes,SDService.Tick);

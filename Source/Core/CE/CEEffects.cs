@@ -200,6 +200,7 @@ namespace SuperDestroyer
 
         public static void TickCall(CallRecord call, Map map)
         {
+            if (call.kind == StratagemKind.Airburst) { AirburstStrike.Tick(call, map); return; }
             if (call.kind == StratagemKind.OrbitalSmoke) { SmokeStrike.Tick(call, map); return; }
             if (EagleAirstrikes.IsAirstrike(call.kind)) { EagleAirstrikes.Tick(call, map); return; }
             if (call.kind == StratagemKind.Bomb500) { Eagle500Bombs.Tick(call, map); return; }
@@ -553,7 +554,7 @@ namespace SuperDestroyer
             float r = Mathf.Sqrt(Hash01(seed, n, 73)) * radius;
             return new Vector3(Mathf.Cos(angle) * r, 0, Mathf.Sin(angle) * r);
         }
-        private static float Hash01(int seed, int n, int salt)
+        internal static float Hash01(int seed, int n, int salt)
         {
             unchecked
             {

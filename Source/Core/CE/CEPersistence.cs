@@ -20,7 +20,7 @@ namespace SuperDestroyer
         {
             string name = explosion.projectile?.defName;
             return name == "SD_PrecisionShell" || name == "SD_GatlingRound" || name == "SD_StrafeRound"
-                || name == "SD_SentryAutocannonShell" || name == "SD_SentryRocket" || name == "SD_380Shell" || name == "SD_120Shell" || name == "SD_WalkingShell" || name == EagleRockets.ProjectileDef || name == "SD_AirstrikeBomb" || name == "SD_Eagle500Bomb";
+                || name == "SD_SentryAutocannonShell" || name == "SD_SentryRocket" || name == "SD_380Shell" || name == "SD_120Shell" || name == "SD_WalkingShell" || name == EagleRockets.ProjectileDef || name == AirburstStrike.PayloadDef || name == "SD_AirstrikeBomb" || name == "SD_Eagle500Bomb";
         }
 
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
@@ -87,6 +87,10 @@ namespace SuperDestroyer
             // Base.ExposeData has resolved projectile before the wrappers run, including
             // LoadingVars. CE does not otherwise preserve its above-ground blast height.
             if (IsOwned(__instance)) Scribe_Values.Look(ref __instance.height, "sdCEHeight", 0f);
+            // A merged wave can still be present until its next Tick. Keep it
+            // retired if a player saves between the merge and that tick.
+            if (__instance.projectile?.defName == AirburstStrike.PayloadDef)
+                Scribe_Values.Look(ref __instance.toBeMerged, "sdAirburstMerged", false);
         }
     }
 }

@@ -54,6 +54,11 @@ namespace SuperDestroyer
             Paint(head, aft, Mathf.Min(6f, travelled), .68f);
         }
 
+        internal static void Airburst(Vector3 head, Vector3 aft, float travelled)
+        {
+            Paint(head, aft, Mathf.Min(3.35f, travelled), .54f);
+        }
+
         internal static void Strafe(Vector3 head, Vector3 aft, float travelled)
         {
             Paint(head, aft, Mathf.Min(6f, travelled), .60f);

@@ -15,7 +15,7 @@ namespace SuperDestroyer
             new Harmony("superdestroyer.prototype").PatchAll(typeof(SDMod).Assembly);
             SentryAutoloaderFence.InstallDeferred();
             SentryFragments.InstallDeferred();
-            Log.Message("[SuperDestroyer] 0.4.100 initialized. CE-first contracts, four-operator table loadouts, optional LITE equipment and physical transport bridge.");
+            Log.Message("[SuperDestroyer] 0.4.101 initialized. CE-first contracts, four-operator table loadouts, optional LITE equipment and physical transport bridge.");
         }
     }
 

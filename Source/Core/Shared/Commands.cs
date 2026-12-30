@@ -137,6 +137,7 @@ namespace SuperDestroyer
         }
         public static string ShortLabel(StratagemKind kind)
         {
+            if (kind == StratagemKind.Airburst) return "Airburst";
             if (kind == StratagemKind.OrbitalSmoke) return "Orbital smoke";
             if (kind == StratagemKind.RocketPods) return "110mm pods";
             if (kind == StratagemKind.EagleSmoke) return "Eagle smoke";
@@ -274,6 +275,8 @@ namespace SuperDestroyer
             string extra = def.kind == StratagemKind.Precision ? "\nFragments can travel beyond the orange ring."
                 : def.kind == StratagemKind.SupportCQC1 ? "\nDirect pod or 500kg impacts can destroy the Flag and trigger an orbital strike at the caller." : "";
 #endif
+            if (def.kind == StratagemKind.Airburst)
+                extra = "\nFour salvos, four seconds apart. Keep clear until the last burst.";
             if (def.kind == StratagemKind.Railcannon)
                 extra = "\nThe red ring shows search range. High shields intercept the shot.";
             if (def.kind == StratagemKind.RocketPods)
@@ -393,6 +396,7 @@ namespace SuperDestroyer
             else if (SmokeStrike.IsSmoke(kind)) return SmokeStrike.Footprint(map, kind, target, heading, clip);
             else if (kind == StratagemKind.Airstrike) cells = EagleAirstrikes.PreviewCells(map, target, heading).ToList();
             else if (kind == StratagemKind.RocketPods) cells = GenRadial.RadialCellsAround(target, EagleRockets.HazardRadius, true).ToList();
+            else if (kind == StratagemKind.Airburst) cells = GenRadial.RadialCellsAround(target, StratagemDef.For(kind).footprintRadius, true).ToList();
             else if (kind == StratagemKind.Railcannon) cells = GenRadial.RadialCellsAround(target, OrbitalRailcannon.Radius, true).ToList();
             else if (OrbitalBarrageProfiles.For(kind) != null) cells = OrbitalBarrageProfiles.PreviewCells(map, kind, target, heading, clip);
             else if (kind == StratagemKind.Strafe)

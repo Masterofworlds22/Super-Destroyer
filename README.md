@@ -1,6 +1,6 @@
 # Super Destroyer
 
-**RimWorld 1.7** · **Unstable source snapshot 0.4.100** · Vanilla and Combat Extended
+**RimWorld 1.7** · **Unstable source snapshot 0.4.101** · Vanilla and Combat Extended
 
 [Super Destroyer](https://github.com/Masterofworlds22/Super-Destroyer) by **Masterofworlds22** brings orbital fire support and Pelican expeditions to RimWorld. At a powered Galactic War Table, up to four colonists can assemble individual loadouts and pay for their contracts. Each destroyer arrives over the map and provides a limited window of support.
 
@@ -10,13 +10,19 @@
 - Board a Pelican, travel to another surface tile and deploy the crew in personnel Hellpods.
 - Spend the entire loadout on **Absolute Democracy** to direct a four-ship assault at one target area.
 
-## Workshop build 0.4.100
+## Workshop build 0.4.101
 
 The production-identity test build uses `mow.superdestroyer`, resolves `mow.seafweapons.lite` through the player-facing ID and includes the Pelican under the same ship package. The retired music track is absent from both variants.
 
 After configuring the build environment below, run `python Workshop/build.py ../workshop-overlay` to compile both backends in a temporary copy. Apply the files from that new folder to a clean copy of the pinned player package. The default build still reproduces the original developer package.
 
 [Workshop inputs and hashes](Workshop/manifest.json) identify the player ZIP and the changed files, including the external native icon and preview. The artwork is distributed separately.
+
+## Changes in 0.4.101
+
+**Orbital Airburst Strike** is an Offensive choice for 550 silver. Enter **→ → →** to send four shells over the beacon, four seconds apart. Each shell opens in flight and spreads twelve small explosive rounds across the area. The first rounds land about 3.45 seconds after the signal lands. Stay clear of the 13-cell warning ring until the last salvo. The 90-second cooldown starts when the operator throws the signal.
+
+Both backends use native projectiles. High shields can intercept the carrier or individual rounds. Thick mountain roofs block the bomblets. A carrier aimed outside the map falls back to the beacon and any bomblet leaving the map is discarded. Cinematic Combat Effects is optional. Airburst uses saved ID 44 and leaves 45 for Patriot. Use the matching 0.4.101 player package for its four icon layers and for saves with active Airburst shells.
 
 ## Changes in 0.4.100
 

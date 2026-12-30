@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_AirburstCarrier</defName>
+    <label>orbital airburst shell</label>
+    <thingClass>SuperDestroyer.SDAirburstShell</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <graphicData><texPath>Things/Projectile/Bullet_Big</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef><damageAmountBase>0</damageAmountBase>
+      <armorPenetrationBase>0</armorPenetrationBase>
+      <speed>1</speed><flyOverhead>true</flyOverhead>
+      <explosionRadius>0</explosionRadius>
+    </projectile>
+  </ThingDef>
+  <!-- These twelve independent payloads are the entire salvo. No secondary fragment spray. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_AirburstRound</defName>
+    <label>airburst bomblet</label>
+    <thingClass>SuperDestroyer.SDAirburstShell</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <graphicData><texPath>Things/Projectile/Bullet_Big</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef><damageAmountBase>54</damageAmountBase>
+      <armorPenetrationBase>-1</armorPenetrationBase>
+      <speed>1</speed><flyOverhead>true</flyOverhead><explosionDelay>0</explosionDelay>
+      <explosionRadius>2.9</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
+      <soundExplode>SD_AirburstImpact</soundExplode><screenShakeFactor>0.13</screenShakeFactor>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+    </projectile>
+  </ThingDef>
+</Defs>

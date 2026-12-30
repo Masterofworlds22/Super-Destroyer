@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_Airburst</defName>
+    <label>Orbital Airburst Strike</label>
+    <kind>Airburst</kind>
+    <inclusionCost>550</inclusionCost>
+    <category>Orbitals</category>
+    <role>Four shells burst overhead, showering exposed infantry with explosive rounds.</role>
+    <code>RRR</code>
+    <iconPath>UI/Airburst</iconPath>
+    <cooldownTicks>5400</cooldownTicks>
+    <callInTicks>165</callInTicks>
+    <effectTicks>720</effectTicks>
+    <footprintRadius>13</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

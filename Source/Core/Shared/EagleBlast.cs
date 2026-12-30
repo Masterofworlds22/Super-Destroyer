@@ -85,6 +85,9 @@ namespace SuperDestroyer
                 : this(shell.Map,shell,explosionDef,Heading(shell.Visual),
                     OrbitalBarrageProfiles.IsHeavyShell(shell.def) ? StratagemKind.Barrage380 : StratagemKind.Barrage120) { }
 
+            public AirstrikeImpact(SDAirburstShell shell,ThingDef explosionDef)
+                : this(shell.Map,shell,explosionDef,Heading(shell.Visual),StratagemKind.Airburst) { }
+
             public AirstrikeImpact(SDPrecisionShell shell,ThingDef explosionDef)
                 : this(shell.Map,shell,explosionDef,Heading(shell.Visual),StratagemKind.Precision) { }
 
@@ -102,20 +105,37 @@ namespace SuperDestroyer
                 this.map=map; kind=explosionDef; payload=round.def; projectile=round.thingIDNumber;
                 this.direction=direction; this.effect=effect;
                 prior=null;
-                if (!GroundEffects.Enabled) return;
+                if (!ObserveWave(effect)) return;
                 foreach (var thing in map.listerThings.ThingsOfDef(kind))
                     if (thing is Explosion e && e.projectile==payload)
                         (prior ??= new HashSet<int>()).Add(e.thingIDNumber);
             }
 
-            public void Finish()
+            static bool ObserveWave(StratagemKind effect)
             {
-                if (!GroundEffects.Enabled) return;
+#if SD_CE
+                if (effect == StratagemKind.Airburst) return true;
+#endif
+                return GroundEffects.Enabled;
+            }
+
+            public void Finish(Thing airburstOwner = null)
+            {
+                if (!ObserveWave(effect)) return;
                 foreach (var thing in map.listerThings.ThingsOfDef(kind))
                 {
                     if (!(thing is Explosion e) || e.projectile!=payload || prior?.Contains(e.thingIDNumber)==true) continue;
                     bool elevated=false;
 #if SD_CE
+                    if (effect == StratagemKind.Airburst && e is CombatExtended.ExplosionCE wave)
+                    {
+                        // CE 17.8 drops the shared instigator when it merges two
+                        // overlapping explosions by one pawn. Restore only the
+                        // confirmed fresh Airburst wave, including without CCE.
+                        if (wave.toBeMerged) continue;
+                        if (wave.instigator == null && airburstOwner is Pawn) wave.instigator = airburstOwner;
+                        if (!GroundEffects.Enabled) return;
+                    }
                     elevated=e is CombatExtended.ExplosionCE ce && ce.height>=CombatExtended.CollisionVertical.WallCollisionHeight;
 #endif
                     if (effect==StratagemKind.Precision)
@@ -134,7 +154,7 @@ namespace SuperDestroyer
                         if (MapComponent_SDRocketEffects.Impact(map,e.Position,projectile,direction,elevated))
                             e.doVisualEffects = false;
                     }
-                    else if (effect==StratagemKind.SentryAutocannon)
+                    else if (effect==StratagemKind.SentryAutocannon || effect==StratagemKind.Airburst)
                     {
                         // Keep the native start, audio and damage. Suppress the later
                         // square cell flecks only when we supplied this blast's plume.

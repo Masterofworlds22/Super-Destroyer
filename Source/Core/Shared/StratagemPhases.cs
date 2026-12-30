@@ -160,6 +160,15 @@ namespace SuperDestroyer
                     firstExpected = firstHit, lastExpected = firstHit + EagleRockets.Offset(EagleRockets.ShotCount - 1)
                 };
             }
+            if (call.kind == StratagemKind.Airburst)
+            {
+                AirburstStrike.ContactWindow(call, map, EmissionStart(call, map), out int next, out int final);
+                return new Timeline {
+                    pending = final >= 0 && (call.phase == CallPhase.Beacon || call.phase == CallPhase.Effect), longEffect = true,
+                    firstExpected = next, lastExpected = final,
+                    first = call.presentationFirstContactTick, last = call.presentationLastContactTick
+                };
+            }
             if (call.kind == StratagemKind.OrbitalSmoke)
             {
                 int first = -1, last = -1;

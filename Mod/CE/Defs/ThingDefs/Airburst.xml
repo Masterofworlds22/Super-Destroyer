@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="SD_ProjectileBase">
+    <defName>SD_AirburstCarrier</defName>
+    <label>orbital airburst shell</label>
+    <thingClass>SuperDestroyer.SDAirburstShell</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>Bullet</damageDef><damageAmountBase>0</damageAmountBase>
+      <armorPenetrationBlunt>0</armorPenetrationBlunt><armorPenetrationSharp>0</armorPenetrationSharp>
+      <suppressionFactor>0</suppressionFactor><airborneSuppressionFactor>0</airborneSuppressionFactor>
+      <dangerFactor>0</dangerFactor><castShadow>false</castShadow>
+      <speed>1</speed><flyOverhead>true</flyOverhead>
+      <explosionRadius>0</explosionRadius>
+    </projectile>
+  </ThingDef>
+  <!-- These twelve independent payloads are the entire salvo. No secondary fragment spray. -->
+  <ThingDef ParentName="SD_ProjectileBase">
+    <defName>SD_AirburstRound</defName>
+    <label>airburst bomblet</label>
+    <thingClass>SuperDestroyer.SDAirburstShell</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>Bomb</damageDef><damageAmountBase>54</damageAmountBase>
+      <armorPenetrationBlunt>21.6</armorPenetrationBlunt><armorPenetrationSharp>0</armorPenetrationSharp>
+      <castShadow>false</castShadow><suppressionFactor>0.55</suppressionFactor>
+      <airborneSuppressionFactor>0</airborneSuppressionFactor>
+      <explosionFalloffCurve><points>
+        <li>(0,1)</li><li>(1,0.85)</li><li>(2,0.52)</li><li>(2.9,0.15)</li>
+      </points></explosionFalloffCurve>
+      <speed>1</speed><flyOverhead>true</flyOverhead><explosionDelay>0</explosionDelay>
+      <explosionRadius>2.9</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
+      <soundExplode>SD_AirburstImpact</soundExplode><screenShakeFactor>0.13</screenShakeFactor>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+    </projectile>
+  </ThingDef>
+</Defs>
