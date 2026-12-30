@@ -114,7 +114,7 @@ namespace SuperDestroyer
             }
         }
 
-        internal static bool LaserIntercepted(SDHeatProbe probe, CallRecord call, Map map, IntVec3 cell)
+        internal static bool OverheadIntercepted(Projectile probe, CallRecord call, Map map, IntVec3 cell)
         {
             Vector3 endpoint = cell.ToVector3Shifted();
             foreach (Thing shield in map.listerThings.ThingsInGroup(ThingRequestGroup.ProjectileInterceptor).OrderBy(t => t.thingIDNumber))
@@ -235,7 +235,7 @@ namespace SuperDestroyer
                 if (map == null || !cell.InBounds(map) || cell.GetRoof(map)?.isThickRoof == true)
                 { Effects.ShieldOrRoofStops++; return; }
                 Launch(call.owner ?? (Thing)this, cell.ToVector3Shifted(), new LocalTargetInfo(cell), new LocalTargetInfo(cell), ProjectileHitFlags.All, false, null, null);
-                if (Effects.LaserIntercepted(this, call, map, cell)) { Effects.ShieldOrRoofStops++; return; }
+                if (Effects.OverheadIntercepted(this, call, map, cell)) { Effects.ShieldOrRoofStops++; return; }
                 Effects.DestroyRoofs(map, cell, 0f);
                 Effects.RecordPresentationContact(callId);
                 Thing contact = Effects.LaserPhysicalContact(cell, map);

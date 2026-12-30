@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_RailSlug</defName>
+    <label>orbital railcannon slug</label>
+    <thingClass>SuperDestroyer.SDRailSlug</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>SD_RailPiercing</damageDef>
+      <damageAmountBase>3000</damageAmountBase>
+      <armorPenetrationBase>10</armorPenetrationBase>
+      <speed>14000</speed>
+      <flyOverhead>true</flyOverhead>
+    </projectile>
+  </ThingDef>
+</Defs>

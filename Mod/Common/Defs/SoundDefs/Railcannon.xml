@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The rising electrical clamp peaks at 1.65 s. At 1.32 pitch the
+       transient meets the fire cue after 75 ticks at normal speed. -->
+  <SoundDef>
+    <defName>SD_RailCharge</defName>
+    <context>MapOnly</context>
+    <maxVoices>6</maxVoices>
+    <maxSimultaneous>6</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/LaserStart</clipPath></li>
+      </grains>
+      <volumeRange>54</volumeRange>
+      <pitchRange>1.32</pitchRange>
+      <distRange>25~250</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_RailFire</defName>
+    <context>MapOnly</context>
+    <maxVoices>6</maxVoices>
+    <maxSimultaneous>6</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/LaserEnd</clipPath></li>
+      </grains>
+      <volumeRange>75</volumeRange>
+      <pitchRange>0.80~0.85</pitchRange>
+      <distRange>25~250</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_RailImpact</defName>
+    <context>MapOnly</context>
+    <maxVoices>6</maxVoices>
+    <maxSimultaneous>6</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonImpact</clipPath></li>
+      </grains>
+      <volumeRange>58</volumeRange>
+      <pitchRange>1.14~1.22</pitchRange>
+      <distRange>15~200</distRange>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

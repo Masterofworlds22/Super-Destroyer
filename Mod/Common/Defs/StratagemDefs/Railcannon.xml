@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_Railcannon</defName>
+    <label>Orbital Railcannon Strike</label>
+    <kind>Railcannon</kind>
+    <inclusionCost>1000</inclusionCost>
+    <category>Orbitals</category>
+    <role>Locks onto the largest hostile within 30 cells and fires one armor-piercing round. With no lock, it hits the beacon.</role>
+    <code>RUDDR</code>
+    <iconPath>UI/Railcannon</iconPath>
+    <cooldownTicks>5400</cooldownTicks>
+    <callInTicks>75</callInTicks>
+    <footprintRadius>30</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

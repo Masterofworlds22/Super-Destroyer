@@ -1,6 +1,6 @@
 # Super Destroyer
 
-**RimWorld 1.7** · **Unstable source snapshot 0.4.97.2** · Vanilla and Combat Extended
+**RimWorld 1.7** · **Unstable source snapshot 0.4.98** · Vanilla and Combat Extended
 
 [Super Destroyer](https://github.com/Masterofworlds22/Super-Destroyer) by **Masterofworlds22** brings orbital fire support and Pelican expeditions to RimWorld. At a powered Galactic War Table, up to four colonists can assemble individual loadouts and pay for their contracts. Each destroyer arrives over the map and provides a limited window of support.
 
@@ -9,13 +9,21 @@
 - Board a Pelican, travel to another surface tile and deploy the crew in personnel Hellpods.
 - Spend the entire loadout on **Absolute Democracy** to direct a four-ship assault at one target area.
 
-## Workshop build 0.4.97.2
+## Workshop build 0.4.98
 
 The production-identity test build uses `mow.superdestroyer`, resolves `mow.seafweapons.lite` through the player-facing ID and includes the Pelican under the same ship package. The retired music track is absent from both variants.
 
 After configuring the build environment below, run `python Workshop/build.py ../workshop-overlay` to compile both backends in a temporary copy. Apply the files from that new folder to a clean copy of the pinned player package. The default build still reproduces the original developer package.
 
 [Workshop inputs and hashes](Workshop/manifest.json) identify the player ZIP and the changed files, including the external native icon and preview. The artwork is distributed separately.
+
+## Changes in 0.4.98
+
+**Orbital Railcannon Strike** joins the Offensive picker. At default prices it adds 1,000 silver to a contract. Enter **→ ↑ ↓ ↓ →** and put the beacon within 30 cells of a heavy target. A red designator tracks the largest visible, exposed hostile pawn or turret for 75 ticks. Once locked, it changes targets only if the original becomes ineligible. With no lock, the shot lands at the signal and can damage an enemy structure there.
+
+The single round delivers 3,000 armor-piercing damage to the core of a pawn or directly to the structure. There is no blast radius. The round pierces personal shield belts and thin roofs. Mountains block targeting and overhead shields can intercept. Native damage rules still apply. The cooldown is 90 seconds at normal speed. Cinematic Combat Effects adds a kinetic hit and temporary mark. Without it, the shot uses stock impact effects.
+
+The save ID is 40. The four new icon layers ship in the matching 0.4.98 package. The charge, discharge and strike use existing sound clips with their own tuning.
 
 ## Changes in 0.4.97.2
 

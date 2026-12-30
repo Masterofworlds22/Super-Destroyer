@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="SD_ProjectileBase">
+    <defName>SD_RailSlug</defName>
+    <label>orbital railcannon slug</label>
+    <thingClass>SuperDestroyer.SDRailSlug</thingClass>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>SD_RailPiercing</damageDef>
+      <damageAmountBase>3000</damageAmountBase>
+      <armorPenetrationSharp>1200</armorPenetrationSharp>
+      <armorPenetrationBlunt>4000</armorPenetrationBlunt>
+      <speed>14000</speed>
+      <flyOverhead>true</flyOverhead>
+      <castShadow>false</castShadow>
+      <suppressionFactor>0</suppressionFactor>
+      <dangerFactor>0</dangerFactor>
+    </projectile>
+  </ThingDef>
+</Defs>

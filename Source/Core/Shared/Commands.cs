@@ -137,6 +137,7 @@ namespace SuperDestroyer
         }
         public static string ShortLabel(StratagemKind kind)
         {
+            if (kind == StratagemKind.Railcannon) return "Railcannon";
             if (kind == StratagemKind.SentryMachineGun) return "MG sentry";
             if (kind == StratagemKind.AbsoluteDemocracy) return FleetAssault.Title;
             if (kind == StratagemKind.Barrage120) return "120 mm barrage";
@@ -270,6 +271,8 @@ namespace SuperDestroyer
             string extra = def.kind == StratagemKind.Precision ? "\nFragments can travel beyond the orange ring."
                 : def.kind == StratagemKind.SupportCQC1 ? "\nDirect pod or 500kg impacts can destroy the Flag and trigger an orbital strike at the caller." : "";
 #endif
+            if (def.kind == StratagemKind.Railcannon)
+                extra = "\nThe red ring shows search range. High shields intercept the shot.";
             return Dialog_SDContract.DescriptionText(def) + "\n\n" + SDStratagemButton.HeaderText(SupportStatus(contract, def.kind), false)
                 + " · " + contract.ShipLabel + " · " + SDService.Seconds(contract.expiryTick - SDService.Tick) + " service remaining"
                 + "\nCode: " + def.DisplayCode + "\nFriendly fire. Throw outdoors.\n" + landing + extra;
@@ -373,6 +376,7 @@ namespace SuperDestroyer
             else if (SentrySupport.IsSentry(kind)) cells = SentrySupport.Footprint(target).Cells.ToList();
             else if (EquipmentCatalogue.IsEquipment(kind)) cells = EquipmentSupport.Footprint(target).Cells.ToList();
             else if (kind == StratagemKind.Airstrike) cells = EagleAirstrikes.PreviewCells(map, target, heading).ToList();
+            else if (kind == StratagemKind.Railcannon) cells = GenRadial.RadialCellsAround(target, OrbitalRailcannon.Radius, true).ToList();
             else if (OrbitalBarrageProfiles.For(kind) != null) cells = OrbitalBarrageProfiles.PreviewCells(map, kind, target, heading, clip);
             else if (kind == StratagemKind.Strafe)
             {
@@ -400,6 +404,11 @@ namespace SuperDestroyer
             }
             GenDraw.DrawRadiusRing(pawn.Position, ThrowRange, new Color(.3f, .8f, 1f));
             if (!target.InBounds(pawn.Map)) return;
+            if (kind == StratagemKind.Railcannon)
+            {
+                GenDraw.DrawRadiusRing(target, OrbitalRailcannon.Radius, Color.red);
+                return;
+            }
             GenDraw.DrawFieldEdges(Footprint(pawn.Map, kind, target, Heading(pawn, target)), kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsSentry(kind) || EquipmentCatalogue.IsEquipment(kind) ? Color.cyan : Color.red);
             if (kind == StratagemKind.Airstrike)
             {

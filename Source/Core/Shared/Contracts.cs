@@ -12,7 +12,7 @@ namespace SuperDestroyer
     public enum StratagemKind { Activate, Precision, Gatling, Laser, Strafe, SentryGatling, SentryAutocannon, SentryRocket, SupportMG43 = 8, Resupply = 9, Pelican = 10, Barrage380 = 11,
         SupportGR8 = 12, SupportEAT17 = 13, SupportAC8 = 14, SupportAPW1 = 15, SupportLAS98 = 16, SupportGL21 = 17, SupportMG206 = 18, SupportFLAM40 = 19, SupportARC3 = 20,
         ResupplyMG43 = 21, ResupplyGR8 = 22, ResupplyAC8 = 23, ResupplyAPW1 = 24, ResupplyLAS98 = 25, ResupplyGL21 = 26, ResupplyMG206 = 27, ResupplyFLAM40 = 28, Airstrike = 29, Bomb500 = 30,
-        Barrage120 = 31, BarrageWalking = 32, SupportLAS99 = 33, SupportM105 = 34, ResupplyM105 = 35, SupportCQC1 = 36, SupportMLS4X = 37, AbsoluteDemocracy = 38, SentryMachineGun = 39 }
+        Barrage120 = 31, BarrageWalking = 32, SupportLAS99 = 33, SupportM105 = 34, ResupplyM105 = 35, SupportCQC1 = 36, SupportMLS4X = 37, AbsoluteDemocracy = 38, SentryMachineGun = 39, Railcannon = 40 }
     public enum ContractState { Queued, Preparing, Incoming, Operational, Withdrawing, Terminated, Directing }
     public enum CallPhase { Flight, Beacon, Effect, Complete, Cancelled }
 
@@ -202,17 +202,17 @@ namespace SuperDestroyer
         public static int HireFee(IEnumerable<StratagemKind> selection)
             => selection.Contains(StratagemKind.AbsoluteDemocracy) ? FleetPrice : SingleShipPrice;
 #if SD_VANILLA
-        public static readonly IReadOnlyList<StratagemKind> SupportedKinds = Array.AsReadOnly(new[] { StratagemKind.Precision, StratagemKind.Gatling, StratagemKind.Laser, StratagemKind.Barrage380, StratagemKind.Barrage120, StratagemKind.BarrageWalking, StratagemKind.Strafe, StratagemKind.Airstrike, StratagemKind.Bomb500, StratagemKind.SentryMachineGun, StratagemKind.SentryGatling, StratagemKind.SupportEAT17, StratagemKind.SentryAutocannon, StratagemKind.SupportMG43, StratagemKind.SupportGR8, StratagemKind.SupportAC8, StratagemKind.SupportAPW1, StratagemKind.SupportLAS98, StratagemKind.SupportGL21, StratagemKind.SupportMG206, StratagemKind.SupportFLAM40, StratagemKind.SupportARC3, StratagemKind.SupportLAS99, StratagemKind.SupportM105, StratagemKind.SupportCQC1, StratagemKind.SupportMLS4X, StratagemKind.SentryRocket, StratagemKind.AbsoluteDemocracy });
+        public static readonly IReadOnlyList<StratagemKind> SupportedKinds = Array.AsReadOnly(new[] { StratagemKind.Precision, StratagemKind.Gatling, StratagemKind.Laser, StratagemKind.Railcannon, StratagemKind.Barrage380, StratagemKind.Barrage120, StratagemKind.BarrageWalking, StratagemKind.Strafe, StratagemKind.Airstrike, StratagemKind.Bomb500, StratagemKind.SentryMachineGun, StratagemKind.SentryGatling, StratagemKind.SupportEAT17, StratagemKind.SentryAutocannon, StratagemKind.SupportMG43, StratagemKind.SupportGR8, StratagemKind.SupportAC8, StratagemKind.SupportAPW1, StratagemKind.SupportLAS98, StratagemKind.SupportGL21, StratagemKind.SupportMG206, StratagemKind.SupportFLAM40, StratagemKind.SupportARC3, StratagemKind.SupportLAS99, StratagemKind.SupportM105, StratagemKind.SupportCQC1, StratagemKind.SupportMLS4X, StratagemKind.SentryRocket, StratagemKind.AbsoluteDemocracy });
 #else
         public static readonly IReadOnlyList<StratagemKind> SupportedKinds = Array.AsReadOnly(new[] {
-            StratagemKind.Precision, StratagemKind.Gatling, StratagemKind.Laser, StratagemKind.Strafe, StratagemKind.Airstrike, StratagemKind.Bomb500,
+            StratagemKind.Precision, StratagemKind.Gatling, StratagemKind.Laser, StratagemKind.Railcannon, StratagemKind.Strafe, StratagemKind.Airstrike, StratagemKind.Bomb500,
             StratagemKind.SentryMachineGun, StratagemKind.SentryGatling, StratagemKind.SentryAutocannon, StratagemKind.SentryRocket, StratagemKind.SupportMG43, StratagemKind.Barrage380,
             StratagemKind.SupportGR8, StratagemKind.SupportEAT17, StratagemKind.SupportAC8, StratagemKind.SupportAPW1, StratagemKind.SupportLAS98,
             StratagemKind.SupportGL21, StratagemKind.SupportMG206, StratagemKind.SupportFLAM40, StratagemKind.SupportARC3,
             // New development choices keep separate saved profiles and audio.
             StratagemKind.Barrage120, StratagemKind.BarrageWalking, StratagemKind.SupportLAS99, StratagemKind.SupportM105, StratagemKind.SupportCQC1, StratagemKind.SupportMLS4X, StratagemKind.AbsoluteDemocracy });
 #endif
-        public static bool UsesStoredCooldown(StratagemKind kind) => SentrySupport.IsSentry(kind) || OrbitalBarrages.IsBarrage(kind) || kind == StratagemKind.SupportCQC1;
+        public static bool UsesStoredCooldown(StratagemKind kind) => SentrySupport.IsSentry(kind) || OrbitalBarrages.IsBarrage(kind) || kind == StratagemKind.Railcannon || kind == StratagemKind.SupportCQC1;
         public static bool IsContractTable(Thing table) => table is Building_SDWarTable && table.def?.defName == "SD_GalacticWarTable" && table.TryGetComp<CompSDConsole>() != null;
         public static bool ContractTablePowered(Thing table) => IsContractTable(table) && !table.Destroyed && table.Spawned && table.Faction == Faction.OfPlayer && table.TryGetComp<CompPowerTrader>()?.PowerOn == true;
         // Older builds can still deliver a paid CE Quasar. Only offer new ones with the finished LITE visuals.
@@ -542,6 +542,7 @@ namespace SuperDestroyer
             call.beacon = actual; call.position = actual.ToVector3Shifted(); call.lastPosition = call.position; call.phase = CallPhase.Beacon;
             call.landedTick = SDService.Tick;
             call.startTick = call.landedTick + StratagemDef.For(call.kind).callInTicks;
+            if (call.kind == StratagemKind.Railcannon) OrbitalRailcannon.Acquire(call);
             if (call.kind == StratagemKind.Airstrike) EagleAirstrikes.Prepare(call, call.map);
             if (call.kind == StratagemKind.Bomb500) Eagle500Bombs.Prepare(call, call.map);
             // Freeze the new profile in the landing transaction itself. A save
@@ -607,6 +608,11 @@ namespace SuperDestroyer
                 if (call.phase == CallPhase.Complete || call.phase == CallPhase.Cancelled) continue;
                 if (call.kind == StratagemKind.AbsoluteDemocracy) { FleetAssault.Tick(this, call, now); continue; }
                 if (call.map == null || !Find.Maps.Contains(call.map)) { call.phase = CallPhase.Cancelled; call.result = "map_removed"; continue; }
+                if (call.kind == StratagemKind.Railcannon && call.phase == CallPhase.Beacon)
+                {
+                    OrbitalRailcannon.Track(call, now);
+                    continue;
+                }
                 if (OrbitalBarrages.IsBarrage(call.kind) && (call.phase == CallPhase.Beacon || call.phase == CallPhase.Effect))
                     OrbitalBarrages.TickIncoming(call, call.map);
                 if (call.phase == CallPhase.Beacon && (call.fleetOrderId == 0 || now >= call.landedTick))

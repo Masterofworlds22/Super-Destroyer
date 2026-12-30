@@ -44,7 +44,7 @@ namespace SuperDestroyer
                     }
                     if (age>=48) continue;
                     lit=true;
-                    p=p.WithY(Effects.SignalDrawAltitude+.001f);
+                    p=(p+s.flashOffset).WithY(Effects.SignalDrawAltitude+.001f);
                     if (s.gatling) GatlingHit(p,s.direction,seed,age,s.wet,s.hard,s.elevated,sky);
                     else CannonHit(p,s.direction,seed,age,s.wet,s.hard,sky);
                 }

@@ -13,6 +13,9 @@ namespace SuperDestroyer
         {
             internal IntVec3 cell;
             internal Vector3 direction;
+            // A pawn can be between cells at discharge. Anchor the flash to
+            // the beam while the terrain mark stays on the struck tile.
+            internal Vector3 flashOffset;
             internal int born, projectile;
             internal bool wet, hard, pit, gatling, elevated;
             internal int Seed => unchecked(projectile*673 + born*43);
@@ -22,6 +25,7 @@ namespace SuperDestroyer
             {
                 Scribe_Values.Look(ref cell,"cell");
                 Scribe_Values.Look(ref direction,"direction");
+                Scribe_Values.Look(ref flashOffset,"flashOffset");
                 Scribe_Values.Look(ref born,"born");
                 Scribe_Values.Look(ref projectile,"round");
                 Scribe_Values.Look(ref wet,"wet");
@@ -58,10 +62,19 @@ namespace SuperDestroyer
 
         internal void Hit(Explosion explosion,int projectile,Vector3 heading,bool elevated=false)
         {
-            IntVec3 cell=explosion.Position;
+            Record(explosion.Position, projectile, heading, elevated, explosion.projectile?.defName=="SD_GatlingRound");
+        }
+
+        // Share the compact kinetic strike and short-lived pit without
+        // manufacturing a second damage event or dispatching a blast.
+        internal void RailHit(IntVec3 cell,int projectile,Vector3 heading,Vector3 point)
+            => Record(cell, projectile, heading.sqrMagnitude > .5f ? heading : Vector3.back,
+                false, true, (point - cell.ToVector3Shifted()).Yto0());
+
+        void Record(IntVec3 cell,int projectile,Vector3 heading,bool elevated,bool gatling,Vector3 flashOffset=default)
+        {
             if (disposed || !cell.InBounds(map) || cell.GetRoof(map)?.isThickRoof==true) return;
             var terrain=cell.GetTerrain(map);
-            bool gatling=explosion.projectile?.defName=="SD_GatlingRound";
             bool pit=!elevated && EagleBlastMark.Accepts(terrain), refresh=false;
             strikes ??= new List<Strike>(64);
             foreach (var old in strikes)
@@ -73,7 +86,7 @@ namespace SuperDestroyer
             var strike=new Strike {
                 cell=cell, direction=heading, born=SDService.Tick, projectile=projectile,
                 wet=!elevated && terrain.IsWater, hard=terrain.IsFloor,
-                gatling=gatling, elevated=elevated
+                gatling=gatling, elevated=elevated, flashOffset=flashOffset
             };
             strike.pit=pit && (gatling || (uint)strike.Seed % 5 < 2 || refresh);
             strikes.Add(strike);

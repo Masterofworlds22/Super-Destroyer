@@ -390,6 +390,7 @@ namespace SuperDestroyer
         }
         public static void DrawCall(CallRecord call, Map map)
         {
+            if (call.kind == StratagemKind.Railcannon) RailcannonBeam.Draw(call, map, Tick);
             if (OrbitalBarrages.IsBarrage(call.kind)) OrbitalBarrages.DrawMuzzleFlashes(call, map);
             else if (call.kind==StratagemKind.Precision && call.firingAnnounced && call.phase==CallPhase.Beacon)
                 EagleBlastRenderer.PrecisionMuzzle(call,map,Tick-(call.startTick-OrbitalFireLeadTicks));

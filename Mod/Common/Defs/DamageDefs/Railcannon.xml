@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Personal shield belts cannot swallow the entire kinetic strike. Map
+       interceptors still check the projectile before any damage is applied. -->
+  <DamageDef ParentName="Bullet">
+    <defName>SD_RailPiercing</defName>
+    <label>orbital railcannon</label>
+    <ignoreShields>true</ignoreShields>
+    <buildingDamageFactor>1</buildingDamageFactor>
+  </DamageDef>
+</Defs>
