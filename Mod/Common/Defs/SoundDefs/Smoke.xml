@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>SD_SmokeFire</defName>
+    <context>MapOnly</context>
+    <maxVoices>6</maxVoices>
+    <maxSimultaneous>6</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital120Fire01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital120Fire02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital120Fire03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital120Fire04</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital120Fire05</clipPath></li>
+      </grains>
+      <volumeRange>26~31</volumeRange>
+      <pitchRange>1.23~1.37</pitchRange>
+      <distRange>25~250</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <!-- Core references only. The stock Explosion_Smoke plays a full mortar
+       explosion. Layer a light casing strike with one release per screen. -->
+  <SoundDef>
+    <defName>SD_SmokeVent</defName>
+    <context>MapOnly</context>
+    <maxVoices>6</maxVoices>
+    <maxSimultaneous>6</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="AudioGrain_Folder"><clipFolderPath>Weapon/ToxShell/Impact</clipFolderPath></li>
+      </grains>
+      <volumeRange>22~27</volumeRange>
+      <pitchRange>1.15~1.36</pitchRange>
+      <distRange>8~52</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SmokeRelease</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="AudioGrain_Clip"><clipPath>Misc/Hiss/HissJet</clipPath></li>
+      </grains>
+      <volumeRange>18~21</volumeRange>
+      <pitchRange>0.76~0.86</pitchRange>
+      <distRange>15~65</distRange>
+      <!-- Core normally sustains this jet. Fade the single pass before the
+           sample ends, including at its highest pitch and during a pause. -->
+      <paramMappings><li>
+        <inParam Class="SoundParamSource_SourceAge"><timeType>RealtimeSeconds</timeType></inParam>
+        <outParam Class="SoundParamTarget_Volume" />
+        <paramUpdateMode>Constant</paramUpdateMode>
+        <curve><points>
+          <li><loc><x>0</x><y>1</y></loc></li>
+          <li><loc><x>0.4</x><y>1</y></loc></li>
+          <li><loc><x>0.9</x><y>0</y></loc></li>
+        </points></curve>
+      </li></paramMappings>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

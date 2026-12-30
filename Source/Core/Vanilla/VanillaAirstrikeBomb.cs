@@ -17,6 +17,12 @@ namespace SuperDestroyer
         public int RemainingTicks => Math.Max(0, ticksToImpact);
         public int InitialTicks => Math.Max(1, flightTicks);
         public bool ImpactCommitted => impactEntered;
+        bool Smoke => def.defName == SmokeStrike.EagleDef;
+        void Vent()
+        {
+            impactEntered = true;
+            SmokeStrike.Vent(this);
+        }
         public bool FragmentsCommitted => fragmentBurstCommitted;
         protected override int MaxTickIntervalRate => 1;
         public float HeightFraction
@@ -27,7 +33,9 @@ namespace SuperDestroyer
                 return Mathf.Clamp01((h - initialSpeed * age / 60f - gravityPerHeight * age * (age + 1f) / 7200f) / h);
             }
         }
-        public override Vector3 ExactPosition => Vector3.Lerp(origin, destination, 1f - HeightFraction).WithY(def.Altitude);
+        // The aircraft's screen-space height offset must not trip shields far
+        // from the drop. Check the incoming column at landing, as CE does.
+        public override Vector3 ExactPosition => (Smoke ? destination : Vector3.Lerp(origin, destination, 1f - HeightFraction)).WithY(def.Altitude);
         public override void Launch(Thing launcher, Vector3 origin, LocalTargetInfo usedTarget, LocalTargetInfo intendedTarget,
             ProjectileHitFlags hitFlags, bool preventFriendlyFire = false, Thing equipment = null, ThingDef targetCoverDef = null)
         {
@@ -54,7 +62,14 @@ namespace SuperDestroyer
                 : Vector3.Lerp(visual.destination, visual.source, HeightFraction).WithY(Effects.SignalDrawAltitude);
             Vector3 aft = ballistics != null ? ballistics.AftAt(SDService.Tick) : (visual.source - visual.destination).Yto0().normalized;
             if (aft.sqrMagnitude < .5f) aft = Vector3.forward;
-            EagleBombPresentation.Draw(head, aft, Map);
+            EagleBombPresentation.Draw(head, aft, Map, Smoke);
+        }
+        protected override void ImpactSomething()
+        {
+            // Native overhead impact collapses constructed roofs before Impact.
+            if (!Smoke) { base.ImpactSomething(); return; }
+            CallRecord call = SDService.Registry?.GetCall(visual.callId);
+            Impact(null, call == null || Effects.OverheadIntercepted(this, call, Map, visual.destination.ToIntVec3()));
         }
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
@@ -62,6 +77,7 @@ namespace SuperDestroyer
             Map map = Map; IntVec3 cell = Position;
             if (blockedByShield || !cell.InBounds(map) || cell.GetRoof(map)?.isThickRoof == true)
             { Effects.ShieldOrRoofStops++; Destroy(); return; }
+            if (Smoke) { Vent(); return; }
             impactEntered = true; Effects.NativeImpacts++;
             EagleAirstrikes.Terminal(this, true, "native_vanilla_impact");
             Effects.RecordPresentationContact(visual?.callId ?? -1);

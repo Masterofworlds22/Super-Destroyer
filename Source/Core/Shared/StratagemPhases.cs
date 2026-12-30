@@ -152,6 +152,22 @@ namespace SuperDestroyer
         { if (timing.firstExpected < 0 || tick < timing.firstExpected) timing.firstExpected = tick; if (tick > timing.lastExpected) timing.lastExpected = tick; }
         static Timeline ContactTimeline(CallRecord call, Map map)
         {
+            if (call.kind == StratagemKind.OrbitalSmoke)
+            {
+                int first = -1, last = -1;
+                for (int i = 0; i < SmokeStrike.Count; i++)
+                {
+                    if (!SmokeStrike.Center(call.beacon, i).InBounds(map)) continue;
+                    int contact = SmokeStrike.Due(call, i) + SmokeStrike.FlightTicks;
+                    if (first < 0) first = contact;
+                    last = contact;
+                }
+                return new Timeline {
+                    pending = call.phase == CallPhase.Beacon || call.phase == CallPhase.Effect, longEffect = true,
+                    firstExpected = first, lastExpected = last,
+                    first = call.presentationFirstContactTick, last = call.presentationLastContactTick
+                };
+            }
             if (call.kind == StratagemKind.Railcannon)
             {
                 int shot = EmissionStart(call, map);
@@ -219,7 +235,7 @@ namespace SuperDestroyer
                 }
                 return timing;
             }
-            if (call.kind == StratagemKind.Airstrike)
+            if (EagleAirstrikes.IsAirstrike(call.kind))
             {
                 timing.longEffect = true;
                 if (call.airstrike != null)
@@ -308,7 +324,7 @@ namespace SuperDestroyer
                         : (shot.launchTick >= 0 ? shot.launchTick : shot.dueTick) + Math.Max(1, call.barrage.flightTicks));
                 }
             }
-            else if (call.kind == StratagemKind.Airstrike && call.airstrike != null)
+            else if (EagleAirstrikes.IsAirstrike(call.kind) && call.airstrike != null)
             {
                 timing.longEffect = true;
                 foreach (EagleAirstrikeShot shot in call.airstrike.shots)
@@ -350,11 +366,11 @@ namespace SuperDestroyer
                 Expected(ref timing, emission + (profile?.flightTicks ?? OrbitalBarrages.FlightTicks));
                 timing.lastExpected = timing.firstExpected + (profile?.LastEmissionOffset ?? OrbitalBarrages.LastEmissionOffsetTicks);
             }
-            else if (call.kind == StratagemKind.Airstrike || call.kind == StratagemKind.Bomb500)
+            else if (EagleAirstrikes.IsAirstrike(call.kind) || call.kind == StratagemKind.Bomb500)
             {
-                timing.pending = call.phase != CallPhase.Complete; timing.longEffect = call.kind == StratagemKind.Airstrike;
-                Expected(ref timing, emission + (call.kind == StratagemKind.Airstrike ? EagleAirstrikes.FlightTicks : Eagle500Bombs.FlightTicks));
-                timing.lastExpected = timing.firstExpected + (call.kind == StratagemKind.Airstrike ? (EagleAirstrikes.ShotCount - 1) * EagleAirstrikes.ReleaseIntervalTicks : Eagle500Bombs.FuseTicks);
+                timing.pending = call.phase != CallPhase.Complete; timing.longEffect = EagleAirstrikes.IsAirstrike(call.kind);
+                Expected(ref timing, emission + (EagleAirstrikes.IsAirstrike(call.kind) ? EagleAirstrikes.FlightTicks : Eagle500Bombs.FlightTicks));
+                timing.lastExpected = timing.firstExpected + (EagleAirstrikes.IsAirstrike(call.kind) ? (EagleAirstrikes.ShotCount - 1) * EagleAirstrikes.ReleaseIntervalTicks : Eagle500Bombs.FuseTicks);
             }
             else
             {

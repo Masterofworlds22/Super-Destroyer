@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- These are smoke carriers. Their landing never enters the explosion path. -->
+  <ThingDef Name="SD_SmokeBase" ParentName="BaseBullet" Abstract="True">
+    <drawOffscreen>true</drawOffscreen>
+    <seeThroughFog>true</seeThroughFog>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>0</damageAmountBase>
+      <armorPenetrationBase>0</armorPenetrationBase>
+      <speed>1</speed>
+      <flyOverhead>true</flyOverhead>
+      <explosionRadius>0</explosionRadius>
+      <soundExplode>SD_SmokeVent</soundExplode>
+    </projectile>
+  </ThingDef>
+  <ThingDef ParentName="SD_SmokeBase">
+    <defName>SD_OrbitalSmokeShell</defName>
+    <label>orbital smoke shell</label>
+    <thingClass>SuperDestroyer.SDOrbitalSmokeShell</thingClass>
+  </ThingDef>
+  <ThingDef ParentName="SD_SmokeBase">
+    <defName>SD_EagleSmokeBomb</defName>
+    <label>Eagle smoke canister</label>
+    <thingClass>SuperDestroyer.SDAirstrikeBomb</thingClass>
+  </ThingDef>
+</Defs>

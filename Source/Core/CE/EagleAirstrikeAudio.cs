@@ -35,13 +35,13 @@ namespace SuperDestroyer
             events = NativeRun.Active ? evidence.ToArray() : Array.Empty<Observation>()
         };
         public static void Release(CallRecord call, Map map, Vector3 source)
-            => Issue(call, map, source, "AirstrikeIncoming", releases, false);
+            => Issue(call, map, source, "AirstrikeIncoming", releases, call?.kind == StratagemKind.EagleSmoke);
         public static void Approach(CallRecord call, Map map, Vector3 source)
             => Issue(call, map, source, "AirstrikeFlyby", approaches, true);
 
         static void Issue(CallRecord call, Map map, Vector3 source, string role, HashSet<int> issued, bool useSource)
         {
-            if (Current.Game == null || call == null || call.id <= 0 || call.kind != StratagemKind.Airstrike || map == null) return;
+            if (Current.Game == null || call == null || call.id <= 0 || !EagleAirstrikes.IsAirstrike(call.kind) || map == null) return;
             if (owner != Current.Game) { Reset(); owner = Current.Game; }
             if (issued.Count >= 128) issued.RemoveWhere(id => {
                 CallRecord previous = SDService.Registry?.GetCall(id);

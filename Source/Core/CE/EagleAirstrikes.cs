@@ -82,7 +82,7 @@ namespace SuperDestroyer
         static readonly List<Observation> evidence = new List<Observation>();
         public static IReadOnlyList<Observation> Events => evidence;
         public static void ResetEvidence() => evidence.Clear();
-        public static bool IsAirstrike(StratagemKind kind) => kind == StratagemKind.Airstrike;
+        public static bool IsAirstrike(StratagemKind kind) => kind == StratagemKind.Airstrike || kind == StratagemKind.EagleSmoke;
         public static int EmissionOffset(int index) => index * ReleaseIntervalTicks;
         // New passes cross the midpoint after the original42-tick bomb flight.
         // Missing-version saves retain the old release-centered aircraft route.
@@ -202,7 +202,7 @@ namespace SuperDestroyer
                 call.emissionCursor++;
                 if (shot.state != EagleAirstrikeShotState.Scheduled) continue;
                 shot.source = ReleasePosition(call, SDService.Tick);
-                if (!shot.destination.ToIntVec3().InBounds(map))
+                if (call.kind == StratagemKind.EagleSmoke ? !shot.destination.InBounds(map) : !shot.destination.ToIntVec3().InBounds(map))
                 {
                     shot.state = EagleAirstrikeShotState.OutsideMap; shot.terminalTick = SDService.Tick;
                     shot.result = "bomb_center_outside_map"; Record("skipped", call, shot, shot.destination); continue;
@@ -277,7 +277,8 @@ namespace SuperDestroyer
             // Aim just below the surface on tick42, avoiding float-rounding to
             // a spurious43rd tick. Native shields/roof/entities may stop it sooner.
             float speed = Mathf.Max(1f, (height + .01f - gravity * flight * (flight + 1f) / 7200f) * 60f / flight);
-            var bomb = (SDAirstrikeBomb)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("SD_AirstrikeBomb"));
+            var bomb = (SDAirstrikeBomb)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(
+                call.kind == StratagemKind.EagleSmoke ? SmokeStrike.EagleDef : "SD_AirstrikeBomb"));
             bomb.shotIndex = index; bomb.contractId = call.contractId; bomb.scheduled = scheduled;
             if (shot != null) { shot.projectile = bomb; shot.projectileId = bomb.thingIDNumber; }
             Vector3 source = shot?.source ?? ReleasePosition(call, SDService.Tick);
@@ -287,7 +288,9 @@ namespace SuperDestroyer
             if (shot != null) { shot.initialHeight = height; shot.initialSpeed = speed; }
             GenSpawn.Spawn(bomb, destination.ToIntVec3(), map);
             bomb.canTargetSelf = true; bomb.minCollisionDistance = 0; bomb.logMisses = false;
-            bomb.Launch(call.owner ?? (Thing)bomb, new Vector2(destination.x, destination.z), -Mathf.PI * .4999f, 0, height, speed, null);
+            // Keep the tiny CE horizontal component inside the selected border cell.
+            Vector3 column = call.kind == StratagemKind.EagleSmoke ? destination.ToIntVec3().ToVector3Shifted() : destination;
+            bomb.Launch(call.owner ?? (Thing)bomb, new Vector2(column.x, column.z), -Mathf.PI * .4999f, 0, height, speed, null);
             bomb.GravityPerHeight = gravity;
             Effects.NativeProjectiles++;
             return bomb;
@@ -358,6 +361,12 @@ namespace SuperDestroyer
         public EagleBombBallistics ballistics;
         public bool scheduled;
         bool impactEntered;
+        bool Smoke => def.defName == SmokeStrike.EagleDef;
+        void Vent()
+        {
+            impactEntered = true;
+            SmokeStrike.Vent(this);
+        }
         public SDProjectileVisual Visual { get => visual; set => visual = value; }
         // Bomb pressure/AP are the fixed explosive candidate, independent of
         // the authored descent speed; there is no added direct kinetic packet.
@@ -384,7 +393,7 @@ namespace SuperDestroyer
             Vector3 head = ballistics!=null?ballistics.PositionAt(SDService.Tick):visual.Position(this);
             Vector3 aft = ballistics!=null?ballistics.AftAt(SDService.Tick):(visual.source - visual.destination).Yto0().normalized;
             if (aft.sqrMagnitude < .5f) aft = Vector3.forward;
-            EagleBombPresentation.Draw(head, aft, Map);
+            EagleBombPresentation.Draw(head, aft, Map, Smoke);
         }
         protected override bool CheckForCollisionBetween()
         {
@@ -392,12 +401,23 @@ namespace SuperDestroyer
             // its normal per-cell trace owns actual entity and roof contacts.
             if (base.CheckForCollisionBetween()) return true;
             if (Destroyed || Map == null) return true;
+            if (Smoke)
+            {
+                // Shields have already run. Vent at the normal arrival tick,
+                // before the native overhead path can collapse a thin roof.
+                if (!ShouldCollideWithSomething) return false;
+                if (CombatExtended.Compatibility.BlockerRegistry.ImpactSomethingCallback(this, launcher)) return true;
+                Vent();
+                return true;
+            }
             IntVec3 cell = ExactPosition.ToIntVec3();
             return cell.InBounds(Map) && CheckCellForCollision(cell);
         }
         public override void Impact(Thing hitThing)
         {
             if (impactEntered || Destroyed || Map == null) return;
+            // A smoke arrival is handled by Vent. Only interception gets here.
+            if (Smoke) { Effects.ShieldOrRoofStops++; Destroy(); return; }
             IntVec3 cell = ExactPosition.ToIntVec3();
             if (!cell.InBounds(Map)) { Destroy(); return; }
             if (ExactPosition.y > CollisionVertical.WallCollisionHeight + .1f

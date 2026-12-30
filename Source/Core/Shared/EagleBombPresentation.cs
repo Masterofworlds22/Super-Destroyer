@@ -64,15 +64,15 @@ namespace SuperDestroyer
             Graphics.DrawMesh(mesh, matrix, mat, 0, null, 0, paint);
         }
 
-        internal static void Draw(Vector3 nose, Vector3 aft, Map map)
+        internal static void Draw(Vector3 nose, Vector3 aft, Map map, bool smoke = false)
         {
             if (silhouette == null) Prepare();
             var matrix = Matrix4x4.TRS(nose.WithY(Effects.SignalDrawAltitude + .004f),
-                Quaternion.AngleAxis(aft.AngleFlat(), Vector3.up), new Vector3(.75f, 1f, 1.45f));
+                Quaternion.AngleAxis(aft.AngleFlat(), Vector3.up), smoke ? new Vector3(.63f, 1f, 1.24f) : new Vector3(.75f, 1f, 1.45f));
             Color tint = Tint(map);
             DrawLayer(silhouette, matrix, outline, new Color(.13f, .14f, .12f) * tint);
-            DrawLayer(casing, matrix, body, new Color(.62f, .66f, .46f) * tint);
-            DrawLayer(stripe, matrix, band, new Color(1f, .84f, .24f) * tint);
+            DrawLayer(casing, matrix, body, (smoke ? new Color(.56f, .63f, .71f) : new Color(.62f, .66f, .46f)) * tint);
+            DrawLayer(stripe, matrix, band, (smoke ? Color.white : new Color(1f, .84f, .24f)) * tint);
         }
     }
 }

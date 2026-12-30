@@ -688,7 +688,9 @@ namespace SuperDestroyer
         {
             if (def.kind == StratagemKind.AbsoluteDemocracy)
                 return "1 use · 4 ships · 44-cell radius\nFirst impact " + TickSeconds(def.callInTicks) + " after assembly";
-            string clocks = "Call-in " + TickSeconds(def.callInTicks) + " · Cooldown " + (def.cooldownTicks > 0 ? TickSeconds(def.cooldownTicks) : "none");
+            int flight = def.kind == StratagemKind.OrbitalSmoke ? SmokeStrike.FlightTicks
+                : def.kind == StratagemKind.EagleSmoke ? EagleAirstrikes.FlightTicks : 0;
+            string clocks = (flight == 0 ? "Call-in " : "First smoke ") + TickSeconds(def.callInTicks + flight) + " · Cooldown " + (def.cooldownTicks > 0 ? TickSeconds(def.cooldownTicks) : "none");
             string uses;
             if (EagleService.IsEagle(def.kind)) uses = EagleService.MaximumStock(def.kind) + " calls before shared rearm · Rearm " + TickSeconds(EagleService.RearmTicks);
             else if (def.kind == StratagemKind.Laser) uses = laserHireUses + " calls per hire";

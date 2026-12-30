@@ -1,21 +1,30 @@
 # Super Destroyer
 
-**RimWorld 1.7** · **Unstable source snapshot 0.4.98** · Vanilla and Combat Extended
+**RimWorld 1.7** · **Unstable source snapshot 0.4.99** · Vanilla and Combat Extended
 
 [Super Destroyer](https://github.com/Masterofworlds22/Super-Destroyer) by **Masterofworlds22** brings orbital fire support and Pelican expeditions to RimWorld. At a powered Galactic War Table, up to four colonists can assemble individual loadouts and pay for their contracts. Each destroyer arrives over the map and provides a limited window of support.
 
 - Call orbital precision strikes, barrages and lasers, or send an Eagle on a strafing run, airstrike or 500 kg bombing run.
+- Cover a rescue or retreat with Orbital Smoke, or cut across a firing lane with Eagle Smoke.
 - Drop sentries in Hellpods. With SEAF Weapons Lite, request compatible support weapons and their resupplies.
 - Board a Pelican, travel to another surface tile and deploy the crew in personnel Hellpods.
 - Spend the entire loadout on **Absolute Democracy** to direct a four-ship assault at one target area.
 
-## Workshop build 0.4.98
+## Workshop build 0.4.99
 
 The production-identity test build uses `mow.superdestroyer`, resolves `mow.seafweapons.lite` through the player-facing ID and includes the Pelican under the same ship package. The retired music track is absent from both variants.
 
 After configuring the build environment below, run `python Workshop/build.py ../workshop-overlay` to compile both backends in a temporary copy. Apply the files from that new folder to a clean copy of the pinned player package. The default build still reproduces the original developer package.
 
 [Workshop inputs and hashes](Workshop/manifest.json) identify the player ZIP and the changed files, including the external native icon and preview. The artwork is distributed separately.
+
+## Changes in 0.4.99
+
+Use **Orbital Smoke Strike** (→ → ↓ ↑) to cover a position or **Eagle Smoke Strike** (↑ → ↑ ↓) to lay a crossing screen perpendicular to the throw. The first costs 250 silver and recharges after 45 seconds. The second costs 300 silver for three uses before the shared Eagle rearm. Both appear in Offensive. Their saved IDs are 41 and 42. First smoke arrives about 3.43 seconds after the signal lands for Orbital and 2.70 seconds for Eagle.
+
+Both deliver six non-damaging canisters. Roofs and overhead interception stop individual rounds. Smoke spreads through connected cells around each open landing, then RimWorld handles concealment and dissipation. Expect about 40 seconds outdoors. Overlap refreshes cover. Smoke interrupts sentry tracking for both sides. Ordinary aimed fire becomes less reliable. Cinematic Combat Effects is optional.
+
+The matching 0.4.99 media package includes four icon layers per strike. The release sounds reference Core directly. Keep these references separate from the explosive Airstrike and its impact audio.
 
 ## Changes in 0.4.98
 

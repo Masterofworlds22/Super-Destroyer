@@ -27,7 +27,7 @@ namespace SuperDestroyer
         static readonly List<Observation> evidence = new List<Observation>();
         public static IReadOnlyList<Observation> Events => evidence;
         public static void ResetEvidence() => evidence.Clear();
-        public static bool IsAirstrike(StratagemKind kind) => kind == StratagemKind.Airstrike;
+        public static bool IsAirstrike(StratagemKind kind) => kind == StratagemKind.Airstrike || kind == StratagemKind.EagleSmoke;
         public static int EmissionOffset(int index) => index * ReleaseIntervalTicks;
         // New passes cross the midpoint after the original42-tick bomb flight.
         // Missing-version saves retain the old release-centered aircraft route.
@@ -147,7 +147,7 @@ namespace SuperDestroyer
                 call.emissionCursor++;
                 if (shot.state != EagleAirstrikeShotState.Scheduled) continue;
                 shot.source = ReleasePosition(call, SDService.Tick);
-                if (!shot.destination.ToIntVec3().InBounds(map))
+                if (call.kind == StratagemKind.EagleSmoke ? !shot.destination.InBounds(map) : !shot.destination.ToIntVec3().InBounds(map))
                 {
                     shot.state = EagleAirstrikeShotState.OutsideMap; shot.terminalTick = SDService.Tick;
                     shot.result = "bomb_center_outside_map"; Record("skipped", call, shot, shot.destination); continue;
@@ -217,7 +217,8 @@ namespace SuperDestroyer
             if (plan?.version >= 2 && shot != null) flight = Math.Max(1, shot.dueTick + flight - SDService.Tick);
             float gravity = plan?.gravityPerHeight ?? 5.6f;
             float speed = Mathf.Max(1f, (height + .01f - gravity * flight * (flight + 1f) / 7200f) * 60f / flight);
-            var bomb = (SDAirstrikeBomb)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("SD_AirstrikeBomb"));
+            var bomb = (SDAirstrikeBomb)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(
+                call.kind == StratagemKind.EagleSmoke ? SmokeStrike.EagleDef : "SD_AirstrikeBomb"));
             bomb.shotIndex = index; bomb.contractId = call.contractId; bomb.scheduled = scheduled;
             bomb.flightTicks = flight; bomb.initialSpeed = speed; bomb.gravityPerHeight = gravity; bomb.fragmentSeed = call.seed;
             if (shot != null) { shot.projectile = bomb; shot.projectileId = bomb.thingIDNumber; }
@@ -226,7 +227,7 @@ namespace SuperDestroyer
             if (plan?.version >= 2) bomb.ballistics = EagleBombBallistics.Create(SDService.Tick, flight, plan.aircraftCellsPerTick,
                 plan.flightHeading, destination, source);
             if (shot != null) { shot.initialHeight = height; shot.initialSpeed = speed; }
-            IntVec3 entry = source.ToIntVec3().ClampInsideMap(map);
+            IntVec3 entry = call.kind == StratagemKind.EagleSmoke ? destination.ToIntVec3() : source.ToIntVec3().ClampInsideMap(map);
             GenSpawn.Spawn(bomb, entry, map);
             bomb.Launch(call.owner ?? (Thing)bomb, entry.ToVector3Shifted(), new LocalTargetInfo(destination.ToIntVec3()),
                 new LocalTargetInfo(destination.ToIntVec3()), ProjectileHitFlags.None, false, null, null);

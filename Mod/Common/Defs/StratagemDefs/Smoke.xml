@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_OrbitalSmoke</defName>
+    <label>Orbital Smoke Strike</label>
+    <kind>OrbitalSmoke</kind>
+    <inclusionCost>250</inclusionCost>
+    <category>Orbitals</category>
+    <role>Six rounds blanket the beacon in dense smoke. Conceals anyone inside and blocks sentry fire.</role>
+    <code>RRDU</code>
+    <iconPath>UI/OrbitalSmoke</iconPath>
+    <cooldownTicks>2700</cooldownTicks>
+    <callInTicks>180</callInTicks>
+    <effectTicks>40</effectTicks>
+    <footprintRadius>10.2</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_EagleSmoke</defName>
+    <label>Eagle Smoke Strike</label>
+    <kind>EagleSmoke</kind>
+    <inclusionCost>300</inclusionCost>
+    <category>Eagle</category>
+    <role>Six canisters lay a smoke screen across the throw direction. Use it to cross open ground or withdraw.</role>
+    <code>URUD</code>
+    <iconPath>UI/EagleSmoke</iconPath>
+    <cooldownTicks>900</cooldownTicks>
+    <callInTicks>120</callInTicks>
+    <effectTicks>72</effectTicks>
+    <footprintRadius>19.2</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>
