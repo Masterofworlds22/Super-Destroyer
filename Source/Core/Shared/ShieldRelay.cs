@@ -50,10 +50,18 @@ namespace SuperDestroyer
         {
             base.PostExposeData();
             Scribe_Values.Look(ref HitBearing(this), "sdRelayBearing");
+
+            // The base interceptor saves absolute charge. 0.4.103 used a
+            // 600-point field and did not record its capacity.
+            int savedCapacity = HitPointsMax;
+            Scribe_Values.Look(ref savedCapacity, "sdRelayCapacity", 600);
+            if (Scribe.mode == LoadSaveMode.LoadingVars && currentHitPoints > 0
+                && savedCapacity > 0 && savedCapacity != HitPointsMax)
+                currentHitPoints = Mathf.Clamp(Mathf.RoundToInt((float)currentHitPoints * HitPointsMax / savedCapacity), 1, HitPointsMax);
         }
 
         // Zero is terminal. In particular, never charge before lid ejection.
-        protected override int HitPointsPerInterval => currentHitPoints > 0 ? 1 : 0;
+        protected override int HitPointsPerInterval => currentHitPoints > 0 ? 2 : 0;
         public override void PostDraw() { }
         public override void PostDrawExtraSelectionOverlays() { }
         public override IEnumerable<Gizmo> CompGetGizmosExtra() { yield break; }

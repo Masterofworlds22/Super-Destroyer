@@ -3,7 +3,7 @@
   <ThingDef>
     <defName>SD_ShieldRelay</defName>
     <label>FX-12 shield generator relay</label>
-    <description>A stationary projector that stops incoming projectiles from either side. Shoot out through the field, but watch for enemies walking in. The barrier restores 60 points per second until it breaks or the relay runs out of power.</description>
+    <description>A stationary projector that stops incoming projectiles from either side. Shoot out through the field, but watch for enemies walking in. The barrier restores 120 points per second until it breaks or the relay runs out of power.</description>
     <thingClass>SuperDestroyer.Building_SDShieldRelay</thingClass>
     <category>Building</category>
     <tickerType>Normal</tickerType>
@@ -46,7 +46,7 @@
         <interceptOutgoingProjectiles>false</interceptOutgoingProjectiles>
         <color>(1, 0.76, 0.23)</color>
         <activeSound>BulletShield_Ambience</activeSound>
-        <hitPoints>600</hitPoints>
+        <hitPoints>6000</hitPoints>
         <startWithMaxHitPoints>false</startWithMaxHitPoints>
         <hitPointsRestoreInstantlyAfterCharge>false</hitPointsRestoreInstantlyAfterCharge>
         <rechargeHitPointsIntervalTicks>1</rechargeHitPointsIntervalTicks>
