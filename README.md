@@ -1,6 +1,6 @@
 # Super Destroyer
 
-**RimWorld 1.7** · **Unstable source snapshot 0.4.99** · Vanilla and Combat Extended
+**RimWorld 1.7** · **Unstable source snapshot 0.4.100** · Vanilla and Combat Extended
 
 [Super Destroyer](https://github.com/Masterofworlds22/Super-Destroyer) by **Masterofworlds22** brings orbital fire support and Pelican expeditions to RimWorld. At a powered Galactic War Table, up to four colonists can assemble individual loadouts and pay for their contracts. Each destroyer arrives over the map and provides a limited window of support.
 
@@ -10,13 +10,21 @@
 - Board a Pelican, travel to another surface tile and deploy the crew in personnel Hellpods.
 - Spend the entire loadout on **Absolute Democracy** to direct a four-ship assault at one target area.
 
-## Workshop build 0.4.99
+## Workshop build 0.4.100
 
 The production-identity test build uses `mow.superdestroyer`, resolves `mow.seafweapons.lite` through the player-facing ID and includes the Pelican under the same ship package. The retired music track is absent from both variants.
 
 After configuring the build environment below, run `python Workshop/build.py ../workshop-overlay` to compile both backends in a temporary copy. Apply the files from that new folder to a clean copy of the pinned player package. The default build still reproduces the original developer package.
 
 [Workshop inputs and hashes](Workshop/manifest.json) identify the player ZIP and the changed files, including the external native icon and preview. The artwork is distributed separately.
+
+## Changes in 0.4.100
+
+**Eagle 110mm Rocket Pods** joins Offensive under Eagles. It costs 700 silver and takes one slot. Enter **↑ → ↑ ←**. The pilot follows the direction of the throw and locks onto the largest visible hostile pawn or turret within 12 cells of the beacon. A targetless pass strikes the signal. The orange ring includes the four-cell blast and one cell of spread. CE fragments can travel farther.
+
+The Eagle fires three pairs from its wing mounts. Each rocket commits to an aim point at launch, so fast targets can evade the later impact. The first rocket lands 3.4 seconds after the beacon on an unobstructed pass. Three uses share the Eagle's 15-second return and 90-second rearm. A loadout containing just this strike costs 1,700 silver at the default multiplier.
+
+Saved ID 43 preserves the previous assignments. The 0.4.100 media package supplies the four new icon layers. Use the matching game package for a save with active Rocket Pods.
 
 ## Changes in 0.4.99
 

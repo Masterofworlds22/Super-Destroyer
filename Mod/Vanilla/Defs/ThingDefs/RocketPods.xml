@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- One pressure wave per physical rocket. Direct penetration is resolved
+       at the contact cell after native overhead interception. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_Eagle110Rocket</defName>
+    <label>Eagle 110mm rocket</label>
+    <thingClass>SuperDestroyer.SDAirstrikeBomb</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <graphicData><texPath>Things/Projectile/Rocket_Big</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(0.24,1.1)</drawSize></graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef><damageAmountBase>150</damageAmountBase>
+      <armorPenetrationBase>-1</armorPenetrationBase>
+      <speed>1</speed><flyOverhead>true</flyOverhead><explosionDelay>0</explosionDelay>
+      <explosionRadius>4</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
+      <soundExplode>SD_PodsImpact</soundExplode><screenShakeFactor>0.42</screenShakeFactor>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+    </projectile>
+  </ThingDef>
+</Defs>

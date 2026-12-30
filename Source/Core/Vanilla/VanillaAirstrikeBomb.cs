@@ -18,6 +18,7 @@ namespace SuperDestroyer
         public int InitialTicks => Math.Max(1, flightTicks);
         public bool ImpactCommitted => impactEntered;
         bool Smoke => def.defName == SmokeStrike.EagleDef;
+        internal bool Rocket => def.defName == EagleRockets.ProjectileDef;
         void Vent()
         {
             impactEntered = true;
@@ -35,7 +36,7 @@ namespace SuperDestroyer
         }
         // The aircraft's screen-space height offset must not trip shields far
         // from the drop. Check the incoming column at landing, as CE does.
-        public override Vector3 ExactPosition => (Smoke ? destination : Vector3.Lerp(origin, destination, 1f - HeightFraction)).WithY(def.Altitude);
+        public override Vector3 ExactPosition => (Smoke || Rocket ? destination : Vector3.Lerp(origin, destination, 1f - HeightFraction)).WithY(def.Altitude);
         public override void Launch(Thing launcher, Vector3 origin, LocalTargetInfo usedTarget, LocalTargetInfo intendedTarget,
             ProjectileHitFlags hitFlags, bool preventFriendlyFire = false, Thing equipment = null, ThingDef targetCoverDef = null)
         {
@@ -58,6 +59,7 @@ namespace SuperDestroyer
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         {
             if (visual == null) { base.DrawAt(drawLoc, flip); return; }
+            if (Rocket) { EagleRockets.Draw(this, ballistics); return; }
             Vector3 head = ballistics != null ? ballistics.PositionAt(SDService.Tick)
                 : Vector3.Lerp(visual.destination, visual.source, HeightFraction).WithY(Effects.SignalDrawAltitude);
             Vector3 aft = ballistics != null ? ballistics.AftAt(SDService.Tick) : (visual.source - visual.destination).Yto0().normalized;
@@ -67,9 +69,11 @@ namespace SuperDestroyer
         protected override void ImpactSomething()
         {
             // Native overhead impact collapses constructed roofs before Impact.
-            if (!Smoke) { base.ImpactSomething(); return; }
+            if (!Smoke && !Rocket) { base.ImpactSomething(); return; }
             CallRecord call = SDService.Registry?.GetCall(visual.callId);
-            Impact(null, call == null || Effects.OverheadIntercepted(this, call, Map, visual.destination.ToIntVec3()));
+            bool stopped = call == null || Effects.OverheadIntercepted(this, call, Map, visual.destination.ToIntVec3());
+            if (stopped || Smoke) Impact(null, stopped);
+            else base.ImpactSomething();
         }
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
@@ -84,7 +88,12 @@ namespace SuperDestroyer
             // Retain the legacy save flag; native explosions emit no fragments.
             fragmentBurstCommitted = true;
             var blast = new MapComponent_SDEagleBlast.AirstrikeImpact(this, ThingDefOf.Explosion);
-            using (VanillaBarrageAudio.EnterAirstrikeImpact(visual?.callId ?? -1, map, thingIDNumber, shotIndex))
+            if (Rocket)
+            {
+                EagleRockets.Contact(this, cell, Launcher);
+                base.Impact(null, false);
+            }
+            else using (VanillaBarrageAudio.EnterAirstrikeImpact(visual?.callId ?? -1, map, thingIDNumber, shotIndex))
                 base.Impact(hitThing, false);
             blast.Finish();
         }

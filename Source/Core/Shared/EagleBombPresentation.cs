@@ -7,7 +7,7 @@ namespace SuperDestroyer
     {
         // RimWorld 1.7's compatibility mesh rebuild can discard all but the
         // first submesh. These three tiny, cached layers are independent.
-        static Mesh silhouette, casing, stripe;
+        static Mesh silhouette, casing, stripe, rocket;
         static Material outline, body, band;
         static readonly MaterialPropertyBlock paint = new MaterialPropertyBlock();
 
@@ -64,6 +64,23 @@ namespace SuperDestroyer
             Graphics.DrawMesh(mesh, matrix, mat, 0, null, 0, paint);
         }
 
+        internal static void DrawRocket(Vector3 nose, Vector3 axis, Map map)
+        {
+            if (silhouette == null) Prepare();
+            if (rocket == null)
+                rocket = Polygon("SD_110mm", new Vector2(0, 0), new Vector2(-.11f, .30f),
+                    new Vector2(-.11f, .87f), new Vector2(-.22f, 1.12f), new Vector2(.22f, 1.12f),
+                    new Vector2(.11f, .87f), new Vector2(.11f, .30f));
+            var facing = Quaternion.AngleAxis((-axis).AngleFlat(), Vector3.up);
+            var at = nose.WithY(Effects.SignalDrawAltitude + .004f);
+            var tint = Tint(map);
+            DrawLayer(rocket, Matrix4x4.TRS(at, facing, Vector3.one), outline, new Color(.08f, .09f, .10f) * tint);
+            DrawLayer(rocket, Matrix4x4.TRS(at - axis * .08f, facing, new Vector3(.67f, 1, .89f)),
+                body, new Color(.84f, .85f, .80f) * tint);
+            DrawLayer(stripe, Matrix4x4.TRS(at, facing, new Vector3(.31f, 1, 1.13f)), band, goldStripe * tint);
+        }
+
+        static readonly Color goldStripe = new Color(1f, .71f, .14f);
         internal static void Draw(Vector3 nose, Vector3 aft, Map map, bool smoke = false)
         {
             if (silhouette == null) Prepare();

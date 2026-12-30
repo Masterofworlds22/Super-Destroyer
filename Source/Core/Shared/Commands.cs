@@ -138,6 +138,7 @@ namespace SuperDestroyer
         public static string ShortLabel(StratagemKind kind)
         {
             if (kind == StratagemKind.OrbitalSmoke) return "Orbital smoke";
+            if (kind == StratagemKind.RocketPods) return "110mm pods";
             if (kind == StratagemKind.EagleSmoke) return "Eagle smoke";
             if (kind == StratagemKind.Railcannon) return "Railcannon";
             if (kind == StratagemKind.SentryMachineGun) return "MG sentry";
@@ -275,6 +276,13 @@ namespace SuperDestroyer
 #endif
             if (def.kind == StratagemKind.Railcannon)
                 extra = "\nThe red ring shows search range. High shields intercept the shot.";
+            if (def.kind == StratagemKind.RocketPods)
+            {
+                extra = "\nRed search ring, orange blast limit. With no lock, rockets strike the signal.";
+#if SD_CE
+                extra += " Fragments can travel farther.";
+#endif
+            }
             return Dialog_SDContract.DescriptionText(def) + "\n\n" + SDStratagemButton.HeaderText(SupportStatus(contract, def.kind), false)
                 + " · " + contract.ShipLabel + " · " + SDService.Seconds(contract.expiryTick - SDService.Tick) + " service remaining"
                 + "\nCode: " + def.DisplayCode
@@ -384,6 +392,7 @@ namespace SuperDestroyer
             else if (EquipmentCatalogue.IsEquipment(kind)) cells = EquipmentSupport.Footprint(target).Cells.ToList();
             else if (SmokeStrike.IsSmoke(kind)) return SmokeStrike.Footprint(map, kind, target, heading, clip);
             else if (kind == StratagemKind.Airstrike) cells = EagleAirstrikes.PreviewCells(map, target, heading).ToList();
+            else if (kind == StratagemKind.RocketPods) cells = GenRadial.RadialCellsAround(target, EagleRockets.HazardRadius, true).ToList();
             else if (kind == StratagemKind.Railcannon) cells = GenRadial.RadialCellsAround(target, OrbitalRailcannon.Radius, true).ToList();
             else if (OrbitalBarrageProfiles.For(kind) != null) cells = OrbitalBarrageProfiles.PreviewCells(map, kind, target, heading, clip);
             else if (kind == StratagemKind.Strafe)
@@ -417,8 +426,13 @@ namespace SuperDestroyer
                 GenDraw.DrawRadiusRing(target, OrbitalRailcannon.Radius, Color.red);
                 return;
             }
-            GenDraw.DrawFieldEdges(Footprint(pawn.Map, kind, target, Heading(pawn, target)), kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsSentry(kind) || EquipmentCatalogue.IsEquipment(kind) ? Color.cyan : Color.red);
-            if (EagleAirstrikes.IsAirstrike(kind))
+            if (kind != StratagemKind.RocketPods) GenDraw.DrawFieldEdges(Footprint(pawn.Map, kind, target, Heading(pawn, target)), kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsSentry(kind) || EquipmentCatalogue.IsEquipment(kind) ? Color.cyan : Color.red);
+            if (kind == StratagemKind.RocketPods)
+            {
+                GenDraw.DrawRadiusRing(target, EagleRockets.SearchRadius, Color.red);
+                GenDraw.DrawRadiusRing(target, EagleRockets.HazardRadius, new Color(1f, .58f, .16f));
+            }
+            else if (EagleAirstrikes.IsAirstrike(kind))
             {
                 Vector3 heading = Heading(pawn, target), side = new Vector3(heading.z, 0, -heading.x);
                 Vector3 center = target.ToVector3Shifted();
@@ -427,7 +441,7 @@ namespace SuperDestroyer
                 GenDraw.DrawLineBetween(to, to - side * 3 + heading * 2, SimpleColor.Red);
                 GenDraw.DrawLineBetween(to, to - side * 3 - heading * 2, SimpleColor.Red);
             }
-            if (kind == StratagemKind.Bomb500)
+            if (kind == StratagemKind.Bomb500 || kind == StratagemKind.RocketPods)
             {
                 Vector3 heading = Heading(pawn, target), side = new Vector3(heading.z, 0, -heading.x);
                 Vector3 center = target.ToVector3Shifted(), from = center - heading * 8, to = center + heading * 8;

@@ -152,6 +152,14 @@ namespace SuperDestroyer
         { if (timing.firstExpected < 0 || tick < timing.firstExpected) timing.firstExpected = tick; if (tick > timing.lastExpected) timing.lastExpected = tick; }
         static Timeline ContactTimeline(CallRecord call, Map map)
         {
+            if (call.kind == StratagemKind.RocketPods && call.airstrike == null)
+            {
+                int firstHit = EmissionStart(call, map) + EagleRockets.FlightTicks;
+                return new Timeline {
+                    first = -1, last = -1, pending = call.phase != CallPhase.Complete, longEffect = true,
+                    firstExpected = firstHit, lastExpected = firstHit + EagleRockets.Offset(EagleRockets.ShotCount - 1)
+                };
+            }
             if (call.kind == StratagemKind.OrbitalSmoke)
             {
                 int first = -1, last = -1;

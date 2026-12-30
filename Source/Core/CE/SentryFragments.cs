@@ -83,7 +83,7 @@ namespace SuperDestroyer
         static bool Owned(CompFragments owner)
         {
             string def = owner?.parent?.def?.defName;
-            return def == "SD_SentryRocket" || def == "SD_AirstrikeBomb" || def == "SD_Eagle500Bomb";
+            return def == "SD_SentryRocket" || def == EagleRockets.ProjectileDef || def == "SD_AirstrikeBomb" || def == "SD_Eagle500Bomb";
         }
         public static void BeginThrow(CompFragments __instance, out ThrowObservation __state)
         {

@@ -20,7 +20,7 @@ namespace SuperDestroyer
         {
             string name = explosion.projectile?.defName;
             return name == "SD_PrecisionShell" || name == "SD_GatlingRound" || name == "SD_StrafeRound"
-                || name == "SD_SentryAutocannonShell" || name == "SD_SentryRocket" || name == "SD_380Shell" || name == "SD_120Shell" || name == "SD_WalkingShell" || name == "SD_AirstrikeBomb" || name == "SD_Eagle500Bomb";
+                || name == "SD_SentryAutocannonShell" || name == "SD_SentryRocket" || name == "SD_380Shell" || name == "SD_120Shell" || name == "SD_WalkingShell" || name == EagleRockets.ProjectileDef || name == "SD_AirstrikeBomb" || name == "SD_Eagle500Bomb";
         }
 
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)

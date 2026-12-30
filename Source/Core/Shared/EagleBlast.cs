@@ -71,7 +71,8 @@ namespace SuperDestroyer
 
             readonly StratagemKind effect;
             public AirstrikeImpact(SDAirstrikeBomb bomb,ThingDef explosionDef)
-                : this(bomb.Map,bomb,explosionDef,bomb.ballistics?.direction ?? Vector3.zero,StratagemKind.Airstrike) { }
+                : this(bomb.Map,bomb,explosionDef,bomb.ballistics?.direction ?? Vector3.zero,
+                    bomb.Rocket ? StratagemKind.RocketPods : StratagemKind.Airstrike) { }
 
             public AirstrikeImpact(Map map,SDSentryBullet shell,ThingDef explosionDef,Vector3 direction)
                 : this(map,shell,explosionDef,direction.Yto0().normalized,shell.sentryKind) { }
@@ -128,7 +129,7 @@ namespace SuperDestroyer
                             e.Position.GetRoof(map)?.isThickRoof!=true)
                             map.GetComponent<MapComponent_SDEagleBlast>()?.Impact(e.Position,projectile,direction,elevated,effect);
                     }
-                    else if (effect==StratagemKind.SentryRocket)
+                    else if (effect==StratagemKind.SentryRocket || effect==StratagemKind.RocketPods)
                     {
                         if (MapComponent_SDRocketEffects.Impact(map,e.Position,projectile,direction,elevated))
                             e.doVisualEffects = false;

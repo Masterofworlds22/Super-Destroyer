@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>SD_PodsFire</defName>
+    <context>MapOnly</context><maxVoices>6</maxVoices><maxSimultaneous>6</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot04</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot05</clipPath></li>
+      </grains>
+      <volumeRange>46~52</volumeRange><pitchRange>0.92~1.02</pitchRange>
+      <repeatMode>NeverLastHalf</repeatMode><distRange>26~130</distRange>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_PodsImpact</defName>
+    <context>MapOnly</context><maxVoices>9</maxVoices><maxSimultaneous>9</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketImpact</clipPath></li></grains>
+      <volumeRange>28~37</volumeRange><pitchRange>0.84~1.07</pitchRange>
+      <distRange>12~100</distRange>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

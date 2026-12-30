@@ -44,6 +44,22 @@ namespace SuperDestroyer
             return true;
         }
 
+        // The CE and vanilla collision column is stationary. Trace the actual
+        // projection once per game tick rather than spawning motes per frame.
+        internal static void AirTrail(SDAirstrikeBomb rocket)
+        {
+            Map map = rocket.Map;
+            var path = rocket.ballistics;
+            int now = SDService.Tick;
+            if (map != Find.CurrentMap || path == null || now <= path.releaseTick || now > path.releaseTick + path.flightTicks) return;
+            Vector3 from = EagleRockets.At(path, now - 1), to = EagleRockets.At(path, now);
+            if (!from.InBounds(map) || !to.InBounds(map) || from.ToIntVec3().Fogged(map) || to.ToIntVec3().Fogged(map)) return;
+            var q = map.GetComponent<MapComponent_SDRocketEffects>()?.trail;
+            if (q == null) return;
+            if (q.Count >= 256) q.Dequeue();
+            q.Enqueue(new Segment { from = from, to = to, tick = now, seed = unchecked(rocket.thingIDNumber * 719 + now * 17) });
+        }
+
         internal static bool Impact(Map map, IntVec3 center, int projectileId, Vector3 direction, bool elevated)
         {
             var q = map?.GetComponent<MapComponent_SDRocketEffects>()?.hits;
@@ -140,7 +156,7 @@ namespace SuperDestroyer
             finally { light.Flush(); }
         }
 
-        internal static void RocketMotor(SDSentryBullet rocket, Vector3 position, Vector3 axis, float clearance)
+        internal static void RocketMotor(Thing rocket, Vector3 position, Vector3 axis, float clearance)
         {
             if (rocket.Map == null || rocket.Map != Find.CurrentMap || !position.InBounds(rocket.Map)
                 || position.ToIntVec3().Fogged(rocket.Map)) return;

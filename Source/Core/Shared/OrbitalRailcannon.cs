@@ -25,12 +25,19 @@ namespace SuperDestroyer
                 && SDCommands.BeaconRoofAllowed(call.map, t.Position) && t.HostileTo(Faction.OfPlayer);
         }
 
-        internal static void Acquire(CallRecord call)
+        internal static void Acquire(CallRecord call) => Acquire(call, Radius);
+
+        // Both weapons rank the same hostile targets. Only the railcannon
+        // owns its charge, designator, impact rules and 30-cell search.
+        internal static bool ValidLock(CallRecord call, float radius)
+            => Eligible(call, call.target, radius * radius);
+
+        internal static void Acquire(CallRecord call, float radius)
         {
             // Same relative weighting as the orbital laser. A lock stays on
             // its original target while valid, even if two enemies cross.
             Thing chosen = null;
-            float size = -1, radius = Radius, limit = radius * radius;
+            float size = -1, limit = radius * radius;
             int distance = int.MaxValue;
             void Consider(Thing t)
             {

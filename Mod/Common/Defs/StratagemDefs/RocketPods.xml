@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_RocketPods</defName>
+    <label>Eagle 110mm Rocket Pods</label>
+    <kind>RocketPods</kind>
+    <inclusionCost>700</inclusionCost>
+    <category>Eagle</category>
+    <role>The Eagle fires three pairs of armor-piercing rockets at the largest hostile near the beacon.</role>
+    <code>URUL</code>
+    <iconPath>UI/RocketPods</iconPath>
+    <cooldownTicks>900</cooldownTicks>
+    <callInTicks>180</callInTicks>
+    <effectTicks>33</effectTicks>
+    <footprintRadius>12</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>
