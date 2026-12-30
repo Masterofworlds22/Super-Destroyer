@@ -58,6 +58,8 @@ namespace SuperDestroyer
             float delta = Mathf.DeltaAngle(registration.heading * 45f, sentry.AimAngle);
             Vector3 local = new Vector3((uv.x - registration.pivot.x) * size, 0,
                 (registration.pivot.y - uv.y) * size);
+            if (sentry.kind == StratagemKind.SentryMachineGun && UsesTopDown(sentry))
+                local.z *= sentry.MachineGunProjection;
             Vector3 offset = new Vector3(registration.headOffset.x, 0, registration.headOffset.y);
             return anchor + offset + local.RotatedBy(delta);
         }
@@ -109,7 +111,7 @@ namespace SuperDestroyer
             Vector3 head = center + registrationOffset;
             head.y += .04f;
             if (!topDown) head += new Vector3(pose.headOffset.x, 0, -pose.headOffset.y).RotatedBy(delta) * size;
-            if (topDown && sentry.kind == StratagemKind.SentryMachineGun && pivot.y > MachineGunCollar)
+            if (topDown && sentry.kind == StratagemKind.SentryMachineGun && pivot.y > MachineGunBody && registration.muzzles?.Count > 0)
                 DrawMachineGunHead(sentry, head, pivot, delta, headSize, pose.headOpacity * exposure);
             else if (!topDown || !DrawRecoil(sentry, head, delta, headSize))
                 AffinePlane(MaterialFor(HeadPathFor(sentry)), head, delta, headSize,

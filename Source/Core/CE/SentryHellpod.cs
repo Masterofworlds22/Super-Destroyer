@@ -76,7 +76,7 @@ namespace SuperDestroyer
             launchPosition = SentrySupport.Center(pod.anchor);
             HellpodArtExtension art = pod.Art;
             if (art?.GroundRegistered == true)
-                launchPosition += art.GroundWellOffset;
+                launchPosition += art.GroundWellOffset + SentryPresentation.SentryRimOffset(pod);
             else if (art != null)
             {
                 launchPosition.x += art.groundOffset.x;

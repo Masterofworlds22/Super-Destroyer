@@ -137,7 +137,7 @@ namespace SuperDestroyer
                 {
                     if (!(thing is Thing_SDSentryDelivery pod) || pod.callId != sentry.callId
                         || !pod.Landed || !pod.impactSucceeded || pod.Art?.GroundRegistered != true) continue;
-                    Vector3 opening = pod.Art.GroundWellOffset;
+                    Vector3 opening = pod.Art.GroundWellOffset + SentryRimOffset(pod);
                     Vector3 local = offset - opening;
                     // The bases project about .48 cells above their pivot.
                     // Stretch only the below-center travel so even the short

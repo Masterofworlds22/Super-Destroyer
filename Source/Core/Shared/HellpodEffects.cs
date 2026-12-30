@@ -135,7 +135,7 @@ namespace SuperDestroyer
         }
 
         internal static void HellpodFlight(Thing_SDSentryDelivery pod, Map map, Vector3 p,
-            float yaw, float size, float width, float length, float plasma, float power, float clipBottom)
+            float yaw, float size, float width, float length, float plasma, float power, float clipBottom, Vector3 rimOffset)
         {
             if (plasma <= .001f && !pod.Braking) return;
             PreparePod();
@@ -188,7 +188,7 @@ namespace SuperDestroyer
                 }
                 if (!VisiblePodCell(map,pod.anchor)) return;
                 float close=Ease(1-left/17f);
-                var ground=pod.anchor.ToVector3Shifted()+art.GroundWellOffset;
+                var ground=pod.anchor.ToVector3Shifted()+art.GroundWellOffset+rimOffset;
                 Sheet(podShade,ground.WithY(AltitudeLayer.Filth.AltitudeFor()),3.9f-close,3.3f-close,0,Color.black,.9f*close);
                 if (left>9) return;
                 var terrain=pod.anchor.GetTerrain(map);
@@ -229,7 +229,7 @@ namespace SuperDestroyer
             : new Color(.73f,.71f,.67f);
 
         internal static void HellpodLanding(Map map, IntVec3 cell, HellpodArtExtension art, int impact,
-            int seed, bool lidEjected, float opacity, out int dust, out int chunks)
+            int seed, bool lidEjected, float opacity, out int dust, out int chunks, Vector3 rimOffset=default)
         {
             dust=chunks=0;
             int age=SDService.Tick-impact;
@@ -239,7 +239,7 @@ namespace SuperDestroyer
             var terrain=cell.GetTerrain(map);
             if (terrain==null || terrain==TerrainDefOf.Space) return;
             PreparePod();
-            var p=(cell.ToVector3Shifted()+(art?.GroundWellOffset ?? Vector3.zero)).WithY(Effects.SignalDrawAltitude);
+            var p=(cell.ToVector3Shifted()+(art?.GroundWellOffset ?? Vector3.zero)+rimOffset).WithY(Effects.SignalDrawAltitude);
             bool water=terrain.IsWater, hard=terrain.IsFloor || terrain.IsRock || terrain.IsRoad || terrain.IsIce;
             Color soil=PodDust(terrain);
             if (GroundEffects.Enabled && !water)

@@ -20,20 +20,29 @@ namespace SuperDestroyer
                 FleckMaker.ThrowDustPuff(point, map, 2.5f);
         }
 
+        // Show less of the drum above the rim without moving the bearing,
+        // muzzle or target cell. Pelican's flight adapter has a negative ID
+        // and borrows the Gatling kind. Equipment uses the original opening.
+        internal static Vector3 SentryRimOffset(Thing_SDSentryDelivery pod) =>
+            pod.callId > 0 && SentrySupport.IsSentry(pod.kind) ? Vector3.forward * .115f : Vector3.zero;
+
         public static void DrawHellpod(Thing_SDSentryDelivery pod)
         {
             if (!pod.FlightVisible) return;
             HellpodArtExtension art = pod.Art;
+            bool registered = art?.GroundRegistered == true;
+            Vector3 rimOffset = registered ? SentryRimOffset(pod) : Vector3.zero;
             int impactDust = 0, impactChunks = 0;
             if (pod.Landed && pod.impactSucceeded && GroundEffects.Enabled)
                 EagleBlastRenderer.HellpodLanding(pod.Map, pod.anchor, art, pod.impactTick, pod.DebrisSeed,
-                    pod.lidEjected, pod.Opacity, out impactDust, out impactChunks);
+                    pod.lidEjected, pod.Opacity, out impactDust, out impactChunks, rimOffset);
             // Keep the real buried shell beneath the entire active turret. Its
             // own hold/fade begins only after that turret finishes retracting.
             int queue = pod.Landed ? 2990 : ShipPresentation.HullRenderQueue - 10;
             Vector3 center = pod.FlightDrawPosition.WithY(pod.Landed ? AltitudeLayer.Building.AltitudeFor() : AltitudeLayer.MoteOverhead.AltitudeFor());
-            bool groundArt = pod.Landed && art?.GroundRegistered == true;
-            if (pod.Landed && art != null && !groundArt) center += new Vector3(art.groundOffset.x, 0, art.groundOffset.y);
+            bool groundArt = pod.Landed && registered;
+            if (groundArt) center += rimOffset;
+            else if (pod.Landed && art != null) center += new Vector3(art.groundOffset.x, 0, art.groundOffset.y);
             float size = pod.Landed ? art?.landedDrawSize ?? 2.2f : art?.drawSize ?? 2.2f;
             float yaw = pod.Landed ? 0 : pod.FlightYaw - 180f + pod.FlightBank * .35f;
             // Preserve a rigid capsule silhouette. Stretching one oblique image
@@ -48,15 +57,19 @@ namespace SuperDestroyer
             Color hullTint = AirborneHullTintFor(pod, ambientMap);
             bool hullSelfLit = AirborneHullSelfLitFor(pod);
             float clipBottom = pod.Landed ? art?.groundClipBottom ?? 1 : 1;
-            if (pod.Braking && pod.flightPathVersion >= 2 && art?.GroundRegistered == true)
+            if (pod.Braking && registered)
             {
-                // The buried pose's hatch is lower than the flying sprite's lid.
-                // Sink the visual shell over the final few ticks and mask the
-                // nose at ground level without touching the saved flight path.
+                // Settle onto the same opening even for a legacy flight in a save.
                 float into = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(6, 0, pod.impactTick - SDService.Tick));
-                center.z -= into * ((.5f - art.lidOrigin.y) * size - art.GroundWellOffset.z);
-                float lip = pod.anchor.z + .5f + art.GroundWellOffset.z - .62f;
-                clipBottom = Mathf.Clamp01(.5f + (center.z - lip) / size);
+                center += rimOffset * into;
+                if (pod.flightPathVersion >= 2)
+                {
+                    // The buried hatch is lower than the flying sprite's lid.
+                    // Mask the nose without changing the saved trajectory.
+                    center.z -= into * ((.5f - art.lidOrigin.y) * size - art.GroundWellOffset.z);
+                    float lip = pod.anchor.z + .5f + art.GroundWellOffset.z + rimOffset.z - .62f;
+                    clipBottom = Mathf.Clamp01(.5f + (center.z - lip) / size);
+                }
             }
             int footDrawCount = 0; float minSourceZ = 0;
             bool submitted = groundArt ? DrawGroundPod(pod, center, out footDrawCount, out minSourceZ)
@@ -76,7 +89,7 @@ namespace SuperDestroyer
                     AffinePlane(brakeLight, center, yaw, size, Vector2.right * widthScale, Vector2.up * lengthScale,
                         new Color(burn, burn, burn, 1f), 0, clipBottom);
                 EagleBlastRenderer.HellpodFlight(pod, ambientMap, center, yaw, size, widthScale, lengthScale,
-                    launchPlasma, burn, clipBottom);
+                    launchPlasma, burn, clipBottom, rimOffset);
             }
             PodDrawn?.Invoke(new SentryPodDrawSample { callId = pod.callId, tick = SDService.Tick,
                 impactDustDrawCount = impactDust, impactChunkDrawCount = impactChunks,

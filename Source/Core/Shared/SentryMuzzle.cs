@@ -3,42 +3,68 @@ using Verse;
 
 namespace SuperDestroyer
 {
+    public sealed partial class Building_SDSentry
+    {
+        // Aim down at an adjacent cell. The full 1.12-cell muzzle could
+        // otherwise start beyond the target. Keep the visible lip, shot,
+        // flash and heat on the same 0.82-cell projection in both backends.
+        internal float MachineGunProjection =>
+            currentTargetInt.IsValid && currentTargetInt.Cell.DistanceToSquared(Position) <= 1
+                ? .82f / 1.12f : 1f;
+    }
+
     public static partial class SentryPresentation
     {
-        // The registered launch points sit inside the top-down sprites.
-        // Keep those points for ballistics. Rows are measured on the 512 px art.
+        // Visible muzzle rows on the 512 px top-down art.
         const float BarrelLip = 38f / 512f;
         const float MachineGunLip = 39f / 512f;
         const float TubeLip = 55f / 512f;
         static readonly bool recordTracers = SDArgs.Native;
 
-        // The A/MG head shares the fixed Hellpod rails. Scale the receiver about
-        // its bearing without widening the barrel or moving the firing socket.
-        // ClipMesh resolves eight-pixel steps on the 512px art. Match both
-        // pieces at the same point so no gap opens as the head turns or rises.
-        const float MachineGunTubeEnd = 192f / 512f;
+        // The painted bearing sits at row 400. The registered muzzle is the
+        // actual lip at row 39. Keep the bearing round and the barrel narrow
+        // while the projected length changes at point-blank range.
         const float MachineGunCollar = 264f / 512f;
+        const float MachineGunBody = 344f / 512f;
+        const float MachineGunBodyScale = 1.35854296f;
+        const float MachineGunTubeWidth = .79601915f;
+        const float MachineGunTubeEnd = 240f / 512f;
+
         static void DrawMachineGunHead(Building_SDSentry gun, Vector3 head, Vector2 pivot,
             float angle, float size, float opacity)
         {
             Material material = MaterialFor(HeadPathFor(gun));
             Color tint = new Color(1f, 1f, 1f, opacity);
-            float scale = (pivot.y - MachineGunTubeEnd) / (pivot.y - MachineGunCollar);
-            Vector3 arm = new Vector3(pivot.x - .5f, 0f, .5f - pivot.y).RotatedBy(angle) * size;
-            Vector3 receiver = head + arm * (1f - scale);
-            AffinePlane(material, head, angle, size, Vector2.right, Vector2.up, tint, 0f, MachineGunTubeEnd);
-            AffinePlane(material, receiver, angle, size * scale, Vector2.right, Vector2.up, tint, MachineGunCollar, 1f);
+            Vector3 axis = Vector3.forward.RotatedBy(angle) * size;
+            Vector3 side = Vector3.right.RotatedBy(angle) * (size * (pivot.x - .5f));
+            Vector3 bearing = head + side + axis * (.5f - pivot.y);
+            float projection = gun.MachineGunProjection;
+
+            // ClipMesh uses eight-pixel steps. Join both seams at the same
+            // physical positions, leaving the sleeve between the two parts.
+            float shoulder = (pivot.y - MachineGunBody) * MachineGunBodyScale;
+            float collar = (pivot.y - MachineGunTubeEnd) * projection;
+            float sleeveScale = (collar - shoulder) / (MachineGunBody - MachineGunCollar);
+            Vector3 tube = bearing - side * MachineGunTubeWidth + axis * ((pivot.y - .5f) * projection);
+            Vector3 receiver = bearing - (bearing - head) * MachineGunBodyScale;
+            Vector3 sleeve = receiver + axis * ((MachineGunBody - .5f) * (sleeveScale - MachineGunBodyScale));
+            AffinePlane(material, tube, angle, size, Vector2.right * MachineGunTubeWidth,
+                Vector2.up * projection, tint, 0f, MachineGunTubeEnd);
+            AffinePlane(material, sleeve, angle, size, Vector2.right * MachineGunBodyScale,
+                Vector2.up * sleeveScale, tint, MachineGunCollar, MachineGunBody);
+            AffinePlane(material, receiver, angle, size * MachineGunBodyScale, Vector2.right,
+                Vector2.up, tint, MachineGunBody, 1f);
         }
 
         internal static float LipOffset(Building_SDSentry gun)
         {
-            if (!UsesTopDown(gun)) return 0f;
+            // The machine gun uses the lip itself as its launch point.
+            if (!UsesTopDown(gun) || gun.kind == StratagemKind.SentryMachineGun) return 0f;
             var reg = RegistrationFor(gun);
             if (reg?.muzzles == null || reg.muzzles.Count == 0) return 0f;
             float row = gun.kind == StratagemKind.SentryGatling ? reg.rotorMuzzle.y
                 : reg.muzzles[gun.lastMuzzleIndex % reg.muzzles.Count].y;
-            float lip = gun.kind == StratagemKind.SentryRocket ? TubeLip
-                : gun.kind == StratagemKind.SentryMachineGun ? MachineGunLip : BarrelLip;
+            float lip = gun.kind == StratagemKind.SentryRocket ? TubeLip : BarrelLip;
             return (row - lip) * HeadSizeFor(gun);
         }
 
