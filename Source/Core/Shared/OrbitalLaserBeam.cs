@@ -4,7 +4,7 @@ using Verse;
 namespace SuperDestroyer
 {
     // One transient history per active call. Only the render resources are shared.
-    public sealed class OrbitalLaserBeam
+    public sealed partial class OrbitalLaserBeam
     {
         const int DebrisTicks = 42;
         readonly Vector3[] trail = new Vector3[DebrisTicks];

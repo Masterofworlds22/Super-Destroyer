@@ -153,6 +153,7 @@ namespace SuperDestroyer
             if (SentrySupport.IsMortar(kind)) ExposeMortar();
             if (SentrySupport.IsStream(kind)) ExposeStream();
             if (kind == StratagemKind.SentryLaser) ExposeLaser();
+            if (kind == StratagemKind.SentryTesla) ExposeTesla();
             Scribe_Values.Look(ref rocketMagazineRemaining, "sdRocketMagazineRemaining", -1);
             Scribe_Values.Look(ref rocketReloadStartTick, "sdRocketReloadStartTick", -1);
             Scribe_Values.Look(ref rocketReloadEndTick, "sdRocketReloadEndTick", -1);
@@ -223,6 +224,7 @@ namespace SuperDestroyer
                 if (IsOperational)
                 {
                     if (SentrySupport.IsStream(kind)) StreamTick(now, bearing);
+                    else if (kind == StratagemKind.SentryTesla) TeslaTick(now);
                     else MortarTick(now, bearing);
                 }
                 return;
@@ -315,6 +317,7 @@ namespace SuperDestroyer
             if (target is Pawn pawn && (pawn.Dead || pawn.Downed)) return false;
             if (!(target is Pawn) && !(target is Building_Turret)) return false;
             if (SentrySupport.IsMortar(kind)) return MortarReach(target);
+            if (kind == StratagemKind.SentryTesla) return TeslaReach(target);
             if (SentrySupport.IsStream(kind)) return StreamReach(target);
             return AttackVerb != null && SentrySmokeVisibility.CanTrack(this, target)
                 && AttackVerb.CanHitTargetFrom(Position, target);
@@ -324,7 +327,7 @@ namespace SuperDestroyer
         {
             if (suppressAcquisition) return LocalTargetInfo.Invalid;
             if (SentrySupport.IsMortar(kind)) return MortarTarget();
-            if (SentrySupport.IsStream(kind)) return StreamTarget();
+            if (SentrySupport.IsStream(kind) || kind == StratagemKind.SentryTesla) return DirectTarget();
             if (!IsOperational || AttackVerb == null || !AttackVerb.Available()) return LocalTargetInfo.Invalid;
             if ((AttackVerb as Verb_SDSentry)?.RetargetBlocked == true) return LocalTargetInfo.Invalid;
             // Cache already includes faction hostility and special hostile mental
@@ -434,6 +437,7 @@ namespace SuperDestroyer
                     + " · Spare magazines: " + RocketSpareMagazines
                     + (RocketReloading ? "\nReloading: " + SDService.Seconds(rocketReloadEndTick - SDService.Tick) : "")
                     + "\nTotal rockets: " + ammo + " / " + Capacity
+                : kind == StratagemKind.SentryTesla ? TeslaStatus
                 : kind == StratagemKind.SentryLaser ? LaserStatus
                 : kind == StratagemKind.SentryFlame ? "\nFuel: " + ammo + " / " + Capacity
                 : "\nSealed ammunition: " + ammo + " / " + Capacity;

@@ -104,6 +104,7 @@ namespace SuperDestroyer
         public static bool NativePosesRegistered(Building_SDSentry sentry) => sentry.Art?.deployPoses?.Count >= 8 && sentry.Art?.retractPoses?.Count >= 8;
         public static Vector3 MuzzleFor(Building_SDSentry sentry, int muzzleIndex)
         {
+            if (sentry.kind == StratagemKind.SentryTesla) return Coil(sentry);
             SentryHeadingArt registration = RegistrationFor(sentry);
             float size = HeadSizeFor(sentry);
             Vector3 anchor = sentry.TrueCenter();
@@ -239,6 +240,7 @@ namespace SuperDestroyer
 
             Vector3 center = sentry.TrueCenter().WithY(AltitudeLayer.Building.AltitudeFor());
             DrawSentryBase(sentry, center, MaterialFor(root + "/Base"), pose, size);
+            if (sentry.kind == StratagemKind.SentryTesla) { DrawTesla(sentry, center); return; }
             SentryHeadingArt registration = RegistrationFor(sentry);
             float delta = HeadRotationFor(sentry);
             bool topDown = UsesTopDown(sentry);

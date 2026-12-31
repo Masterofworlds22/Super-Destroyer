@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef>
+    <defName>SD_SentryTesla</defName><label>A/ARC-3 Tesla Tower</label>
+    <description>An automatic electrical defense that strikes an approaching hostile and chains through nearby standing pawns. Even allies are at risk inside its outer ring.</description>
+    <thingClass>SuperDestroyer.Building_SDSentry</thingClass><category>Building</category><tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType><altitudeLayer>Building</altitudeLayer><rotatable>false</rotatable><size>(1,1)</size>
+    <useHitPoints>true</useHitPoints><selectable>true</selectable><hasTooltip>true</hasTooltip><neverMultiSelect>true</neverMultiSelect>
+    <passability>PassThroughOnly</passability><pathCost>50</pathCost><fillPercent>0.85</fillPercent>
+    <stealable>false</stealable><tradeability>None</tradeability><smeltable>false</smeltable><terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <graphicData><texPath>Things/Sentries/Gatling/Base</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(3,3)</drawSize></graphicData>
+    <statBases><MaxHitPoints>350</MaxHitPoints><Flammability>0.2</Flammability><Mass>120</Mass><Beauty>-10</Beauty><ShootingAccuracyTurret>0.96</ShootingAccuracyTurret></statBases>
+    <building><ai_combatDangerous>true</ai_combatDangerous><canBeDamagedByAttacks>true</canBeDamagedByAttacks>
+      <claimable>false</claimable><repairable>false</repairable><deconstructible>false</deconstructible>
+      <turretBurstWarmupTime>0.03333333</turretBurstWarmupTime>
+      <turretBurstCooldownTime>0</turretBurstCooldownTime><turretTopDrawSize>3</turretTopDrawSize><turretGunDef>SD_SentryTeslaWeapon</turretGunDef></building>
+    <comps><li Class="CompProperties_Stunnable"><affectedDamageDefs><li>EMP</li></affectedDamageDefs></li></comps>
+    <damageMultipliers><li><damageDef>Bullet</damageDef><multiplier>0.66</multiplier></li><li><damageDef>Bomb</damageDef><multiplier>0.66</multiplier></li></damageMultipliers>
+    <modExtensions />
+  </ThingDef>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>SD_SentryTeslaWeapon</defName><label>sealed induction coil</label>
+    <graphicData><texPath>Things/Sentries/TopDown/Tesla</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <thingClass>ThingWithComps</thingClass><destroyOnDrop>true</destroyOnDrop><useHitPoints>false</useHitPoints>
+    <verbs><li>
+      <verbClass>SuperDestroyer.Verb_SDSentry</verbClass><defaultProjectile>SD_TeslaArc</defaultProjectile>
+      <warmupTime>1</warmupTime><range>12</range><minRange>0</minRange>
+      <ticksBetweenBurstShots>90</ticksBetweenBurstShots><burstShotCount>1</burstShotCount>
+      <muzzleFlashScale>0</muzzleFlashScale>
+    </li></verbs>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_TeslaArc</defName><label>electrical arc</label>
+    <thingClass>SuperDestroyer.SDLaserRay</thingClass>
+    <drawOffscreen>true</drawOffscreen>
+    <graphicData><texPath>Things/Projectile/Bullet_Big</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <projectile>
+      <damageDef>SD_ArcSharp</damageDef><damageAmountBase>100</damageAmountBase>
+      <armorPenetrationBase>0.75</armorPenetrationBase><speed>120</speed><flyOverhead>false</flyOverhead>
+    </projectile>
+  </ThingDef>
+</Defs>

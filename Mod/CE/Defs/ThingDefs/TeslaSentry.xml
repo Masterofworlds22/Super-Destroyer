@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="SD_SentryBase">
+    <defName>SD_SentryTesla</defName><label>A/ARC-3 Tesla Tower</label>
+    <description>An automatic electrical defense that strikes an approaching hostile and chains through nearby standing pawns. Even allies are at risk inside its outer ring.</description>
+    <graphicData><texPath>Things/Sentries/Gatling/Base</texPath></graphicData>
+    <building><turretGunDef>SD_SentryTeslaWeapon</turretGunDef></building>
+    <modExtensions><li Class="CombatExtended.NonSnapTurretExtension"><speed>2</speed></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="SD_SentryGunBase">
+    <defName>SD_SentryTeslaWeapon</defName><label>sealed induction coil</label>
+    <graphicData><texPath>Things/Sentries/TopDown/Tesla</texPath></graphicData>
+    <statBases><ShotSpread>0.09</ShotSpread><SwayFactor>0.4</SwayFactor></statBases>
+    <verbs><li Class="CombatExtended.VerbPropertiesCE">
+      <verbClass>SuperDestroyer.Verb_SDSentry</verbClass><defaultProjectile>SD_TeslaArc</defaultProjectile>
+      <warmupTime>1</warmupTime><range>12</range><minRange>0</minRange>
+      <ticksBetweenBurstShots>90</ticksBetweenBurstShots><burstShotCount>1</burstShotCount>
+      <muzzleFlashScale>0</muzzleFlashScale>
+    </li></verbs>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_TeslaArc</defName><label>electrical arc</label>
+    <thingClass>SuperDestroyer.SDLaserRay</thingClass>
+    <drawOffscreen>true</drawOffscreen>
+    <graphicData><texPath>Things/Projectile/Bullet_Big</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <mass>1</mass><diameter>1</diameter>
+      <trajectoryWorker>CombatExtended.LerpedTrajectoryWorker</trajectoryWorker>
+      <armorPenetrationSharp>50</armorPenetrationSharp><armorPenetrationBlunt>0</armorPenetrationBlunt>
+      <castShadow>false</castShadow><suppressionFactor>0</suppressionFactor><dangerFactor>0</dangerFactor>
+      <damageDef>SD_ArcSharp</damageDef><damageAmountBase>100</damageAmountBase>
+      <armorPenetrationBase>0.75</armorPenetrationBase><speed>120</speed><flyOverhead>false</flyOverhead>
+    </projectile>
+  </ThingDef>
+</Defs>

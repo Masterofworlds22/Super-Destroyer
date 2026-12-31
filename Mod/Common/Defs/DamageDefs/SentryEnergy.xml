@@ -4,4 +4,8 @@
     <defName>SD_EnergySharp</defName><label>focused laser</label>
     <buildingDamageFactor>1</buildingDamageFactor>
   </DamageDef>
+  <DamageDef ParentName="Bullet">
+    <defName>SD_ArcSharp</defName><label>electrical arc</label>
+    <buildingDamageFactor>1</buildingDamageFactor>
+  </DamageDef>
 </Defs>

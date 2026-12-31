@@ -139,4 +139,16 @@
       </topDown>
     </value>
   </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName='SD_SentryTesla']/modExtensions/li[@Class='SuperDestroyer.SentryArtExtension']</xpath>
+    <value>
+      <topDownPath>Things/Sentries/TopDown/Tesla</topDownPath>
+      <topDownDrawSize>2.65</topDownDrawSize>
+      <topDown>
+        <heading>0</heading><pivot>(0.5,0.826171875)</pivot>
+        <muzzles><li>(0.5,0.1328125)</li></muzzles>
+        <headOffset>(0,-0.07245)</headOffset>
+      </topDown>
+    </value>
+  </Operation>
 </Patch>

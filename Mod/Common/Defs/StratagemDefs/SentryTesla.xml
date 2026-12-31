@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SentryTesla</defName>
+    <label>A/ARC-3 Tesla Tower</label>
+    <kind>SentryTesla</kind>
+    <inclusionCost>500</inclusionCost>
+    <category>Sentries</category>
+    <role>Charges up and arcs between nearby targets. Lightning can jump to allies. Keep your squad clear.</role>
+    <catalogueDetails>12-cell acquisition · up to six contacts · keep allies 18 cells away</catalogueDetails>
+    <code>DURULR</code>
+    <iconPath>UI/SentryTesla</iconPath>
+    <cooldownTicks>5400</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

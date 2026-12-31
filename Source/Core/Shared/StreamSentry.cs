@@ -12,7 +12,8 @@ namespace SuperDestroyer
         int trackingNext, primedTicks, streamSeries, streamShots;
         const int StreamPoll = 12;
         public int IgnitionTicks => primedTicks;
-        int StreamRange => kind == StratagemKind.SentryLaser ? LaserReach : SDFlameJet.Reach;
+        int DirectRange => kind == StratagemKind.SentryTesla ? TeslaRadius
+            : kind == StratagemKind.SentryLaser ? LaserReach : SDFlameJet.Reach;
         int Warmup => kind == StratagemKind.SentryLaser ? 12 : 60;
 
         void ExposeStream()
@@ -27,13 +28,13 @@ namespace SuperDestroyer
         bool StreamReach(Thing target)
         {
             int d = Position.DistanceToSquared(target.Position);
-            if (d <= 0 || d > StreamRange * StreamRange || kind == StratagemKind.SentryFlame && target is Pawn flyer && flyer.Flying) return false;
+            if (d <= 0 || d > DirectRange * DirectRange || kind == StratagemKind.SentryFlame && target is Pawn flyer && flyer.Flying) return false;
             // Native acquisition permits leaning out. A fixed nozzle cannot lean.
             return GenSight.LineOfSight(Position, target.Position, Map, true)
                 && SentrySmokeVisibility.CanTrack(this, target);
         }
 
-        LocalTargetInfo StreamTarget()
+        LocalTargetInfo DirectTarget()
         {
             if (!IsOperational || SentryStunned) return LocalTargetInfo.Invalid;
             Thing best = null;
@@ -43,7 +44,7 @@ namespace SuperDestroyer
                 Thing t = contact.Thing;
                 if (t == null || !t.Spawned || t.Map != Map) continue;
                 int d = Position.DistanceToSquared(t.Position);
-                if (d > StreamRange * StreamRange || d > closest) continue;
+                if (d > DirectRange * DirectRange || d > closest) continue;
                 if (kind == StratagemKind.SentryLaser && (!(t is Pawn pawn) || pawn.BodySize >= 2.5f))
                     d += LaserReach * LaserReach + 1;
                 if (d > closest || d == closest && best != null && best.thingIDNumber <= t.thingIDNumber || !Eligible(t)) continue;
@@ -70,7 +71,7 @@ namespace SuperDestroyer
             {
                 if (now >= trackingNext)
                 {
-                    tracking = StreamTarget().Thing;
+                    tracking = DirectTarget().Thing;
                     trackingNext = tracking == null ? now + StreamPoll : now;
                 }
                 if (tracking == null) { SetControlledBearing(SentryIdleScan.NextAim(idleScan, bearing)); return; }

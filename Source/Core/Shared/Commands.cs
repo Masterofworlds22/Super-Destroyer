@@ -148,6 +148,7 @@ namespace SuperDestroyer
             if (kind == StratagemKind.SentryMortarGas) return "Gas mortar";
             if (kind == StratagemKind.SentryFlame) return "Flame sentry";
             if (kind == StratagemKind.SentryLaser) return "Laser sentry";
+            if (kind == StratagemKind.SentryTesla) return "Tesla tower";
             if (kind == StratagemKind.OrbitalSmoke) return "Orbital smoke";
             if (kind == StratagemKind.RocketPods) return "110mm pods";
             if (kind == StratagemKind.ClusterBomb) return "Cluster bomb";
@@ -465,6 +466,11 @@ namespace SuperDestroyer
             if (kind != StratagemKind.RocketPods) GenDraw.DrawFieldEdges(Footprint(pawn.Map, kind, target, Heading(pawn, target)), kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsDefensePod(kind) || EquipmentCatalogue.IsEquipment(kind) ? Color.cyan : Color.red);
             if (kind == StratagemKind.SentryFlame)
                 GenDraw.DrawRadiusRing(target, SDFlameJet.Reach, new Color(.97f, .49f, .16f));
+            if (kind == StratagemKind.SentryTesla)
+            {
+                GenDraw.DrawRadiusRing(target, Building_SDSentry.TeslaRadius, new Color(.63f, .85f, 1f));
+                GenDraw.DrawRadiusRing(target, Building_SDSentry.TeslaLimit, new Color(1f, .54f, .22f));
+            }
             if (kind == StratagemKind.SentryLaser)
             {
                 GenDraw.DrawRadiusRing(target, Building_SDSentry.LaserBlastRadius, new Color(1f, .4f, .09f));

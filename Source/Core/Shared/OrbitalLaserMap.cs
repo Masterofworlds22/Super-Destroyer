@@ -247,7 +247,7 @@ namespace SuperDestroyer
             }
         }
 
-        ThingDef laserSentry;
+        ThingDef laserSentry, teslaTower;
         public override void MapComponentDraw()
         {
             if (disposed || map != Find.CurrentMap || Find.CameraDriver == null) return;
@@ -258,6 +258,9 @@ namespace SuperDestroyer
             CellRect beamView = view.ExpandedBy(3);
             foreach (var turret in map.listerThings.ThingsOfDef(laserSentry))
                 if (turret is Building_SDSentry gun) gun.PaintLaser(now, beamView);
+            teslaTower ??= ThingDef.Named("SD_SentryTesla");
+            foreach (var tower in map.listerThings.ThingsOfDef(teslaTower))
+                if (tower is Building_SDSentry tesla) tesla.PaintArcs(now, beamView);
             if (patches.Count == 0) return;
             foreach (Patch patch in patches.Values)
                 if (patch.x0 <= view.maxX && patch.x0+Cells > view.minX &&

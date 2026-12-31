@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>SD_TeslaPrime</defName>
+    <context>MapOnly</context>
+    <maxVoices>6</maxVoices>
+    <maxSimultaneous>6</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/LaserStart</clipPath></li>
+      </grains>
+      <volumeRange>29</volumeRange>
+      <pitchRange>1.65</pitchRange>
+      <distRange>4~38</distRange>
+    </li></subSounds>
+  </SoundDef>
+</Defs>
