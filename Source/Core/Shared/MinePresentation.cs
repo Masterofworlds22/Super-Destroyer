@@ -12,6 +12,10 @@ namespace SuperDestroyer
             internal static readonly Material rotor = MaterialFor("Things/Mines/Rotor", 2993);
             internal static readonly Material device = MaterialFor("Things/Mines/MD6", 2986);
             internal static readonly Material airborne = MaterialFor("Things/Mines/MD6", 2997);
+            internal static readonly Material dispenserAT = MaterialFor("Things/Mines/DispenserAT", 2992);
+            internal static readonly Material rotorAT = MaterialFor("Things/Mines/RotorAT", 2993);
+            internal static readonly Material antiTank = MaterialFor("Things/Mines/MD17", 2986);
+            internal static readonly Material airborneAT = MaterialFor("Things/Mines/MD17", 2997);
             internal static readonly Material lamp = new Material(ShaderDatabase.TransparentPostLight) {
                 name = "SD_MineLED", mainTexture = ContentFinder<Texture2D>.Get("Things/Mines/PressureLight"),
                 renderQueue = (MatBases.LightOverlay?.renderQueue ?? 3100) + 1
@@ -38,7 +42,7 @@ namespace SuperDestroyer
                 var local = new Vector2(0, .29f - 1.65f * (1f - Mathf.SmoothStep(0, 1, lift)));
                 properties.Clear();
                 properties.SetColor("_Color", Color.white);
-                HellpodAperture.Draw(pod.Art, MineArt.body, properties, well, local,
+                HellpodAperture.Draw(pod.Art, d.kind == StratagemKind.MineAT ? MineArt.dispenserAT : MineArt.body, properties, well, local,
                     Vector2.right * width, Vector2.up * width);
                 if (lift < 1f) return;
 
@@ -50,7 +54,7 @@ namespace SuperDestroyer
                 float angle = Mathf.Lerp(d.Bearing(wave), d.Bearing(Mathf.Min(wave + 1, d.Waves - 1)) + 360f / d.Ports, t) * Mathf.Deg2Rad;
                 float x = Mathf.Cos(angle), y = Mathf.Sin(angle);
                 Vector3 head = well + Vector3.forward * (local.y + .156f * width) + Vector3.up * .003f;
-                AffinePlane(MineArt.rotor, head, 0, width, new Vector2(.742f * x, .481f * y),
+                AffinePlane(d.kind == StratagemKind.MineAT ? MineArt.rotorAT : MineArt.rotor, head, 0, width, new Vector2(.742f * x, .481f * y),
                     new Vector2(-.742f * y, .481f * x), Color.white);
                 return;
             }
@@ -59,8 +63,10 @@ namespace SuperDestroyer
         internal static void DrawMine(Building_SDMine mine)
         {
             Vector3 pos = mine.DrawPos;
-            Vector3 scale = new Vector3(.88f, 1, .88f);
-            Plane(MineArt.device, pos, 0, scale, Color.white);
+            bool heavy = mine.kind == StratagemKind.MineAT;
+            float width = heavy ? 1.12f : .88f;
+            Vector3 scale = new Vector3(width, 1, width);
+            Plane(heavy ? MineArt.antiTank : MineArt.device, pos, 0, scale, Color.white);
             float pulse = Mathf.Sin((SDService.Tick - mine.armTick) * .132f);
             Color tint = !mine.Armed ? new Color(1f, .72f, .15f) : mine.pressed
                 ? new Color(1f, .94f, .74f) : new Color(1f, .055f, .025f, .87f + pulse * .13f);
@@ -68,7 +74,7 @@ namespace SuperDestroyer
             Plane(MineArt.lamp, pos, 0, scale, tint);
             tint.a *= mine.pressed ? .84f : .48f + .17f * pulse;
             float size = mine.pressed ? 1.17f : .8f;
-            Plane(RelayArt.glow, pos - Vector3.forward * .13f, 0, new Vector3(size, 1, size), tint);
+            Plane(RelayArt.glow, pos - Vector3.forward * (heavy ? .164f : .13f), 0, new Vector3(size, 1, size), tint);
         }
 
         internal static void DrawMineFlight(Map map, SDMineFlight shot, int tick)
@@ -83,7 +89,9 @@ namespace SuperDestroyer
             var pos = ground + Vector3.forward * ((1f - u) * .65f + (shot.end - shot.start) * .067f * arc);
             pos.y = AltitudeLayer.MoteOverhead.AltitudeFor();
             float size = .69f + .19f * u + .19f * arc;
-            Plane(MineArt.airborne, pos, 360f * u, new Vector3(size, 1, size), Color.white);
+            bool heavy = shot.kind == StratagemKind.MineAT;
+            if (heavy) size *= 1.12f / .88f;
+            Plane(heavy ? MineArt.airborneAT : MineArt.airborne, pos, 360f * u, new Vector3(size, 1, size), Color.white);
         }
     }
 }

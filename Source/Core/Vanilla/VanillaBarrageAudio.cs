@@ -157,6 +157,9 @@ namespace SuperDestroyer
             }
             int inputLimit = hit.role == "SentryRocketShot" || hit.role == "SentryRocketImpact" ? 32
                 : hit.role == "SentryAutocannonShot" || hit.role == "SentryAutocannonImpact" ? 36
+                // Napalm shares all three 120 mm roles with HE, but fires five rounds per salvo.
+                : (hit.role == "Orbital120Fire" || hit.role == "Orbital120Incoming" || hit.role == "Orbital120Impact")
+                    && SDService.Registry?.GetCall(hit.call)?.kind == StratagemKind.OrbitalNapalm ? OrbitalBarrageProfiles.Napalm.shots
                 : hit.role == "AirstrikeImpact" ? EagleAirstrikeAudio.ImpactInputLimit
                 : hit.role == "AirstrikeIncoming" || hit.role == "AirstrikeFlyby" || hit.role.StartsWith("Eagle500", StringComparison.Ordinal) ? 1 : InputLimit;
             if (group.inputs >= inputLimit || group.sealedInputs) { result = null; return false; }

@@ -166,7 +166,7 @@ namespace SuperDestroyer
                             e.Position.GetRoof(map)?.isThickRoof!=true)
                             map.GetComponent<MapComponent_SDEagleBlast>()?.Impact(e.Position,projectile,direction,elevated,effect);
                     }
-                    else if (effect==StratagemKind.SentryRocket || effect==StratagemKind.RocketPods)
+                    else if (effect==StratagemKind.SentryRocket || effect==StratagemKind.RocketPods || effect==StratagemKind.MineAT)
                     {
                         if (MapComponent_SDRocketEffects.Impact(map,e.Position,projectile,direction,elevated))
                             e.doVisualEffects = false;

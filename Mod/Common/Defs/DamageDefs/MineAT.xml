@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <DamageDef ParentName="Bomb">
+    <defName>SD_MineATBlast</defName>
+    <label>anti-tank mine</label>
+    <workerClass>SuperDestroyer.DamageWorker_SDMineAT</workerClass>
+    <defaultDamage>325</defaultDamage>
+    <buildingDamageFactor>0.6</buildingDamageFactor>
+    <buildingDamageFactorImpassable>1</buildingDamageFactorImpassable>
+    <buildingDamageFactorPassable>1</buildingDamageFactorPassable>
+    <plantDamageFactor>1</plantDamageFactor>
+    <explosionHeatEnergyPerCell>1</explosionHeatEnergyPerCell>
+    <soundExplosion>SD_PodsImpact</soundExplosion>
+  </DamageDef>
+</Defs>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Explosion attribution and falloff data. The device never fires a second projectile. -->
+  <ThingDef ParentName="SD_ProjectileBase">
+    <defName>SD_MineATCharge</defName>
+    <label>anti-tank mine charge</label>
+    <thingClass>SuperDestroyer.SDAirburstShell</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>SD_MineATBlast</damageDef><damageAmountBase>325</damageAmountBase>
+      <armorPenetrationBlunt>130</armorPenetrationBlunt><armorPenetrationSharp>0</armorPenetrationSharp>
+      <castShadow>false</castShadow><suppressionFactor>0.75</suppressionFactor>
+      <airborneSuppressionFactor>0</airborneSuppressionFactor>
+      <explosionFalloffCurve><points>
+        <li>(0,1)</li><li>(1.5,1)</li><li>(2.5,0.7)</li><li>(3.9,0.1)</li>
+      </points></explosionFalloffCurve>
+      <speed>1</speed><flyOverhead>false</flyOverhead><explosionDelay>0</explosionDelay>
+      <explosionRadius>3.9</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
+      <soundExplode>SD_PodsImpact</soundExplode><screenShakeFactor>0.33</screenShakeFactor>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+    </projectile>
+  </ThingDef>
+</Defs>

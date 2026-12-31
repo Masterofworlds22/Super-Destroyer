@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_MineAT</defName>
+    <label>MD-17 Anti-Tank Mines</label>
+    <kind>MineAT</kind>
+    <inclusionCost>600</inclusionCost>
+    <category>Defensive</category>
+    <role>Scatters 18 armor-piercing mines. Only heavy units press them. Shots, nearby blasts and direct sentry landings can still set them off.</role>
+    <code>DLUU</code>
+    <iconPath>UI/MineAT</iconPath>
+    <cooldownTicks>7200</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

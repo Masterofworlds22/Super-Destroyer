@@ -6,7 +6,8 @@ namespace SuperDestroyer
 {
     public static partial class SentrySupport
     {
-        public static bool IsMine(StratagemKind kind) => kind == StratagemKind.MineAP;
+        public static bool IsMine(StratagemKind kind) =>
+            kind == StratagemKind.MineAP || kind == StratagemKind.MineAT;
 
         internal static Building_SDMineDispenser DispenserAt(Map map, IntVec3 cell, int id)
         {
@@ -46,9 +47,15 @@ namespace SuperDestroyer
         public StratagemKind kind;
         public Pawn owner;
         public int Waves => 6;
-        public int Ports => 8;
+        bool AntiTank => kind == StratagemKind.MineAT;
+        public int Ports => AntiTank ? 3 : 8;
         public int First => impactTick + SentrySupport.SetupTicks;
-        public float Bearing(int wave) => seed % 360 + (wave < 3 ? wave * 15f : wave == 3 ? 7.5f : wave == 4 ? 30f : 45f);
+        public float Bearing(int wave)
+        {
+            float offset = AntiTank ? (wave < 4 ? wave * 30f : wave == 4 ? 15f : 75f)
+                : (wave < 3 ? wave * 15f : wave == 3 ? 7.5f : wave == 4 ? 30f : 45f);
+            return seed % 360 + offset;
+        }
 
         public override void ExposeData()
         {
@@ -76,9 +83,10 @@ namespace SuperDestroyer
             if (volleys == Waves) { Close(); return; }
             if (volleys == 0) SentrySupport.CompleteMinefield(callId);
             var field = Map.GetComponent<MapComponent_SDMinefields>();
-            // Three interlaced rings. The 24 outer rounds travel furthest and
-            // leave first, so the last volley falls close to the dispenser.
-            float radius = volleys < 3 ? 13f : volleys < 5 ? 8.5f : 4.5f;
+            // Outer rounds leave first. The MD-17 throws twelve around
+            // the perimeter and offsets six more between the outer lanes.
+            float radius = AntiTank ? (volleys < 4 ? 13f : 6.5f)
+                : (volleys < 3 ? 13f : volleys < 5 ? 8.5f : 4.5f);
             for (int port = 0; port < Ports; port++)
             {
                 float a = (Bearing(volleys) + 360f * port / Ports) * Mathf.Deg2Rad;

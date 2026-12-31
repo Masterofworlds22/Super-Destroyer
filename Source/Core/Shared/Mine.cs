@@ -14,7 +14,8 @@ namespace SuperDestroyer
         public Pawn owner;
         public bool Armed => Spawned && SDService.Tick >= armTick && SDService.Tick < expireTick;
         internal bool Engaged => pressed || (Armed && UnderPressure());
-        internal static ThingDef Device(StratagemKind kind) => ThingDef.Named("SD_MineAPDevice");
+        internal static ThingDef Device(StratagemKind kind) =>
+            ThingDef.Named(kind == StratagemKind.MineAT ? "SD_MineATDevice" : "SD_MineAPDevice");
 
         public override void ExposeData()
         {
@@ -28,14 +29,33 @@ namespace SuperDestroyer
         }
 
         // A path preference for colonists, never a friendly fire exemption.
-        public ushort PathFindCostFor(Pawn pawn) => pawn?.Faction == Faction.OfPlayer ? (ushort)800 : (ushort)0;
+        public ushort PathFindCostFor(Pawn pawn) =>
+            pawn?.Faction == Faction.OfPlayer && CanPress(pawn) ? (ushort)800 : (ushort)0;
         public CellRect GetOccupiedRect() => CellRect.SingleCell(Position);
+
+        // The thing grid already includes every cell of a multicell hull.
+        // Mech weight is independent of body size (notably the Apocriton).
+        bool CanPress(Pawn pawn)
+        {
+            if (kind != StratagemKind.MineAT) return true;
+            if (pawn.def.size.x > 1 || pawn.def.size.z > 1) return true;
+            var weight = pawn.RaceProps.mechWeightClass;
+            if (weight != null)
+            {
+                if (Heavy(weight)) return true;
+                if (weight == MechWeightClassDefOf.Light || weight == MechWeightClassDefOf.Medium) return false;
+            }
+            return pawn.BodySize >= 2.5f;
+        }
+
+        internal static bool Heavy(MechWeightClassDef weight) => weight != null &&
+            (weight == MechWeightClassDefOf.Heavy || weight == MechWeightClassDefOf.UltraHeavy);
 
         bool UnderPressure()
         {
             var things = Map.thingGrid.ThingsListAtFast(Position);
             for (int i = 0; i < things.Count; i++)
-                if (things[i] is Pawn p && p.Spawned && !p.Dead && !p.Flying) return true;
+                if (things[i] is Pawn p && p.Spawned && !p.Dead && !p.Flying && CanPress(p)) return true;
             return false;
         }
 
@@ -76,7 +96,7 @@ namespace SuperDestroyer
         }
 
         public override string GetInspectString() => (pressed ? "Pressed. Explodes on release."
-            : Armed ? "Armed. Avoid this cell." : "Arming") + "\nDeactivates in "
+            : !Armed ? "Arming" : kind == StratagemKind.MineAT ? "Armed. Heavy units or damage trigger this mine." : "Armed. Avoid this cell.") + "\nDeactivates in "
             + Mathf.Max(0, expireTick - SDService.Tick).ToStringTicksToPeriod();
 
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)

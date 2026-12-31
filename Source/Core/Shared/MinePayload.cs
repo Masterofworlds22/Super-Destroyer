@@ -10,11 +10,12 @@ namespace SuperDestroyer
     internal static class MinePayload
     {
         const string AP = "SD_MineAPCharge";
-        internal static bool IsCharge(string name) => name == AP;
+        const string AT = "SD_MineATCharge";
+        internal static bool IsCharge(string name) => name == AP || name == AT;
 
         internal static void Detonate(Map map, SDMineBlast b)
         {
-            var charge = ThingDef.Named(AP);
+            var charge = ThingDef.Named(b.kind == StratagemKind.MineAT ? AT : AP);
             var props = charge.projectile;
             var weapon = Building_SDMine.Device(b.kind);
             Thing operatorPawn = b.owner != null && !b.owner.Destroyed ? b.owner : null;
@@ -39,6 +40,7 @@ namespace SuperDestroyer
 #endif
             plume.Finish(operatorPawn);
 #if SD_CE
+            if (b.kind != StratagemKind.MineAP) return;
             // Complete the small burst in this tick. No unrecorded coroutine
             // remains at save time. CE owns all subsequent collisions.
             var frags = new ThingDefCountClass(ThingDef.Named("SD_BarrageFragment_Small"), 4);
@@ -46,6 +48,24 @@ namespace SuperDestroyer
                 1f, 0f, new FloatRange(2f, 12f), new FloatRange(0f, 360f), 0f, true);
             while (burst.MoveNext()) { }
 #endif
+        }
+    }
+
+    public sealed class DamageWorker_SDMineAT : DamageWorker_AddInjury
+    {
+        public override DamageResult Apply(DamageInfo dinfo, Thing victim)
+        {
+            // Focus the strong part of this single blast on heavy mech chassis.
+            // The ordinary injury pipeline still handles armor and survival.
+            if (dinfo.HitPart == null && dinfo.Amount >= def.defaultDamage * .7f &&
+                victim is Pawn mech && mech.RaceProps.IsMechanoid &&
+                Building_SDMine.Heavy(mech.RaceProps.mechWeightClass) &&
+                mech.RaceProps.body?.corePart is BodyPartRecord core)
+            {
+                dinfo.SetHitPart(core);
+                dinfo.SetAllowDamagePropagation(false);
+            }
+            return base.Apply(dinfo, victim);
         }
     }
 }

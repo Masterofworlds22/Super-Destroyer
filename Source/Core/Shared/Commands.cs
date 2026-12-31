@@ -150,6 +150,7 @@ namespace SuperDestroyer
             if (kind == StratagemKind.SentryLaser) return "Laser sentry";
             if (kind == StratagemKind.SentryTesla) return "Tesla tower";
             if (kind == StratagemKind.MineAP) return "AP mines";
+            if (kind == StratagemKind.MineAT) return "AT mines";
             if (kind == StratagemKind.OrbitalSmoke) return "Orbital smoke";
             if (kind == StratagemKind.RocketPods) return "110mm pods";
             if (kind == StratagemKind.ClusterBomb) return "Cluster bomb";
