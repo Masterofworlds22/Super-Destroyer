@@ -27,7 +27,7 @@ namespace SuperDestroyer
         static readonly List<Observation> evidence = new List<Observation>();
         public static IReadOnlyList<Observation> Events => evidence;
         public static void ResetEvidence() => evidence.Clear();
-        public static bool IsAirstrike(StratagemKind kind) => kind == StratagemKind.Airstrike || kind == StratagemKind.EagleGas || kind == StratagemKind.EagleSmoke || kind == StratagemKind.RocketPods || kind == StratagemKind.ClusterBomb;
+        public static bool IsAirstrike(StratagemKind kind) => kind == StratagemKind.Airstrike || kind == StratagemKind.EagleNapalm || kind == StratagemKind.EagleGas || kind == StratagemKind.EagleSmoke || kind == StratagemKind.RocketPods || kind == StratagemKind.ClusterBomb;
         public static int EmissionOffset(int index) => index * ReleaseIntervalTicks;
         // New passes cross the midpoint after the original42-tick bomb flight.
         // Missing-version saves retain the old release-centered aircraft route.
@@ -237,6 +237,7 @@ namespace SuperDestroyer
             var bomb = (SDAirstrikeBomb)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(
                 cluster ? EagleCluster.CarrierDef :
                 call.kind == StratagemKind.RocketPods ? EagleRockets.ProjectileDef :
+                call.kind == StratagemKind.EagleNapalm ? MapComponent_SDNapalm.Bomb :
                 call.kind == StratagemKind.EagleGas ? EagleGas.Canister :
                 call.kind == StratagemKind.EagleSmoke ? SmokeStrike.EagleDef : "SD_AirstrikeBomb"));
             bomb.shotIndex = index; bomb.contractId = call.contractId; bomb.scheduled = scheduled;

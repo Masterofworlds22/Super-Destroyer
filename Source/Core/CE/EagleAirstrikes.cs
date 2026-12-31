@@ -82,7 +82,7 @@ namespace SuperDestroyer
         static readonly List<Observation> evidence = new List<Observation>();
         public static IReadOnlyList<Observation> Events => evidence;
         public static void ResetEvidence() => evidence.Clear();
-        public static bool IsAirstrike(StratagemKind kind) => kind == StratagemKind.Airstrike || kind == StratagemKind.EagleGas || kind == StratagemKind.EagleSmoke || kind == StratagemKind.RocketPods || kind == StratagemKind.ClusterBomb;
+        public static bool IsAirstrike(StratagemKind kind) => kind == StratagemKind.Airstrike || kind == StratagemKind.EagleNapalm || kind == StratagemKind.EagleGas || kind == StratagemKind.EagleSmoke || kind == StratagemKind.RocketPods || kind == StratagemKind.ClusterBomb;
         public static int EmissionOffset(int index) => index * ReleaseIntervalTicks;
         // New passes cross the midpoint after the original42-tick bomb flight.
         // Missing-version saves retain the old release-centered aircraft route.
@@ -297,6 +297,7 @@ namespace SuperDestroyer
             var bomb = (SDAirstrikeBomb)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(
                 cluster ? EagleCluster.CarrierDef :
                 call.kind == StratagemKind.RocketPods ? EagleRockets.ProjectileDef :
+                call.kind == StratagemKind.EagleNapalm ? MapComponent_SDNapalm.Bomb :
                 call.kind == StratagemKind.EagleGas ? EagleGas.Canister :
                 call.kind == StratagemKind.EagleSmoke ? SmokeStrike.EagleDef : "SD_AirstrikeBomb"));
             bomb.shotIndex = index; bomb.contractId = call.contractId; bomb.scheduled = scheduled;
@@ -432,7 +433,7 @@ namespace SuperDestroyer
             Vector3 head = ballistics!=null?ballistics.PositionAt(SDService.Tick):visual.Position(this);
             Vector3 aft = ballistics!=null?ballistics.AftAt(SDService.Tick):(visual.source - visual.destination).Yto0().normalized;
             if (aft.sqrMagnitude < .5f) aft = Vector3.forward;
-            EagleBombPresentation.Draw(head, aft, Map, Canister, gas: def.defName == EagleGas.Canister);
+            EagleBombPresentation.Draw(head, aft, Map, Canister, gas: def.defName == EagleGas.Canister, napalm: def.defName == MapComponent_SDNapalm.Bomb);
         }
         protected override bool CheckForCollisionBetween()
         {
@@ -448,7 +449,7 @@ namespace SuperDestroyer
             }
             // Let native overhead ImpactSomething handle CE blockers and
             // ordinary roof collapse before the kinetic hit and pressure wave.
-            if (Rocket) return false;
+            if (Rocket || def.defName == MapComponent_SDNapalm.Bomb) return false;
             if (Canister)
             {
                 // Shields have already run. Vent at the normal arrival tick,
@@ -479,6 +480,7 @@ namespace SuperDestroyer
             impactEntered = true; Effects.NativeImpacts++;
             EagleAirstrikes.Terminal(this, true, "native_ce_impact");
             var blast = new MapComponent_SDEagleBlast.AirstrikeImpact(this, CE_ThingDefOf.ExplosionCE);
+            var source = launcher;
             if (Rocket)
             {
                 Effects.RecordPresentationContact(visual?.callId ?? -1);
@@ -486,7 +488,8 @@ namespace SuperDestroyer
                 base.Impact(null);
             }
             else using (StratagemImpactAudio.EnterImpact(this)) base.Impact(hitThing);
-            blast.Finish();
+            if (def.defName == MapComponent_SDNapalm.Bomb) Effects.RecordPresentationContact(visual?.callId ?? -1);
+            blast.Finish(source);
         }
         public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
         {

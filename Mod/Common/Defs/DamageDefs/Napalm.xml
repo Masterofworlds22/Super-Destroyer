@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Inherit the installed heat rules, including CE's ambient extension.
+       Ground contact must not create a second fire on an injured pawn. -->
+  <DamageDef ParentName="Flame">
+    <defName>SD_NapalmHeat</defName>
+    <label>burning fuel</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <defaultDamage>20</defaultDamage>
+    <defaultArmorPenetration>0.5</defaultArmorPenetration>
+    <armorCategory>Heat</armorCategory>
+    <isRanged>false</isRanged>
+  </DamageDef>
+</Defs>

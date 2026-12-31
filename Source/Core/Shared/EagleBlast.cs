@@ -72,7 +72,7 @@ namespace SuperDestroyer
             readonly StratagemKind effect;
             public AirstrikeImpact(SDAirstrikeBomb bomb,ThingDef explosionDef)
                 : this(bomb.Map,bomb,explosionDef,bomb.ballistics?.direction ?? Vector3.zero,
-                    bomb.Rocket ? StratagemKind.RocketPods : StratagemKind.Airstrike) { }
+                    bomb.Rocket ? StratagemKind.RocketPods : bomb.def.defName == MapComponent_SDNapalm.Bomb ? StratagemKind.EagleNapalm : StratagemKind.Airstrike) { }
 
             public AirstrikeImpact(Map map,SDSentryBullet shell,ThingDef explosionDef,Vector3 direction)
                 : this(map,shell,explosionDef,direction.Yto0().normalized,shell.sentryKind) { }
@@ -113,13 +113,14 @@ namespace SuperDestroyer
 
             static bool ObserveWave(StratagemKind effect)
             {
+                if (effect == StratagemKind.EagleNapalm) return true;
 #if SD_CE
                 if (effect == StratagemKind.Airburst) return true;
 #endif
                 return GroundEffects.Enabled;
             }
 
-            public void Finish(Thing airburstOwner = null)
+            public void Finish(Thing source = null)
             {
                 if (!ObserveWave(effect)) return;
                 foreach (var thing in map.listerThings.ThingsOfDef(kind))
@@ -133,11 +134,19 @@ namespace SuperDestroyer
                         // overlapping explosions by one pawn. Restore only the
                         // confirmed fresh Airburst wave, including without CCE.
                         if (wave.toBeMerged) continue;
-                        if (wave.instigator == null && airburstOwner is Pawn) wave.instigator = airburstOwner;
+                        if (wave.instigator == null && source is Pawn) wave.instigator = source;
                         if (!GroundEffects.Enabled) return;
                     }
                     elevated=e is CombatExtended.ExplosionCE ce && ce.height>=CombatExtended.CollisionVertical.WallCollisionHeight;
 #endif
+                    if (effect == StratagemKind.EagleNapalm)
+                    {
+                        // Ground fuel belongs to the actual native explosion.
+                        // Blocked shots and off-map columns cannot deposit it.
+                        if (!elevated) map.GetComponent<MapComponent_SDNapalm>().Deposit(e.Position, projectile,
+                            payload, source as Pawn ?? e.instigator as Pawn, MapComponent_SDNapalm.EagleDuration);
+                        if (!GroundEffects.Enabled) return;
+                    }
                     if (effect==StratagemKind.Precision)
                     {
                         if (!elevated) map.GetComponent<MapComponent_SDEagleBlast>()?.Precision(e,projectile,direction);

@@ -141,6 +141,7 @@ namespace SuperDestroyer
             if (kind == StratagemKind.OrbitalEMS) return "Orbital EMS";
             if (kind == StratagemKind.OrbitalGas) return "Orbital gas";
             if (kind == StratagemKind.EagleGas) return "Eagle gas";
+            if (kind == StratagemKind.EagleNapalm) return "Eagle napalm";
             if (kind == StratagemKind.OrbitalSmoke) return "Orbital smoke";
             if (kind == StratagemKind.RocketPods) return "110mm pods";
             if (kind == StratagemKind.ClusterBomb) return "Cluster bomb";
@@ -284,6 +285,8 @@ namespace SuperDestroyer
                 extra = "\nThe gold ring shows the field boundary. Pawns inside can shoot out. Enemies can walk inside.";
             if (def.kind == StratagemKind.ClusterBomb)
                 extra = "\nThe bomb line crosses the throw direction. Keep friendlies clear of the entire red zone.";
+            if (def.kind == StratagemKind.EagleNapalm)
+                extra = "\nBurning fuel lasts up to 40 seconds. Rain shortens it and firefoam puts it out.";
             if (def.kind == StratagemKind.EagleGas || def.kind == StratagemKind.OrbitalGas)
                 extra = "\nA gas mask protects the wearer. Clouds do not stack. Seek shelter or leave the area.";
             if (def.kind == StratagemKind.OrbitalEMS)
@@ -412,6 +415,7 @@ namespace SuperDestroyer
             else if (EquipmentCatalogue.IsEquipment(kind)) cells = EquipmentSupport.Footprint(target).Cells.ToList();
             else if (OrbitalFields.IsOrbital(kind)) return OrbitalFields.Footprint(map, target, StratagemDef.For(kind).footprintRadius, clip);
             else if (SmokeStrike.IsSmoke(kind)) return SmokeStrike.Footprint(map, kind, target, heading, clip);
+            else if (kind == StratagemKind.EagleNapalm) return MapComponent_SDNapalm.Preview(map, target, heading, clip);
             else if (kind == StratagemKind.EagleGas) return EagleGas.Preview(map, target, heading, clip);
             else if (kind == StratagemKind.ClusterBomb) return EagleCluster.Preview(map, target, heading, clip);
             else if (kind == StratagemKind.Airstrike) cells = EagleAirstrikes.PreviewCells(map, target, heading).ToList();

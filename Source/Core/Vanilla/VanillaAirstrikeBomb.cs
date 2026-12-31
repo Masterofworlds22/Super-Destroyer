@@ -78,7 +78,7 @@ namespace SuperDestroyer
                 : Vector3.Lerp(visual.destination, visual.source, HeightFraction).WithY(Effects.SignalDrawAltitude);
             Vector3 aft = ballistics != null ? ballistics.AftAt(SDService.Tick) : (visual.source - visual.destination).Yto0().normalized;
             if (aft.sqrMagnitude < .5f) aft = Vector3.forward;
-            EagleBombPresentation.Draw(head, aft, Map, Canister, gas: def.defName == EagleGas.Canister);
+            EagleBombPresentation.Draw(head, aft, Map, Canister, gas: def.defName == EagleGas.Canister, napalm: def.defName == MapComponent_SDNapalm.Bomb);
         }
         protected override void ImpactSomething()
         {
@@ -90,7 +90,7 @@ namespace SuperDestroyer
                 return;
             }
             // Native overhead impact collapses constructed roofs before Impact.
-            if (!Canister && !Rocket) { base.ImpactSomething(); return; }
+            if (!Canister && !Rocket && def.defName != MapComponent_SDNapalm.Bomb) { base.ImpactSomething(); return; }
             CallRecord call = SDService.Registry?.GetCall(visual.callId);
             bool stopped = call == null || Effects.OverheadIntercepted(this, call, Map, visual.destination.ToIntVec3());
             if (stopped || Canister) Impact(null, stopped);

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="SD_ProjectileBase">
+    <defName>SD_EagleNapalmBomb</defName>
+    <label>Eagle napalm bomb</label>
+    <thingClass>SuperDestroyer.SDAirstrikeBomb</thingClass>
+    <drawOffscreen>true</drawOffscreen><seeThroughFog>true</seeThroughFog>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>Bomb</damageDef><damageAmountBase>150</damageAmountBase>
+      <armorPenetrationBlunt>60</armorPenetrationBlunt><armorPenetrationSharp>0</armorPenetrationSharp>
+      <!-- CE clamps passed speed to this floor; the saved descent owns speed. -->
+      <speed>1</speed><flyOverhead>true</flyOverhead><explosionDelay>0</explosionDelay>
+      <explosionRadius>5</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
+      <explosionFalloffCurve><points>
+        <li>(0,1)</li><li>(2.25,1)</li><li>(3.75,0.65)</li><li>(5,0.25)</li>
+      </points></explosionFalloffCurve>
+      <soundExplode>SD_AirstrikeImpact</soundExplode><screenShakeFactor>.68</screenShakeFactor>
+    </projectile>
+  </ThingDef>
+</Defs>

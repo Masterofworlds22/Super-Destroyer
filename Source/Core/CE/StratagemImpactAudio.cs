@@ -204,7 +204,7 @@ namespace SuperDestroyer
             string name = projectile?.def?.defName;
             string role = name == "SD_GatlingRound" ? "GatlingImpact"
                 : name == "SD_StrafeRound" ? "EagleImpact"
-                : name == "SD_AirstrikeBomb" ? "AirstrikeImpact"
+                : name == "SD_AirstrikeBomb" || name == MapComponent_SDNapalm.Bomb ? "AirstrikeImpact"
                 : name == "SD_Eagle500Bomb" ? "Eagle500Impact"
                 : name == "SD_120Shell" ? "Orbital120Impact"
                 : name == "SD_WalkingShell" ? "OrbitalWalkingImpact"

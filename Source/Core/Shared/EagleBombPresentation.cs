@@ -81,15 +81,15 @@ namespace SuperDestroyer
         }
 
         static readonly Color goldStripe = new Color(1f, .71f, .14f);
-        internal static void Draw(Vector3 nose, Vector3 aft, Map map, bool smoke = false, bool cluster = false, bool gas = false)
+        internal static void Draw(Vector3 nose, Vector3 aft, Map map, bool smoke = false, bool cluster = false, bool gas = false, bool napalm = false)
         {
             if (silhouette == null) Prepare();
             var matrix = Matrix4x4.TRS(nose.WithY(Effects.SignalDrawAltitude + .004f),
                 Quaternion.AngleAxis(aft.AngleFlat(), Vector3.up), cluster ? new Vector3(.65f, 1f, 1.38f) : smoke ? new Vector3(.63f, 1f, 1.24f) : new Vector3(.75f, 1f, 1.45f));
             Color tint = Tint(map);
             DrawLayer(silhouette, matrix, outline, new Color(.13f, .14f, .12f) * tint);
-            DrawLayer(casing, matrix, body, (gas ? new Color(.37f, .44f, .25f) : cluster ? new Color(.43f, .46f, .49f) : smoke ? new Color(.56f, .63f, .71f) : new Color(.62f, .66f, .46f)) * tint);
-            DrawLayer(stripe, matrix, band, (gas ? new Color(.84f, 1f, .21f) : cluster ? new Color(1f, .59f, .1f) : smoke ? Color.white : new Color(1f, .84f, .24f)) * tint);
+            DrawLayer(casing, matrix, body, (napalm ? new Color(.35f, .38f, .33f) : gas ? new Color(.37f, .44f, .25f) : cluster ? new Color(.43f, .46f, .49f) : smoke ? new Color(.56f, .63f, .71f) : new Color(.62f, .66f, .46f)) * tint);
+            DrawLayer(stripe, matrix, band, (napalm ? new Color(1f, .31f, .08f) : gas ? new Color(.84f, 1f, .21f) : cluster ? new Color(1f, .59f, .1f) : smoke ? Color.white : new Color(1f, .84f, .24f)) * tint);
         }
     }
 }
