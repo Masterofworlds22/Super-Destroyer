@@ -38,6 +38,17 @@ namespace SuperDestroyer
                 point.x += Mathf.Sin(t) * .53f;
                 point.z += Mathf.Cos(t * .6f) * .39f;
                 float width = Mathf.Min(6f + Mathf.Sin(t * .5f), 3.5f + field.radius - distance);
+                if (field.gasSource != null)
+                {
+                    var gas = Color.Lerp(new Color(.22f, .51f, .055f), new Color(.81f, .88f, .16f), .5f + .48f * Mathf.Sin(t * .59f));
+                    gas.a = strength * front * (.275f + .24f * flash);
+                    Plane(StaticArt.vapor, point, noise % 360 + age * .13f, new Vector3(width * 1.2f, 1f, width), gas);
+                    point.x += .8f * Mathf.Cos(t);
+                    point.z += .35f * Mathf.Sin(t) + .6f;
+                    Plane(StaticArt.vapor, point, 32f * Mathf.Cos(t * .55f), new Vector3(width * .82f, 1f, width * .42f),
+                        new Color(.92f, .96f, .49f, gas.a * .53f));
+                    continue;
+                }
                 var tint = Color.Lerp(new Color(.48f, .35f, .92f), new Color(.54f, .82f, 1f), .5f + .4f * Mathf.Cos(t));
                 tint.a = strength * front * (.39f + .23f * flash);
                 Plane(StaticArt.vapor, point, noise % 360 + 4f * Mathf.Sin(t), new Vector3(width, 1f, width), tint);

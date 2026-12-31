@@ -139,6 +139,7 @@ namespace SuperDestroyer
         {
             if (kind == StratagemKind.Airburst) return "Airburst";
             if (kind == StratagemKind.OrbitalEMS) return "Orbital EMS";
+            if (kind == StratagemKind.OrbitalGas) return "Orbital gas";
             if (kind == StratagemKind.OrbitalSmoke) return "Orbital smoke";
             if (kind == StratagemKind.RocketPods) return "110mm pods";
             if (kind == StratagemKind.ClusterBomb) return "Cluster bomb";

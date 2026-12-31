@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_OrbitalGas</defName>
+    <label>Orbital Gas Strike</label>
+    <kind>OrbitalGas</kind>
+    <inclusionCost>450</inclusionCost>
+    <category>Orbitals</category>
+    <role>Corrosive gas disorients and injures allies, enemies and mechanoids. Aim at open ground.</role>
+    <code>RRDR</code>
+    <iconPath>UI/OrbitalGas</iconPath>
+    <cooldownTicks>4500</cooldownTicks>
+    <callInTicks>180</callInTicks>
+    <effectTicks>26</effectTicks>
+    <footprintRadius>15</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

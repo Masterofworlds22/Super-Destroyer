@@ -9,7 +9,7 @@ namespace SuperDestroyer
 {
     internal static class OrbitalFields
     {
-        internal static bool IsOrbital(StratagemKind kind) => kind == StratagemKind.OrbitalEMS;
+        internal static bool IsOrbital(StratagemKind kind) => kind == StratagemKind.OrbitalEMS || kind == StratagemKind.OrbitalGas;
         internal static string Shell(StratagemKind kind) => "SD_" + kind + "Shell";
 
         internal static bool Open(Map map, IntVec3 cell) =>
@@ -36,7 +36,7 @@ namespace SuperDestroyer
             var call = SDService.Registry?.GetCall(id);
             if (call == null || !IsOrbital(call.kind) || call.map != map || shell.defName != Shell(call.kind)) return false;
             if (!map.GetComponent<MapComponent_SDFields>().Emit(cell, call.owner, id,
-                StratagemDef.For(call.kind).footprintRadius, 900)) return false;
+                StratagemDef.For(call.kind).footprintRadius, 900, call.kind == StratagemKind.OrbitalGas ? shell : null)) return false;
             Effects.NativeImpacts++;
             Effects.RecordPresentationContact(id);
             return true;
@@ -51,6 +51,7 @@ namespace SuperDestroyer
         public IntVec3 center;
         public int callId, started, until, next;
         public float radius;
+        public ThingDef gasSource;
         internal readonly List<IntVec3> cells = new List<IntVec3>();
         public void ExposeData()
         {
@@ -61,6 +62,7 @@ namespace SuperDestroyer
             Scribe_Values.Look(ref until, "until");
             Scribe_Values.Look(ref next, "next");
             Scribe_Values.Look(ref radius, "radius");
+            Scribe_Defs.Look(ref gasSource, "sdGasSource");
         }
     }
 
@@ -77,17 +79,24 @@ namespace SuperDestroyer
             if (Scribe.mode == LoadSaveMode.PostLoadInit) active ??= new List<SDStaticField>();
         }
 
-        internal bool Emit(IntVec3 center, Pawn owner, int id, float radius, int duration)
+        internal bool Emit(IntVec3 center, Pawn owner, int id, float radius, int duration, ThingDef gasSource = null)
         {
             if (!OrbitalFields.Open(map, center) || duration <= 0) return false;
             int now = SDService.Tick;
             var field = new SDStaticField { center = center, owner = owner, callId = id,
-                radius = radius, started = now, until = now + duration };
+                gasSource = gasSource, radius = radius, started = now, until = now + duration };
             active.Add(field);
             Pulse(field, now);
             if (map == Find.CurrentMap && !center.Fogged(map))
             {
-                DefDatabase<SoundDef>.GetNamed("Explosion_EMP").PlayOneShot(new TargetInfo(center, map));
+                var point = new TargetInfo(center, map);
+                if (gasSource == null) DefDatabase<SoundDef>.GetNamed("Explosion_EMP").PlayOneShot(point);
+                else
+                {
+                    DefDatabase<SoundDef>.GetNamed("SD_SmokeVent").PlayOneShot(point);
+                    if (SDService.Registry?.GetCall(id)?.presentationFirstContactTick < 0)
+                        DefDatabase<SoundDef>.GetNamed("SD_SmokeRelease").PlayOneShot(point);
+                }
                 Rand.PushState(unchecked(id * 397 ^ center.GetHashCode()));
                 try { FleckMaker.Static(center, map, FleckDefOf.ExplosionFlash, 5f); }
                 finally { Rand.PopState(); }
@@ -115,6 +124,27 @@ namespace SuperDestroyer
         {
             field.next = now + PulseTicks;
             OrbitalFields.Spread(map, field.center, field.radius, field.cells);
+            if (field.gasSource != null)
+            {
+                // Damage callbacks can despawn the target or move its neighbours.
+                var exposed = SimplePool<List<Pawn>>.Get();
+                try
+                {
+                    foreach (var cell in field.cells)
+                        foreach (var t in map.thingGrid.ThingsListAtFast(cell))
+                            if (t is Pawn pawn) exposed.Add(pawn);
+                    foreach (var pawn in exposed)
+                        if (pawn.Spawned && pawn.Map == map && !pawn.Dead && !pawn.Suspended
+                            && !(ModsConfig.AnomalyActive && pawn.IsAwokenCorpse))
+                            Hediff_SDGassed.Expose(pawn, field, now);
+                }
+                finally
+                {
+                    exposed.Clear();
+                    SimplePool<List<Pawn>>.Return(exposed);
+                }
+                return;
+            }
             foreach (var cell in field.cells)
             {
                 var things = map.thingGrid.ThingsListAtFast(cell);

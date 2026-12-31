@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>SD_GasDisorientation</defName>
+    <label>gas disorientation</label>
+    <description>Corrosive gas interferes with movement, targeting and coordination. The disorientation wears off shortly after leaving the cloud. Corrosive wounds remain.</description>
+    <hediffClass>SuperDestroyer.Hediff_SDGassed</hediffClass>
+    <tendable>false</tendable>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>120</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>0.65</MoveSpeed>
+          <ShootingAccuracyPawn>0.55</ShootingAccuracyPawn>
+          <AimingAccuracy MayRequire="CETeam.CombatExtended">0.55</AimingAccuracy>
+          <MeleeHitChance>0.55</MeleeHitChance>
+          <AimingDelayFactor>1.5</AimingDelayFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <DamageDef>
+    <defName>SD_GasCorrosion</defName>
+    <label>gas corrosion</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <hediff>AcidBurn</hediff>
+    <deathMessage>{0} succumbed to corrosive gas.</deathMessage>
+    <externalViolence>false</externalViolence>
+    <canInterruptJobs>false</canInterruptJobs>
+    <makesBlood>false</makesBlood>
+    <hasForcefulImpact>false</hasForcefulImpact>
+    <makesAnimalsFlee>false</makesAnimalsFlee>
+  </DamageDef>
+</Defs>
