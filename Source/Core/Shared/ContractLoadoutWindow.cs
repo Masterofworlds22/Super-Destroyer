@@ -688,7 +688,8 @@ namespace SuperDestroyer
         {
             if (def.kind == StratagemKind.AbsoluteDemocracy)
                 return "1 use · 4 ships · 44-cell radius\nFirst impact " + TickSeconds(def.callInTicks) + " after assembly";
-            int flight = def.kind == StratagemKind.Airburst ? AirburstStrike.FirstHitTicks
+            int flight = def.kind == StratagemKind.OrbitalNapalm ? OrbitalBarrageProfiles.Napalm.flightTicks
+                : def.kind == StratagemKind.Airburst ? AirburstStrike.FirstHitTicks
                 : (def.kind == StratagemKind.OrbitalSmoke || OrbitalFields.IsOrbital(def.kind)) ? SmokeStrike.FlightTicks
                 : def.kind == StratagemKind.EagleSmoke || def.kind == StratagemKind.EagleGas || def.kind == StratagemKind.EagleNapalm ? EagleAirstrikes.FlightTicks
                 : def.kind == StratagemKind.ClusterBomb ? EagleCluster.FirstHit

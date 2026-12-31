@@ -147,7 +147,7 @@ namespace SuperDestroyer
                 call.barrage.advancePerSecond = profile.advancePerSecond;
                 call.barrage.patternOrigin = call.beacon.ToVector3Shifted();
                 call.barrage.lastEmissionTick = call.startTick + profile.LastEmissionOffset;
-                if (call.kind == StratagemKind.Barrage120)
+                if (OrbitalBarrageProfiles.LightBattery(call.kind))
                     call.barrage.approachDelayTicks = Orbital120Audio.ApproachRequestDelayTicks;
             }
             int count = profile?.shots ?? ShotCount;
@@ -173,7 +173,7 @@ namespace SuperDestroyer
         public static void TickIncoming(CallRecord call, Map map)
         {
             Prepare(call, map);
-            if (call?.kind == StratagemKind.Barrage120) Orbital120Audio.Tick(call, map);
+            if (OrbitalBarrageProfiles.LightBattery(call?.kind)) Orbital120Audio.Tick(call, map);
             if (call?.barrage == null || call.barrage.incomingLeadTicks <= 0) return;
             foreach (OrbitalBarrageShot shot in call.barrage.shots)
                 if (shot.state == OrbitalBarrageShotState.Scheduled && !shot.incomingIssued
@@ -254,7 +254,7 @@ namespace SuperDestroyer
             // only for CE to destroy the new shell on its first tick. Match
             // CE's native continuous bounds for the new profiles; never clamp
             // or reroll their saved destinations. Keep legacy380 admission.
-            return kind == StratagemKind.Barrage120 || kind == StratagemKind.BarrageWalking
+            return OrbitalBarrageProfiles.For(kind) != null
                 ? destination.InBounds(map)
                 : destination.ToIntVec3().InBounds(map);
         }
@@ -298,15 +298,16 @@ namespace SuperDestroyer
         public static bool ValidProfile(CallRecord call)
         {
             OrbitalBarrageState plan = call?.barrage;
+            OrbitalBarrageProfile profile = OrbitalBarrageProfiles.For(call?.kind ?? StratagemKind.Barrage380);
             if (plan == null) return false;
             if (plan.version < 4) return call.kind == StratagemKind.Barrage380;
             return plan.version == 4 && plan.firstLaunchTick >= 0 && plan.lastEmissionTick >= plan.firstLaunchTick
-                && plan.flightTicks > 0 && plan.shots != null && plan.shots.Count == 18
+                && plan.flightTicks > 0 && plan.shots != null && profile != null && plan.shots.Count == profile.shots
                 && !float.IsNaN(plan.launchHeight) && !float.IsInfinity(plan.launchHeight)
                 && !float.IsNaN(plan.launchSpeed) && !float.IsInfinity(plan.launchSpeed)
-                && plan.launchHeight > 0 && plan.launchSpeed > 0 && (
-                call.kind == StratagemKind.Barrage120 && plan.profileId == "HE120_v1" && plan.projectileDef == "SD_120Shell"
-                || call.kind == StratagemKind.BarrageWalking && plan.profileId == "Walking_v1" && plan.projectileDef == "SD_WalkingShell");
+                && plan.launchHeight > 0 && plan.launchSpeed > 0
+                && plan.profileId == profile.id && plan.projectileDef == profile.projectileDef
+                && (call.kind != StratagemKind.OrbitalNapalm || plan.approachDelayTicks >= 0);
         }
 
         public static int EffectEndTick(CallRecord call)
@@ -330,7 +331,7 @@ namespace SuperDestroyer
                 // to synthesize a replacement projectile or a free ground blast.
                 shot.state = OrbitalBarrageShotState.Missing; shot.terminalTick = SDService.Tick;
                 shot.result = "native_projectile_missing"; shot.projectile = null;
-                if (call.kind == StratagemKind.Barrage120) Orbital120Audio.Terminal(call, shot, map, shot.result);
+                if (OrbitalBarrageProfiles.LightBattery(call.kind)) Orbital120Audio.Terminal(call, shot, map, shot.result);
                 Record("terminal", call, shot);
             }
         }
@@ -353,7 +354,7 @@ namespace SuperDestroyer
             if (shot == null || shot.state != OrbitalBarrageShotState.InFlight) return;
             shot.state = impacted ? OrbitalBarrageShotState.Impacted : OrbitalBarrageShotState.Stopped;
             shot.terminalTick = SDService.Tick; shot.result = reason; shot.projectile = null;
-            if (call.kind == StratagemKind.Barrage120) Orbital120Audio.Terminal(call, shot, projectile.Map, reason);
+            if (OrbitalBarrageProfiles.LightBattery(call.kind)) Orbital120Audio.Terminal(call, shot, projectile.Map, reason);
             Record(impacted ? "impact" : "terminal", call, shot);
         }
         static void Record(string stage, CallRecord call, OrbitalBarrageShot shot)
@@ -425,10 +426,12 @@ namespace SuperDestroyer
             // explosion, then use its CE height to distinguish dust from air.
             bool observeBlast = OrbitalBarrageProfiles.IsHeavyShell(def)
                 ? hitThing?.TryGetComp<CompProjectileInterceptor>() == null
-                : def.defName == "SD_120Shell" && Effects.IsPresentationContact(this, hitThing);
+                : def.defName == OrbitalBarrageProfiles.NapalmShell ||
+                  def.defName == "SD_120Shell" && Effects.IsPresentationContact(this, hitThing);
+            Thing source = launcher;
             var blast = observeBlast ? new MapComponent_SDEagleBlast.AirstrikeImpact(this, CE_ThingDefOf.ExplosionCE) : default;
             using (StratagemImpactAudio.EnterImpact(this)) base.Impact(hitThing);
-            if (observeBlast) blast.Finish();
+            if (observeBlast) blast.Finish(source);
         }
         public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
         {

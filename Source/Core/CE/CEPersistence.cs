@@ -20,7 +20,7 @@ namespace SuperDestroyer
         {
             string name = explosion.projectile?.defName;
             return name == "SD_PrecisionShell" || name == "SD_GatlingRound" || name == "SD_StrafeRound"
-                || name == "SD_SentryAutocannonShell" || name == "SD_SentryRocket" || name == "SD_380Shell" || name == "SD_120Shell" || name == "SD_WalkingShell" || name == EagleRockets.ProjectileDef || name == AirburstStrike.PayloadDef || name == EagleCluster.PayloadDef || name == MapComponent_SDNapalm.Bomb || name == "SD_AirstrikeBomb" || name == "SD_Eagle500Bomb";
+                || name == "SD_SentryAutocannonShell" || name == "SD_SentryRocket" || name == "SD_380Shell" || name == "SD_120Shell" || name == "SD_WalkingShell" || name == EagleRockets.ProjectileDef || name == AirburstStrike.PayloadDef || name == EagleCluster.PayloadDef || name == OrbitalBarrageProfiles.NapalmShell || name == MapComponent_SDNapalm.Bomb || name == "SD_AirstrikeBomb" || name == "SD_Eagle500Bomb";
         }
 
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
@@ -90,6 +90,7 @@ namespace SuperDestroyer
             // A merged wave can still be present until its next Tick. Keep it
             // retired if a player saves between the merge and that tick.
             if (__instance.projectile?.defName == AirburstStrike.PayloadDef || __instance.projectile?.defName == EagleCluster.PayloadDef
+                || __instance.projectile?.defName == OrbitalBarrageProfiles.NapalmShell
                 || __instance.projectile?.defName == MapComponent_SDNapalm.Bomb)
                 Scribe_Values.Look(ref __instance.toBeMerged, "sdAirburstMerged", false);
         }

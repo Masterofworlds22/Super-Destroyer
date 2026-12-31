@@ -415,7 +415,7 @@ namespace SuperDestroyer
         public static IReadOnlyList<Observation> Events => evidence;
         public static void Incoming(CallRecord call, int shell, Map map, Vector3 source, Vector3 target)
         {
-            if (call?.kind == StratagemKind.Barrage120) { Orbital120Audio.Fire(call, shell, map); return; }
+            if (OrbitalBarrageProfiles.LightBattery(call?.kind)) { Orbital120Audio.Fire(call, shell, map); return; }
             if (Current.Game == null || call == null || call.kind != StratagemKind.Barrage380 && call.kind != StratagemKind.BarrageWalking
                 || shell < 0 || shell >= OrbitalBarrages.PlannedShotCount(call) || map == null) return;
             if (owner != Current.Game) { Reset(); owner = Current.Game; }

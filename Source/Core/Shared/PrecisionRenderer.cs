@@ -23,7 +23,7 @@ namespace SuperDestroyer
         {
             if (call?.barrage == null || call.map != map || map != Find.CurrentMap) return;
             int now = SDService.Tick;
-            int lifetime = call.kind == StratagemKind.Barrage120 ? 8 : 16;
+            int lifetime = OrbitalBarrageProfiles.LightBattery(call.kind) ? 8 : 16;
             foreach (OrbitalBarrageShot shot in call.barrage.shots)
             {
                 int age = now - shot.launchTick;
@@ -42,7 +42,7 @@ namespace SuperDestroyer
             var aim=(shot.destination-shot.source).Yto0().normalized;
             if (aim.sqrMagnitude<.5f) aim=Vector3.back;
             // The light gun fires in half the time. Anchor both to the actual launch.
-            bool heavy=call.kind!=StratagemKind.Barrage120;
+            bool heavy=!OrbitalBarrageProfiles.LightBattery(call.kind);
             CannonFlash(shot.source.WithY(Effects.SignalDrawAltitude),aim,
                 unchecked(call.seed+shot.index*937),heavy ? age : 2f*age,heavy ? 1.20f : .79f);
         }

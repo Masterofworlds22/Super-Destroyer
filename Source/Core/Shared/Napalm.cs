@@ -46,7 +46,7 @@ namespace SuperDestroyer
     public sealed class MapComponent_SDNapalm : MapComponent
     {
         public const string Bomb = "SD_EagleNapalmBomb";
-        public const int EagleDuration = 2400, Interval = 30;
+        public const int EagleDuration = 2400, OrbitalDuration = 2700, Interval = 30;
         const float Radius = 5f;
         List<SDNapalmPatch> patches = new List<SDNapalmPatch>();
         public IReadOnlyList<SDNapalmPatch> Active => patches;

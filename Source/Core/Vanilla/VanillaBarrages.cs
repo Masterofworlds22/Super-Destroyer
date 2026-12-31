@@ -25,8 +25,9 @@ namespace SuperDestroyer
         }
         static readonly List<Observation> evidence = new List<Observation>();
         public static IReadOnlyList<Observation> Events => evidence;
-        public static bool IsBarrage(StratagemKind kind) => kind == StratagemKind.Barrage380 || kind == StratagemKind.Barrage120 || kind == StratagemKind.BarrageWalking;
-        public static int PlannedShotCount(CallRecord call) => call?.barrage?.shots.Count ?? ShotCount;
+        public static bool IsBarrage(StratagemKind kind) => kind == StratagemKind.Barrage380 || OrbitalBarrageProfiles.For(kind) != null;
+        public static int PlannedShotCount(CallRecord call) => call?.barrage?.shots.Count
+            ?? OrbitalBarrageProfiles.For(call?.kind ?? StratagemKind.Barrage380)?.shots ?? ShotCount;
         public static int EmissionOffset(int index) => index / 3 * 360 + index % 3 * 90;
         public static void ResetEvidence() => evidence.Clear();
         public static Vector3 Scatter(CallRecord call, int index)
@@ -60,9 +61,9 @@ namespace SuperDestroyer
                 call.barrage.patternOrigin = call.beacon.ToVector3Shifted();
                 call.barrage.advancePerSecond = profile.advancePerSecond;
                 call.barrage.lastEmissionTick = call.startTick + profile.LastEmissionOffset;
-                if (call.kind == StratagemKind.Barrage120) call.barrage.approachDelayTicks = Orbital120Audio.ApproachRequestDelayTicks;
+                if (OrbitalBarrageProfiles.LightBattery(call.kind)) call.barrage.approachDelayTicks = Orbital120Audio.ApproachRequestDelayTicks;
             }
-            for (int n = 0; n < ShotCount; n++)
+            for (int n = 0; n < (profile?.shots ?? ShotCount); n++)
             {
                 int offset = profile?.EmissionOffset(n) ?? EmissionOffset(n);
                 Vector3 center = call.beacon.ToVector3Shifted()
@@ -77,18 +78,19 @@ namespace SuperDestroyer
         public static bool ValidProfile(CallRecord call)
         {
             OrbitalBarrageState plan = call?.barrage;
-            if (plan == null || plan.shots == null || plan.shots.Count != ShotCount || plan.flightTicks <= 0
+            OrbitalBarrageProfile profile = OrbitalBarrageProfiles.For(call?.kind ?? StratagemKind.Barrage380);
+            if (plan == null || plan.shots == null || plan.shots.Count != (profile?.shots ?? ShotCount) || plan.flightTicks <= 0
                 || plan.launchHeight <= 0 || plan.launchSpeed <= 0 || float.IsNaN(plan.launchHeight) || float.IsInfinity(plan.launchHeight)
                 || float.IsNaN(plan.launchSpeed) || float.IsInfinity(plan.launchSpeed)) return false;
             if (plan.version < 4) return call.kind == StratagemKind.Barrage380 && plan.version >= 1;
-            return plan.version == 4 && plan.firstLaunchTick >= 0 && plan.lastEmissionTick >= plan.firstLaunchTick && (
-                call.kind == StratagemKind.Barrage120 && plan.profileId == "HE120_v1" && plan.projectileDef == "SD_120Shell" && plan.approachDelayTicks >= 0
-                || call.kind == StratagemKind.BarrageWalking && plan.profileId == "Walking_v1" && plan.projectileDef == "SD_WalkingShell");
+            return plan.version == 4 && plan.firstLaunchTick >= 0 && plan.lastEmissionTick >= plan.firstLaunchTick
+                && profile != null && plan.profileId == profile.id && plan.projectileDef == profile.projectileDef
+                && (!OrbitalBarrageProfiles.LightBattery(call.kind) || plan.approachDelayTicks >= 0);
         }
         public static void TickIncoming(CallRecord call, Map map)
         {
             Prepare(call, map);
-            if (call?.kind == StratagemKind.Barrage120) Orbital120Audio.Tick(call, map);
+            if (OrbitalBarrageProfiles.LightBattery(call?.kind)) Orbital120Audio.Tick(call, map);
             if (call?.barrage == null || call.barrage.incomingLeadTicks <= 0) return;
             foreach (OrbitalBarrageShot shot in call.barrage.shots)
                 if (shot.state == OrbitalBarrageShotState.Scheduled && !shot.incomingIssued
@@ -130,13 +132,13 @@ namespace SuperDestroyer
                     if (shot.projectile != null && !shot.projectile.Destroyed) shot.projectile.Destroy();
                     shot.state = OrbitalBarrageShotState.Stopped; shot.terminalTick = SDService.Tick;
                     shot.result = "native_launch_failed"; shot.projectile = null; Record("terminal", call, shot);
-                    if (call.kind == StratagemKind.Barrage120) Orbital120Audio.Terminal(call, shot, map, shot.result);
+                    if (OrbitalBarrageProfiles.LightBattery(call.kind)) Orbital120Audio.Terminal(call, shot, map, shot.result);
                     Log.Error("[SuperDestroyer] " + call.kind + " shell launch failed: " + e);
                 }
             }
         }
         public static bool DestinationInBounds(StratagemKind kind, Vector3 destination, Map map)
-            => map != null && (kind == StratagemKind.Barrage120 || kind == StratagemKind.BarrageWalking
+            => map != null && (OrbitalBarrageProfiles.For(kind) != null
                 ? destination.InBounds(map) : destination.ToIntVec3().InBounds(map));
         public static SD380Shell LaunchForAcceptance(CallRecord call, int index, Vector3 destination, Map map)
             => call == null || !DestinationInBounds(call.kind, destination, map) ? null : Launch(call, index, destination, map, false, null);
@@ -149,7 +151,7 @@ namespace SuperDestroyer
             shell.flightTicks = plan?.flightTicks ?? profile?.flightTicks ?? FlightTicks;
             shell.initialSpeed = plan?.launchSpeed ?? profile?.launchSpeed ?? BaseLaunchSpeed;
             shell.gravityPerHeight = plan?.gravityPerHeight ?? 5.6f;
-            if (call.kind == StratagemKind.Barrage120)
+            if (OrbitalBarrageProfiles.LightBattery(call.kind))
             { shell.roofBreachRadius = plan?.blastRadius ?? profile.blastRadius; }
             Vector3 source = shot?.source ?? Effects.CallSkySource(call, map);
             shell.Visual = new SDProjectileVisual { callId = call.id, source = source, destination = destination,
@@ -180,7 +182,7 @@ namespace SuperDestroyer
                 if (shell != null && !shell.Destroyed && shell.Spawned) { shot.projectile = shell; continue; }
                 shot.state = OrbitalBarrageShotState.Missing; shot.terminalTick = SDService.Tick;
                 shot.result = "native_projectile_missing"; shot.projectile = null;
-                if (call.kind == StratagemKind.Barrage120) Orbital120Audio.Terminal(call, shot, map, shot.result);
+                if (OrbitalBarrageProfiles.LightBattery(call.kind)) Orbital120Audio.Terminal(call, shot, map, shot.result);
                 Record("terminal", call, shot);
             }
         }
@@ -198,7 +200,7 @@ namespace SuperDestroyer
             if (shot == null || shot.state != OrbitalBarrageShotState.InFlight) return;
             shot.state = impacted ? OrbitalBarrageShotState.Impacted : OrbitalBarrageShotState.Stopped;
             shot.terminalTick = SDService.Tick; shot.result = reason; shot.projectile = null;
-            if (call.kind == StratagemKind.Barrage120) Orbital120Audio.Terminal(call, shot, projectile.Map, reason);
+            if (OrbitalBarrageProfiles.LightBattery(call.kind)) Orbital120Audio.Terminal(call, shot, projectile.Map, reason);
             Record(impacted ? "impact" : "terminal", call, shot);
         }
         static void Record(string stage, CallRecord call, OrbitalBarrageShot shot)

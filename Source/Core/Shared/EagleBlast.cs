@@ -83,6 +83,7 @@ namespace SuperDestroyer
 
             public AirstrikeImpact(SD380Shell shell,ThingDef explosionDef)
                 : this(shell.Map,shell,explosionDef,Heading(shell.Visual),
+                    shell.def.defName == OrbitalBarrageProfiles.NapalmShell ? StratagemKind.OrbitalNapalm :
                     OrbitalBarrageProfiles.IsHeavyShell(shell.def) ? StratagemKind.Barrage380 : StratagemKind.Barrage120) { }
 
             public AirstrikeImpact(SDAirburstShell shell,ThingDef explosionDef)
@@ -113,7 +114,7 @@ namespace SuperDestroyer
 
             static bool ObserveWave(StratagemKind effect)
             {
-                if (effect == StratagemKind.EagleNapalm) return true;
+                if (effect == StratagemKind.EagleNapalm || effect == StratagemKind.OrbitalNapalm) return true;
 #if SD_CE
                 if (effect == StratagemKind.Airburst) return true;
 #endif
@@ -139,19 +140,20 @@ namespace SuperDestroyer
                     }
                     elevated=e is CombatExtended.ExplosionCE ce && ce.height>=CombatExtended.CollisionVertical.WallCollisionHeight;
 #endif
-                    if (effect == StratagemKind.EagleNapalm)
+                    if (effect == StratagemKind.EagleNapalm || effect == StratagemKind.OrbitalNapalm)
                     {
                         // Ground fuel belongs to the actual native explosion.
                         // Blocked shots and off-map columns cannot deposit it.
                         if (!elevated) map.GetComponent<MapComponent_SDNapalm>().Deposit(e.Position, projectile,
-                            payload, source as Pawn ?? e.instigator as Pawn, MapComponent_SDNapalm.EagleDuration);
+                            payload, source as Pawn ?? e.instigator as Pawn,
+                            effect == StratagemKind.OrbitalNapalm ? MapComponent_SDNapalm.OrbitalDuration : MapComponent_SDNapalm.EagleDuration);
                         if (!GroundEffects.Enabled) return;
                     }
                     if (effect==StratagemKind.Precision)
                     {
                         if (!elevated) map.GetComponent<MapComponent_SDEagleBlast>()?.Precision(e,projectile,direction);
                     }
-                    else if (effect==StratagemKind.Barrage120 || effect==StratagemKind.Barrage380)
+                    else if (effect==StratagemKind.Barrage120 || effect==StratagemKind.Barrage380 || effect==StratagemKind.OrbitalNapalm)
                     {
                         // Only the explosion that actually spawned can leave a ground impression.
                         if ((!elevated || effect==StratagemKind.Barrage380) && e.Position.InBounds(map) &&

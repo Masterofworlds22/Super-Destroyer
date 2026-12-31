@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_OrbitalNapalm</defName>
+    <label>Orbital Napalm Barrage</label>
+    <kind>OrbitalNapalm</kind>
+    <inclusionCost>1000</inclusionCost>
+    <category>Orbitals</category>
+    <role>Six volleys of incendiary shells set a wide area alight.</role>
+    <code>RRDLRU</code>
+    <iconPath>UI/OrbitalNapalm</iconPath>
+    <cooldownTicks>9000</cooldownTicks>
+    <callInTicks>257</callInTicks>
+    <effectTicks>1320</effectTicks>
+    <footprintRadius>30</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

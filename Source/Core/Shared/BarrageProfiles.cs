@@ -18,11 +18,13 @@ namespace SuperDestroyer
         public readonly float scatterRadius, blastRadius, advancePerSecond;
         public OrbitalBarrageProfile(StratagemKind kind, string projectileDef,
             int shellInterval, int salvoPeriod, int launchWait,
-            float scatterRadius, float blastRadius, float advancePerSecond = 0)
+            float scatterRadius, float blastRadius, float advancePerSecond = 0, int shellsPerSalvo = 3)
         {
             this.kind = kind; this.projectileDef = projectileDef;
-            id = kind == StratagemKind.Barrage120 ? "HE120_v1" : "Walking_v1";
-            shots = 18; salvoSize = 3; this.shellInterval = shellInterval;
+            id = kind == StratagemKind.Barrage120 ? "HE120_v1" : kind == StratagemKind.OrbitalNapalm ? "Napalm_v1" : "Walking_v1";
+            salvoSize = shellsPerSalvo;
+            shots = 6 * salvoSize;
+            this.shellInterval = shellInterval;
             this.salvoPeriod = salvoPeriod; this.launchWait = launchWait;
             // Reference clips show roughly3.15s from visible muzzle to impact.
             //190CEticks is a calibration candidate, pending real collision.
@@ -42,6 +44,12 @@ namespace SuperDestroyer
         internal static bool IsHeavyShell(ThingDef def)
             => def.defName == "SD_380Shell" || def.defName == "SD_WalkingShell";
 
+        internal static bool LightBattery(StratagemKind? kind)
+            => kind == StratagemKind.Barrage120 || kind == StratagemKind.OrbitalNapalm;
+        public const string NapalmShell = "SD_OrbitalNapalmShell";
+        public static readonly OrbitalBarrageProfile Napalm = new OrbitalBarrageProfile(
+            StratagemKind.OrbitalNapalm, NapalmShell, 30, 240, 257, 25f, 5f, shellsPerSalvo: 5);
+
         public static readonly OrbitalBarrageProfile HE120 = new OrbitalBarrageProfile(
             StratagemKind.Barrage120, "SD_120Shell", 45, 210, 237, 27f, 6f);
         public static readonly OrbitalBarrageProfile Walking = new OrbitalBarrageProfile(
@@ -49,6 +57,7 @@ namespace SuperDestroyer
 
         public static OrbitalBarrageProfile For(StratagemKind kind)
         {
+            if (kind == StratagemKind.OrbitalNapalm) return Napalm;
             if (kind == StratagemKind.Barrage120) return HE120;
             if (kind == StratagemKind.BarrageWalking) return Walking;
             return null;

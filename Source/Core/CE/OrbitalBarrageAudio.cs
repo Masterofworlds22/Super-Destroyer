@@ -51,7 +51,7 @@ namespace SuperDestroyer
         public static void Incoming(CallRecord call, int shellIndex, Map map, Vector3 source, Vector3 target)
         {
             if (Current.Game == null || call == null || call.id <= 0 || shellIndex < 0 || shellIndex >= OrbitalBarrages.PlannedShotCount(call) || map == null) return;
-            if (call.kind == StratagemKind.Barrage120)
+            if (OrbitalBarrageProfiles.LightBattery(call.kind))
             {
                 Orbital120Audio.Fire(call, shellIndex, map);
                 return;

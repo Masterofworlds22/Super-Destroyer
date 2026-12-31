@@ -37,7 +37,7 @@ namespace SuperDestroyer
         internal static void Fire(CallRecord call, int index, Map map)
         {
             OrbitalBarrageShot shot = call?.barrage?.shots.FirstOrDefault(item => item.index == index);
-            if (call?.kind != StratagemKind.Barrage120 || shot == null || shot.fire120Issued) return;
+            if (!OrbitalBarrageProfiles.LightBattery(call?.kind) || shot == null || shot.fire120Issued) return;
             shot.fire120Issued = true; shot.fire120Tick = SDService.Tick;
             Observe("A_consumed", call, shot);
             if (!Live(call, shot, map) || !Audible(map, shot)) { Observe("A_context_denied", call, shot); return; }
@@ -49,7 +49,7 @@ namespace SuperDestroyer
 
         internal static void Tick(CallRecord call, Map map)
         {
-            if (call?.kind != StratagemKind.Barrage120 || call.barrage?.version != 4
+            if (!OrbitalBarrageProfiles.LightBattery(call?.kind) || call.barrage?.version != 4
                 || call.barrage.approachDelayTicks < 0 || !OrbitalBarrages.ValidProfile(call)) return;
             foreach (OrbitalBarrageShot shot in call.barrage.shots)
             {
@@ -75,7 +75,7 @@ namespace SuperDestroyer
 
         internal static void Terminal(CallRecord call, OrbitalBarrageShot shot, Map map, string reason)
         {
-            if (call?.kind != StratagemKind.Barrage120 || shot == null || shot.stop120Issued) return;
+            if (!OrbitalBarrageProfiles.LightBattery(call?.kind) || shot == null || shot.stop120Issued) return;
             shot.stop120Issued = true; shot.stop120Tick = SDService.Tick;
             // An early physical intercept also permanently consumes the later B.
             shot.approach120Issued = true;

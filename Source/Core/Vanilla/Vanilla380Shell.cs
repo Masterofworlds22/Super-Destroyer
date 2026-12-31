@@ -57,6 +57,16 @@ namespace SuperDestroyer
         }
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         { if (visual == null) base.DrawAt(drawLoc, flip); else visual.Draw(this); }
+        protected override void ImpactSomething()
+        {
+            if (def.defName == OrbitalBarrageProfiles.NapalmShell)
+            {
+                var call = SDService.Registry?.GetCall(visual?.callId ?? -1);
+                if (call != null && Effects.OverheadIntercepted(this, call, Map, Position))
+                { Impact(null, true); return; }
+            }
+            base.ImpactSomething();
+        }
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
             if (impactEntered || Destroyed || Map == null) return;
@@ -71,7 +81,7 @@ namespace SuperDestroyer
             // Consume the legacy fragment flag even for shells loaded from an older save.
             // Pressure damage, roof handling, timing and sound remain native and unchanged.
             fragmentBurstCommitted = true;
-            bool barrage120 = def.defName == "SD_120Shell";
+            bool barrage120 = def.defName == "SD_120Shell" || def.defName == OrbitalBarrageProfiles.NapalmShell;
             bool groundEffect = barrage120 || OrbitalBarrageProfiles.IsHeavyShell(def);
             var blast = groundEffect ? new MapComponent_SDEagleBlast.AirstrikeImpact(this, ThingDefOf.Explosion) : default;
             using (VanillaBarrageAudio.EnterImpact(visual?.callId ?? -1, map, thingIDNumber, shotIndex,

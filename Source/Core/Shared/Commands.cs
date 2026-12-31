@@ -142,6 +142,7 @@ namespace SuperDestroyer
             if (kind == StratagemKind.OrbitalGas) return "Orbital gas";
             if (kind == StratagemKind.EagleGas) return "Eagle gas";
             if (kind == StratagemKind.EagleNapalm) return "Eagle napalm";
+            if (kind == StratagemKind.OrbitalNapalm) return "Napalm barrage";
             if (kind == StratagemKind.OrbitalSmoke) return "Orbital smoke";
             if (kind == StratagemKind.RocketPods) return "110mm pods";
             if (kind == StratagemKind.ClusterBomb) return "Cluster bomb";
@@ -285,6 +286,8 @@ namespace SuperDestroyer
                 extra = "\nThe gold ring shows the field boundary. Pawns inside can shoot out. Enemies can walk inside.";
             if (def.kind == StratagemKind.ClusterBomb)
                 extra = "\nThe bomb line crosses the throw direction. Keep friendlies clear of the entire red zone.";
+            if (def.kind == StratagemKind.OrbitalNapalm)
+                extra = "\n30 incendiary rounds over 22 seconds. Keep clear for up to 45 seconds after the last hit.";
             if (def.kind == StratagemKind.EagleNapalm)
                 extra = "\nBurning fuel lasts up to 40 seconds. Rain shortens it and firefoam puts it out.";
             if (def.kind == StratagemKind.EagleGas || def.kind == StratagemKind.OrbitalGas)

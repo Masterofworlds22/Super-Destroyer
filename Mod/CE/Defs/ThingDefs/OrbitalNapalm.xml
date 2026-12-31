@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="SD_ProjectileBase">
+    <defName>SD_OrbitalNapalmShell</defName>
+    <label>Super Destroyer napalm shell</label>
+    <thingClass>SuperDestroyer.SD380Shell</thingClass>
+    <drawOffscreen>true</drawOffscreen>
+    <seeThroughFog>true</seeThroughFog>
+    <graphicData>
+      <drawSize>(0.5,1.5)</drawSize>
+    </graphicData>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>180</damageAmountBase>
+      <armorPenetrationBlunt>72</armorPenetrationBlunt>
+      <armorPenetrationSharp>0</armorPenetrationSharp>
+      <speed>100</speed>
+      <flyOverhead>true</flyOverhead>
+      <explosionRadius>5</explosionRadius>
+      <explosionDamageFalloff>true</explosionDamageFalloff>
+      <explosionFalloffCurve>
+        <points>
+          <li>(0,1)</li>
+          <li>(2,1)</li>
+          <li>(4,0.65)</li>
+          <li>(5,0.25)</li>
+        </points>
+      </explosionFalloffCurve>
+      <soundExplode>SD_Orbital120Impact</soundExplode>
+      <screenShakeFactor>0.85</screenShakeFactor>
+    </projectile>
+  </ThingDef>
+</Defs>
