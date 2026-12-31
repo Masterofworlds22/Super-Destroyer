@@ -33,7 +33,9 @@ namespace SuperDestroyer
             int d = Position.DistanceToSquared(t.Position);
             if (d < MortarDeadZone * MortarDeadZone || d > MortarMaximum * MortarMaximum ||
                 t.Position.GetRoof(Map)?.isThickRoof == true || t is Pawn flyer && flyer.Flying) return false;
-            if (kind == StratagemKind.SentryMortarEMS && (!(t is Pawn) || !OrbitalFields.Open(Map, t.Position))) return false;
+            if (kind != StratagemKind.SentryMortar && (!(t is Pawn) || !OrbitalFields.Open(Map, t.Position))) return false;
+            if (kind == StratagemKind.SentryMortarGas && t is Pawn pawn && Hediff_SDGassed.Susceptibility(pawn) <= 0f)
+                return false;
             return d <= MortarBlindRange * MortarBlindRange || SentrySmokeVisibility.CanTrack(this, t);
         }
 
@@ -46,7 +48,11 @@ namespace SuperDestroyer
             {
                 Thing t = contact.Thing;
                 if (t == null || !t.Spawned || t.Map != Map) continue;
-                int score = Position.DistanceToSquared(t.Position) + (t is Pawn ? 0 : 20000);
+                int score = Position.DistanceToSquared(t.Position);
+                if (score > lowest || score < MortarDeadZone * MortarDeadZone || score > MortarMaximum * MortarMaximum) continue;
+                if (!(t is Pawn pawn)) score += 20000;
+                else if (kind == StratagemKind.SentryMortarGas && pawn.health.hediffSet.HasHediff<Hediff_SDGassed>())
+                    score += MortarMaximum * MortarMaximum; // Prefer any legal unexposed target, then the closest.
                 if (score > lowest || score == lowest && best != null && t.thingIDNumber >= best.thingIDNumber) continue;
                 if (!Eligible(t)) continue;
                 lowest = score;

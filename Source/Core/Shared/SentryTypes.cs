@@ -66,24 +66,29 @@ namespace SuperDestroyer
         internal static bool IsMachineGun(StratagemKind? kind) =>
             kind == StratagemKind.SentryMachineGun || kind == StratagemKind.SentryGatling;
 
-        public static bool IsMortar(StratagemKind kind) => kind == StratagemKind.SentryMortar || kind == StratagemKind.SentryMortarEMS;
+        public static bool IsMortar(StratagemKind kind) => kind == StratagemKind.SentryMortar || kind == StratagemKind.SentryMortarEMS
+            || kind == StratagemKind.SentryMortarGas;
         public static bool IsSentry(StratagemKind kind) => IsMachineGun(kind) || IsMortar(kind)
             || kind == StratagemKind.SentryAutocannon || kind == StratagemKind.SentryRocket;
-        public static int Capacity(StratagemKind kind) => kind == StratagemKind.SentryMortarEMS ? 36
+        public static int Capacity(StratagemKind kind) => kind == StratagemKind.SentryMortarGas ? 23
+            : kind == StratagemKind.SentryMortarEMS ? 36
             : kind == StratagemKind.SentryMortar ? 96 : IsMachineGun(kind) ? 600
             : kind == StratagemKind.SentryAutocannon ? 36 : kind == StratagemKind.SentryRocket ? 32 : 0;
-        public static int CycleTicks(StratagemKind kind) => kind == StratagemKind.SentryMortarEMS ? 180
+        public static int CycleTicks(StratagemKind kind) => kind == StratagemKind.SentryMortarGas ? 270
+            : kind == StratagemKind.SentryMortarEMS ? 180
             : kind == StratagemKind.SentryMortar ? 450 : kind == StratagemKind.SentryMachineGun ? 60
             : kind == StratagemKind.SentryAutocannon ? 120
             : kind == StratagemKind.SentryRocket ? RocketShotTicks : 0;
         public static float TurnSpeed(StratagemKind kind) => IsMachineGun(kind) ? 3f
             : kind == StratagemKind.SentryAutocannon ? 1.5f : 2f;
-        public static string ShortName(StratagemKind kind) => kind == StratagemKind.SentryMortarEMS ? "MortarEMS"
+        public static string ShortName(StratagemKind kind) => kind == StratagemKind.SentryMortarGas ? "MortarGas"
+            : kind == StratagemKind.SentryMortarEMS ? "MortarEMS"
             : kind == StratagemKind.SentryMortar ? "Mortar" : kind == StratagemKind.SentryMachineGun ? "MachineGun"
             : kind == StratagemKind.SentryGatling ? "Gatling"
             : kind == StratagemKind.SentryAutocannon ? "Autocannon" : "Rocket";
         public static string DefName(StratagemKind kind) => kind == StratagemKind.SentryRocket ? "SD_SentryRocketTurret" : "SD_Sentry" + ShortName(kind);
-        public static StratagemKind KindForDef(string defName) => defName == "SD_SentryMortarEMS" ? StratagemKind.SentryMortarEMS
+        public static StratagemKind KindForDef(string defName) => defName == "SD_SentryMortarGas" ? StratagemKind.SentryMortarGas
+            : defName == "SD_SentryMortarEMS" ? StratagemKind.SentryMortarEMS
             : defName == "SD_SentryMortar" ? StratagemKind.SentryMortar
             : defName == "SD_SentryMachineGun" ? StratagemKind.SentryMachineGun
             : defName == "SD_SentryAutocannon" ? StratagemKind.SentryAutocannon

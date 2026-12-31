@@ -24,7 +24,8 @@ namespace SuperDestroyer
         bool spent;
         Pawn fieldOwner;
         int fieldCallId;
-        bool FieldShell => def.defName == "SD_MortarEMS";
+        bool GasShell => def.defName == "SD_MortarGas";
+        bool FieldShell => GasShell || def.defName == "SD_MortarEMS";
 
         public void Lob(Building_SDSentry gun, Vector3 lip, IntVec3 cell)
         {
@@ -93,7 +94,9 @@ namespace SuperDestroyer
             spent = true;
             try
             {
-                Map.GetComponent<MapComponent_SDFields>().Emit(cell, fieldOwner, fieldCallId, 5f, 480);
+                var fields = Map.GetComponent<MapComponent_SDFields>();
+                if (GasShell) fields.Emit(cell, fieldOwner, fieldCallId, 7f, 900, def);
+                else fields.Emit(cell, fieldOwner, fieldCallId, 5f, 480);
             }
             finally { if (!Destroyed) Destroy(); }
         }
@@ -160,13 +163,13 @@ namespace SuperDestroyer
 #endif
         {
             if (Map != Find.CurrentMap || !Spawned) return;
-            SentryPresentation.DrawMortarShell(ExactPosition, path, Fraction, Map, FieldShell);
+            SentryPresentation.DrawMortarShell(ExactPosition, path, Fraction, Map, FieldShell, GasShell);
         }
     }
 
     public static partial class SentryPresentation
     {
-        internal static void DrawMortarShell(Vector3 pos, Vector3 path, float t, Map map, bool fieldShell)
+        internal static void DrawMortarShell(Vector3 pos, Vector3 path, float t, Map map, bool fieldShell, bool gasShell)
         {
             float lift = Mathf.Lerp(8f, 17f, Mathf.Clamp01(path.magnitude / 100f));
             float height = 4f * t * (1f - t);
@@ -179,7 +182,7 @@ namespace SuperDestroyer
             Plane(MaterialFor("Things/Sentries/TopDown/MortarRound", 2999), shadow, angle,
                 new Vector3(.32f, 1, .68f), new Color(0, 0, 0, .43f - .32f * height));
             var tint = Color.Lerp(SDMapLighting.AmbientTintFor(map), Color.white, .37f);
-            if (fieldShell) tint *= new Color(.6f, .9f, 1f);
+            if (fieldShell) tint *= gasShell ? new Color(.76f, 1f, .41f) : new Color(.6f, .9f, 1f);
             Plane(MaterialFor("Things/Sentries/TopDown/MortarRound", 3011), shown, angle,
                 new Vector3(.27f * scale, 1, .62f * scale), tint);
         }

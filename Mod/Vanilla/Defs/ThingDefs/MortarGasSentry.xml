@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef>
+    <defName>SD_SentryMortarGas</defName><label>A/GM-17 Gas Mortar Sentry</label>
+    <description>Fires corrosive gas shells. Prefers unexposed enemies and skips gas-masked targets. The gas also harms allies.</description>
+    <thingClass>SuperDestroyer.Building_SDSentry</thingClass><category>Building</category><tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType><altitudeLayer>Building</altitudeLayer><rotatable>false</rotatable><size>(1,1)</size>
+    <useHitPoints>true</useHitPoints><selectable>true</selectable><hasTooltip>true</hasTooltip><neverMultiSelect>true</neverMultiSelect>
+    <passability>PassThroughOnly</passability><pathCost>50</pathCost><fillPercent>0.85</fillPercent>
+    <stealable>false</stealable><tradeability>None</tradeability><smeltable>false</smeltable><terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <graphicData><texPath>Things/Sentries/Gatling/Base</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(3,3)</drawSize></graphicData>
+    <statBases><MaxHitPoints>350</MaxHitPoints><Flammability>0.2</Flammability><Mass>120</Mass><Beauty>-10</Beauty><ShootingAccuracyTurret>0.96</ShootingAccuracyTurret></statBases>
+    <building><ai_combatDangerous>true</ai_combatDangerous><canBeDamagedByAttacks>true</canBeDamagedByAttacks>
+      <claimable>false</claimable><repairable>false</repairable><deconstructible>false</deconstructible>
+      <turretBurstWarmupTime>0.03333333</turretBurstWarmupTime>
+      <turretBurstCooldownTime>0</turretBurstCooldownTime><turretTopDrawSize>3</turretTopDrawSize><turretGunDef>SD_SentryMortarGasWeapon</turretGunDef></building>
+    <comps><li Class="CompProperties_Stunnable"><affectedDamageDefs><li>EMP</li></affectedDamageDefs></li></comps>
+    <damageMultipliers><li><damageDef>Bullet</damageDef><multiplier>0.66</multiplier></li><li><damageDef>Bomb</damageDef><multiplier>0.66</multiplier></li></damageMultipliers>
+    <modExtensions />
+  </ThingDef>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>SD_SentryMortarGasWeapon</defName><label>sealed gas mortar</label>
+    <graphicData><texPath>Things/Sentries/TopDown/MortarGas</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <thingClass>ThingWithComps</thingClass><destroyOnDrop>true</destroyOnDrop><useHitPoints>false</useHitPoints>
+    <verbs><li>
+      <verbClass>SuperDestroyer.Verb_SDSentry</verbClass><defaultProjectile>SD_MortarGas</defaultProjectile>
+      <warmupTime>0.55</warmupTime><range>70</range><minRange>15</minRange>
+      <ticksBetweenBurstShots>60</ticksBetweenBurstShots><burstShotCount>1</burstShotCount>
+      <muzzleFlashScale>0</muzzleFlashScale><requireLineOfSight>false</requireLineOfSight>
+      <!-- Vanilla checks the mortar's projectile class. Sub-cell fire has no forced miss tile. -->
+      <forcedMissRadius>0.1</forcedMissRadius>
+    </li></verbs>
+  </ThingDef>
+</Defs>

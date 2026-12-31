@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_MortarGas</defName><label>corrosive gas mortar shell</label>
+    <thingClass>SuperDestroyer.SDMortarShell</thingClass>
+    <drawOffscreen>true</drawOffscreen>
+    <graphicData><texPath>Things/Sentries/TopDown/MortarRound</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(0.27,0.62)</drawSize></graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef><damageAmountBase>0</damageAmountBase>
+      <armorPenetrationBase>0</armorPenetrationBase>
+      <speed>20</speed><flyOverhead>true</flyOverhead>
+      <explosionRadius>0</explosionRadius>
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+    </projectile>
+  </ThingDef>
+</Defs>

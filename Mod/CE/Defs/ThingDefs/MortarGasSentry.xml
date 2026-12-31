@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="SD_SentryBase">
+    <defName>SD_SentryMortarGas</defName><label>A/GM-17 Gas Mortar Sentry</label>
+    <description>Fires corrosive gas shells. Prefers unexposed enemies and skips gas-masked targets. The gas also harms allies.</description>
+    <graphicData><texPath>Things/Sentries/Gatling/Base</texPath></graphicData>
+    <building><turretGunDef>SD_SentryMortarGasWeapon</turretGunDef></building>
+    <modExtensions><li Class="CombatExtended.NonSnapTurretExtension"><speed>2</speed></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="SD_SentryGunBase">
+    <defName>SD_SentryMortarGasWeapon</defName><label>sealed gas mortar</label>
+    <graphicData><texPath>Things/Sentries/TopDown/MortarGas</texPath></graphicData>
+    <statBases><ShotSpread>0.09</ShotSpread><SwayFactor>0.4</SwayFactor></statBases>
+    <verbs><li Class="CombatExtended.VerbPropertiesCE">
+      <verbClass>SuperDestroyer.Verb_SDSentry</verbClass><defaultProjectile>SD_MortarGas</defaultProjectile>
+      <warmupTime>0.55</warmupTime><range>70</range><minRange>15</minRange>
+      <ticksBetweenBurstShots>60</ticksBetweenBurstShots><burstShotCount>1</burstShotCount>
+      <muzzleFlashScale>0</muzzleFlashScale><requireLineOfSight>false</requireLineOfSight>
+    </li></verbs>
+  </ThingDef>
+</Defs>

@@ -94,7 +94,7 @@ namespace SuperDestroyer
                 else
                 {
                     DefDatabase<SoundDef>.GetNamed("SD_SmokeVent").PlayOneShot(point);
-                    if (SDService.Registry?.GetCall(id)?.presentationFirstContactTick < 0)
+                    if (gasSource.defName != "SD_MortarGas" && SDService.Registry?.GetCall(id)?.presentationFirstContactTick < 0)
                         DefDatabase<SoundDef>.GetNamed("SD_SmokeRelease").PlayOneShot(point);
                 }
                 Rand.PushState(unchecked(id * 397 ^ center.GetHashCode()));

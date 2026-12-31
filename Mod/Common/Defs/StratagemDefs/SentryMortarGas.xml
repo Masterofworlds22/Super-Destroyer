@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SentryMortarGas</defName>
+    <label>A/GM-17 Gas Mortar Sentry</label>
+    <kind>SentryMortarGas</kind>
+    <inclusionCost>550</inclusionCost>
+    <category>Sentries</category>
+    <role>Fires corrosive gas over cover. Prefers unexposed enemies. Allies can be exposed.</role>
+    <catalogueDetails>23 shells · 4.5 s cycle · 7-cell radius · 15 s field · 15–50 cells over cover, up to 70 with direct sight</catalogueDetails>
+    <code>DURDL</code>
+    <iconPath>UI/SentryMortarGas</iconPath>
+    <cooldownTicks>7200</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

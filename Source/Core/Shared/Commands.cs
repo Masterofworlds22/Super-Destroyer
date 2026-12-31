@@ -145,6 +145,7 @@ namespace SuperDestroyer
             if (kind == StratagemKind.OrbitalNapalm) return "Napalm barrage";
             if (kind == StratagemKind.SentryMortar) return "Mortar sentry";
             if (kind == StratagemKind.SentryMortarEMS) return "EMS mortar";
+            if (kind == StratagemKind.SentryMortarGas) return "Gas mortar";
             if (kind == StratagemKind.OrbitalSmoke) return "Orbital smoke";
             if (kind == StratagemKind.RocketPods) return "110mm pods";
             if (kind == StratagemKind.ClusterBomb) return "Cluster bomb";
