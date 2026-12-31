@@ -86,7 +86,7 @@ namespace SuperDestroyer
         public float DeploymentForward => idleScan?.forwardAngle ?? AimAngle;
         public bool SentryStunned => IsStunned;
         public bool IsOperational => Spawned && !Destroyed && state == SentryState.Operational
-            && ammo > 0 && expiryTick >= 0 && SDService.Tick < expiryTick;
+            && (ammo > 0 || SentrySupport.IsEnergy(kind)) && expiryTick >= 0 && SDService.Tick < expiryTick;
         public SentryArtExtension Art => def.GetModExtension<SentryArtExtension>();
         public float ShotHeight => Art?.shotHeight ?? 1.2f;
         public int Capacity => initialCapacity > 0 ? initialCapacity : SentrySupport.Capacity(kind);
@@ -152,13 +152,14 @@ namespace SuperDestroyer
             Scribe_Deep.Look(ref idleScan, "sdSentryIdleScan");
             if (SentrySupport.IsMortar(kind)) ExposeMortar();
             if (SentrySupport.IsStream(kind)) ExposeStream();
+            if (kind == StratagemKind.SentryLaser) ExposeLaser();
             Scribe_Values.Look(ref rocketMagazineRemaining, "sdRocketMagazineRemaining", -1);
             Scribe_Values.Look(ref rocketReloadStartTick, "sdRocketReloadStartTick", -1);
             Scribe_Values.Look(ref rocketReloadEndTick, "sdRocketReloadEndTick", -1);
             // Older saves have no capacity field. Their delivered supply is the
             // remaining reserve plus rounds already emitted, never today's new
             // default and never a reason to add ammunition on loading.
-            if (Scribe.mode == LoadSaveMode.PostLoadInit && initialCapacity <= 0)
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && initialCapacity <= 0 && !SentrySupport.IsEnergy(kind))
                 initialCapacity = Math.Max(0, ammo + emittedShots);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) InitializeRocketMagazine();
         }
@@ -192,8 +193,12 @@ namespace SuperDestroyer
                 state = SentryState.Operational;
                 SentrySupport.CompleteDeployment(this);
             }
-            if (state == SentryState.Operational && (ammo <= 0 || now >= expiryTick))
-                BeginRetraction(ammo <= 0 ? "ammunition_depleted" : "lifetime_expired");
+            if (state == SentryState.Operational)
+            {
+                if (kind == StratagemKind.SentryLaser && UpdateLaserHeat(now)) return;
+                bool spent = !SentrySupport.IsEnergy(kind) && ammo <= 0;
+                if (spent || now >= expiryTick) BeginRetraction(spent ? "ammunition_depleted" : "lifetime_expired");
+            }
             UpdateRocketReload(now);
             if (state == SentryState.Retracting)
             {
@@ -429,6 +434,7 @@ namespace SuperDestroyer
                     + " · Spare magazines: " + RocketSpareMagazines
                     + (RocketReloading ? "\nReloading: " + SDService.Seconds(rocketReloadEndTick - SDService.Tick) : "")
                     + "\nTotal rockets: " + ammo + " / " + Capacity
+                : kind == StratagemKind.SentryLaser ? LaserStatus
                 : kind == StratagemKind.SentryFlame ? "\nFuel: " + ammo + " / " + Capacity
                 : "\nSealed ammunition: " + ammo + " / " + Capacity;
             return status + ammunition

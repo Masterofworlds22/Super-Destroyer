@@ -12,6 +12,8 @@ namespace SuperDestroyer
         int trackingNext, primedTicks, streamSeries, streamShots;
         const int StreamPoll = 12;
         public int IgnitionTicks => primedTicks;
+        int StreamRange => kind == StratagemKind.SentryLaser ? LaserReach : SDFlameJet.Reach;
+        int Warmup => kind == StratagemKind.SentryLaser ? 12 : 60;
 
         void ExposeStream()
         {
@@ -25,7 +27,7 @@ namespace SuperDestroyer
         bool StreamReach(Thing target)
         {
             int d = Position.DistanceToSquared(target.Position);
-            if (d <= 0 || d > SDFlameJet.Reach * SDFlameJet.Reach || target is Pawn flyer && flyer.Flying) return false;
+            if (d <= 0 || d > StreamRange * StreamRange || kind == StratagemKind.SentryFlame && target is Pawn flyer && flyer.Flying) return false;
             // Native acquisition permits leaning out. A fixed nozzle cannot lean.
             return GenSight.LineOfSight(Position, target.Position, Map, true)
                 && SentrySmokeVisibility.CanTrack(this, target);
@@ -41,8 +43,10 @@ namespace SuperDestroyer
                 Thing t = contact.Thing;
                 if (t == null || !t.Spawned || t.Map != Map) continue;
                 int d = Position.DistanceToSquared(t.Position);
-                if (d > SDFlameJet.Reach * SDFlameJet.Reach || d > closest ||
-                    d == closest && best != null && best.thingIDNumber <= t.thingIDNumber || !Eligible(t)) continue;
+                if (d > StreamRange * StreamRange || d > closest) continue;
+                if (kind == StratagemKind.SentryLaser && (!(t is Pawn pawn) || pawn.BodySize >= 2.5f))
+                    d += LaserReach * LaserReach + 1;
+                if (d > closest || d == closest && best != null && best.thingIDNumber <= t.thingIDNumber || !Eligible(t)) continue;
                 best = t;
                 closest = d;
             }
@@ -72,7 +76,7 @@ namespace SuperDestroyer
                 if (tracking == null) { SetControlledBearing(SentryIdleScan.NextAim(idleScan, bearing)); return; }
             }
             // Bound distant scans and sightline checks while winding up. Always
-            // recheck immediately before spending fuel, including after a load.
+            // recheck immediately before emitting, including after a load.
             if (now >= trackingNext && !Eligible(tracking))
             {
                 StopStream();
@@ -94,41 +98,51 @@ namespace SuperDestroyer
                 if (now - lastEmissionTick > 30) primedTicks = streamShots = 0;
                 return;
             }
-            if (primedTicks < 60)
+            if (primedTicks < Warmup)
             {
                 ++primedTicks;
-                if (now >= trackingNext) trackingNext = now + Mathf.Min(6, 61 - primedTicks);
+                if (now >= trackingNext) trackingNext = now + Mathf.Min(6, Warmup + 1 - primedTicks);
             }
             else if (now >= trackingNext)
             {
                 Vector3 source = SentryPresentation.MuzzleFor(this, 0);
                 var target = tracking;
-                SDFlameJet jet = null;
+                var aimCell = target.Position;
+                Thing packet = null;
                 try
                 {
-                    jet = (SDFlameJet)ThingMaker.MakeThing(AttackVerb.verbProps.defaultProjectile);
-                    GenSpawn.Spawn(jet, source.ToIntVec3(), Map);
-                    jet.Spray(this, source, target);
+                    packet = ThingMaker.MakeThing(AttackVerb.verbProps.defaultProjectile);
+                    GenSpawn.Spawn(packet, source.ToIntVec3(), Map);
+                    if (kind == StratagemKind.SentryLaser)
+                    {
+                        laserContact = ((SDLaserRay)packet).Trace(this, source, target);
+                        laserHeat += LaserPulseHeat;
+                    }
+                    else
+                    {
+                        ((SDFlameJet)packet).Spray(this, source, target);
+                        ammo--;
+                    }
                 }
                 catch
                 {
-                    if (jet?.Destroyed == false) jet.Destroy();
+                    if (packet?.Destroyed == false) packet.Destroy();
                     StopStream();
                     throw;
                 }
                 if (streamShots == 0) streamSeries++;
                 streamShots++;
-                ammo--;
                 emittedShots++;
                 lastEmissionTick = now;
                 lastEmissionSource = source;
                 trackingNext = now + SentrySupport.CycleTicks(kind);
                 SentrySupport.ObserveEmission(this, new SentryEmission {
-                    tick = now, sentryId = thingIDNumber, callId = callId, kind = kind, projectileId = jet.thingIDNumber,
+                    tick = now, sentryId = thingIDNumber, callId = callId, kind = kind, projectileId = packet.thingIDNumber,
                     targetId = target.thingIDNumber, engagementTargetId = target.thingIDNumber, ammoRemaining = ammo,
-                    source = source, shotHeight = ShotHeight, aimCell = target.Position, headAngle = AimAngle,
+                    source = source, shotHeight = ShotHeight, aimCell = aimCell, headAngle = AimAngle,
                     shotRotation = desired, volleySerial = streamSeries, volleyShot = streamShots
                 });
+                if (!Spawned || kind == StratagemKind.SentryLaser && UpdateLaserHeat(now)) return;
             }
             // Reacquisition can begin just a few ticks after a kill. A recent
             // packet from the previous burst must not restart the loop.
@@ -138,7 +152,7 @@ namespace SuperDestroyer
                 return;
             }
             if (firingSustain == null || firingSustain.Ended)
-                firingSustain = SoundDef.Named("Flamethrower_Firing").TrySpawnSustainer(
+                firingSustain = SoundDef.Named(kind == StratagemKind.SentryLaser ? "SD_SentryLaserLoop" : "Flamethrower_Firing").TrySpawnSustainer(
                     SoundInfo.InMap(new TargetInfo(Position, Map), MaintenanceType.PerTick));
             firingSustain?.Maintain();
         }

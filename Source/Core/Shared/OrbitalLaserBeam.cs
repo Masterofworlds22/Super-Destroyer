@@ -139,6 +139,56 @@ namespace SuperDestroyer
             return ((h>>22)^h)/(float)uint.MaxValue;
         }
 
+        internal static void SentryBeam(Building_SDSentry gun, Vector3 contact, float heat, int age, bool firing)
+        {
+            if (column == null) Initialize();
+            Vector3 lip = SentryPresentation.MuzzleFor(gun, 0).WithY(Effects.SignalDrawAltitude);
+            contact.y = lip.y;
+            Vector3 direction = Vector3.forward.RotatedBy(gun.AimAngle);
+            var rot = Quaternion.AngleAxis(gun.AimAngle, Vector3.up);
+            int tick = SDService.Tick;
+            float beat = .5f + .5f * Mathf.Sin(.23f * tick);
+            try
+            {
+                if (heat > .08f)
+                {
+                    // The two exposed radiator banks brighten toward overload.
+                    float energy = heat * heat * (heat < .8f ? .86f : 1.2f + 1.75f * beat);
+                    Vector3 panel = lip - direction * .88f;
+                    Vector3 side = new Vector3(direction.z, 0, -direction.x) * .306f;
+                    Color hot = new Color(energy, .13f * energy, .015f * energy);
+                    Plane(bloom, panel + side, rot, .34f, .86f, hot);
+                    Plane(bloom, panel - side, rot, .34f, .86f, hot);
+                    if (heat >= .8f) Pool(panel, 2.1f, 1.9f, .16f + .36f * beat, .065f, .007f);
+                }
+                if (!firing) return;
+                // An emitted pulse keeps its actual start while the head traverses.
+                lip = gun.lastEmissionSource.WithY(Effects.SignalDrawAltitude);
+                Vector3 span = contact - lip;
+                float length = span.MagnitudeHorizontal();
+                if (length > .025f)
+                {
+                    Quaternion aim = Quaternion.AngleAxis(span.AngleFlat(), Vector3.up);
+                    Vector3 mid = (lip + contact) * .5f;
+                    float width = 1f + .15f * beat;
+                    Plane(glow, mid, aim, .78f * width, length, new Color(.86f, .81f, .46f, 1f));
+                    Plane(column, mid, aim, .174f * width, length, Color.white);
+                }
+                Pool(lip, .6f, .6f, 1.53f, .78f, .11f);
+                Pool(contact, 1.51f, 1.36f, .96f + .35f * beat, .59f, .025f);
+                Pool(contact, .45f, .42f, 2.4f, .96f, .62f);
+                for (int i = 0; i < 4; ++i)
+                {
+                    int elapsed = age + i * 6;
+                    int key = (tick - elapsed) * 71 + gun.thingIDNumber;
+                    float t = elapsed / 24f;
+                    var pos = contact + new Vector3((Noise(key) - .5f) * t * 1.83f, 0, t * (Noise(key + 1) * 2.1f - t));
+                    Pool(pos, .145f, .21f, 2f * (1f - t), .69f, .08f);
+                }
+            }
+            finally { blooms.Flush(); }
+        }
+
         static void Column(Vector3 hit, Vector3 source, Vector3 delta, float length, int age,
             float power, float flash, float beat)
         {

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <Patch>
   <Operation Class="PatchOperationAdd">
-    <xpath>Defs/ThingDef[defName='SD_SentryGatling' or defName='SD_SentryMachineGun' or defName='SD_SentryFlame' or defName='SD_SentryMortarGas' or defName='SD_SentryMortarEMS' or defName='SD_SentryMortar']/modExtensions</xpath>
+    <xpath>Defs/ThingDef[defName='SD_SentryGatling' or defName='SD_SentryMachineGun' or defName='SD_SentryLaser' or defName='SD_SentryFlame' or defName='SD_SentryMortarGas' or defName='SD_SentryMortarEMS' or defName='SD_SentryMortar']/modExtensions</xpath>
     <value>
       <li Class="SuperDestroyer.SentryArtExtension">
         <rootPath>Things/Sentries/Gatling</rootPath>

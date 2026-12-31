@@ -247,11 +247,18 @@ namespace SuperDestroyer
             }
         }
 
+        ThingDef laserSentry;
         public override void MapComponentDraw()
         {
-            if (disposed || patches.Count == 0 || map != Find.CurrentMap) return;
+            if (disposed || map != Find.CurrentMap || Find.CameraDriver == null) return;
             CellRect view = Find.CameraDriver.CurrentViewRect;
             int now = SDService.Tick;
+            // Draw the whole segment even when the gun is outside the camera.
+            laserSentry ??= ThingDef.Named("SD_SentryLaser");
+            CellRect beamView = view.ExpandedBy(3);
+            foreach (var turret in map.listerThings.ThingsOfDef(laserSentry))
+                if (turret is Building_SDSentry gun) gun.PaintLaser(now, beamView);
+            if (patches.Count == 0) return;
             foreach (Patch patch in patches.Values)
                 if (patch.x0 <= view.maxX && patch.x0+Cells > view.minX &&
                     patch.z0 <= view.maxZ && patch.z0+Cells > view.minZ)

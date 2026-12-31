@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SentryLaser</defName>
+    <label>A/LAS-98 Laser Sentry</label>
+    <kind>SentryLaser</kind>
+    <inclusionCost>700</inclusionCost>
+    <category>Sentries</category>
+    <role>Cuts through armor with a sustained beam. Explodes if the heat sink fills. Leave it room to cool.</role>
+    <catalogueDetails>50 cells · 20 seconds to overheat · 4.5-cell blast</catalogueDetails>
+    <code>DURDUR</code>
+    <iconPath>UI/SentryLaser</iconPath>
+    <cooldownTicks>7200</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>
