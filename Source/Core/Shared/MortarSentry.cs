@@ -61,7 +61,7 @@ namespace SuperDestroyer
             return best == null ? LocalTargetInfo.Invalid : new LocalTargetInfo(best);
         }
 
-        void MortarBearing(float yaw)
+        void SetControlledBearing(float yaw)
         {
 #if SD_CE
             NonSnapTurretRot = Mathf.Repeat(yaw, 360f);
@@ -72,7 +72,7 @@ namespace SuperDestroyer
 
         void MortarTick(int now, float bearing)
         {
-            MortarBearing(bearing);
+            SetControlledBearing(bearing);
             if (SentryStunned) return;
             if (Position.Roofed(Map))
             {
@@ -93,7 +93,7 @@ namespace SuperDestroyer
                 if (now < mortarNext)
                 {
                     if (retrying || mortarSalvo == 0 || now - lastEmissionTick > 75 && mortarNext - now > 120)
-                        MortarBearing(SentryIdleScan.NextAim(idleScan, bearing));
+                        SetControlledBearing(SentryIdleScan.NextAim(idleScan, bearing));
                     return;
                 }
                 if (mortarTracking == null)
@@ -116,7 +116,7 @@ namespace SuperDestroyer
                 currentTargetInt = mortarTracking;
                 float wanted = (mortarTracking.Position - Position).ToVector3().AngleFlat();
                 float aim = Mathf.MoveTowardsAngle(bearing, wanted, SentrySupport.TurnSpeed(kind));
-                MortarBearing(aim);
+                SetControlledBearing(aim);
                 if (Mathf.Abs(Mathf.DeltaAngle(aim, wanted)) > 2f) { mortarSettled = 0; return; }
                 if (++mortarSettled < MortarSettle) return;
                 // Commit to ground once. Later rounds do not home or swing to a

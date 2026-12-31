@@ -70,4 +70,16 @@
       </topDown>
     </value>
   </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName='SD_SentryFlame']/modExtensions/li[@Class='SuperDestroyer.SentryArtExtension']</xpath>
+    <value>
+      <topDownPath>Things/Sentries/TopDown/Flame</topDownPath>
+      <topDownDrawSize>1.93</topDownDrawSize>
+      <topDown>
+        <heading>0</heading><pivot>(0.5,0.58984375)</pivot>
+        <muzzles><li>(0.5,0.166015625)</li></muzzles>
+        <headOffset>(0,-0.07245)</headOffset>
+      </topDown>
+    </value>
+  </Operation>
 </Patch>

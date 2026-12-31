@@ -27,7 +27,7 @@ namespace SuperDestroyer
         protected override int ShotsPerBurst => Sentry?.kind == StratagemKind.SentryRocket ? 1
             : Sentry?.kind == StratagemKind.SentryMachineGun ? verbProps.burstShotCount
             : Sentry?.kind == StratagemKind.SentryAutocannon ? 3 : Math.Max(1, Sentry?.AmmoRemaining ?? 1);
-        public override bool Available() => Sentry?.IsOperational == true && !Sentry.SentryStunned && !SentrySupport.IsMortar(Sentry.kind) && base.Available();
+        public override bool Available() => Sentry?.IsOperational == true && !Sentry.SentryStunned && !SentrySupport.OwnsFireControl(Sentry.kind) && base.Available();
         public override void ExposeData()
         {
             base.ExposeData();

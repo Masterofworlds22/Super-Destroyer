@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="SD_SentryBase">
+    <defName>SD_SentryFlame</defName><label>A/FLAM-40 Flame Sentry</label>
+    <description>A short-range incendiary sentry. It takes one second to ignite. The sealed tank holds up to 90 seconds of fuel. Keep allies out of the stream.</description>
+    <graphicData><texPath>Things/Sentries/Gatling/Base</texPath></graphicData>
+    <building><turretGunDef>SD_SentryFlameWeapon</turretGunDef></building>
+    <modExtensions><li Class="CombatExtended.NonSnapTurretExtension"><speed>3</speed></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="SD_SentryGunBase">
+    <defName>SD_SentryFlameWeapon</defName><label>sealed sentry flamethrower</label>
+    <graphicData><texPath>Things/Sentries/TopDown/Flame</texPath></graphicData>
+    <statBases><ShotSpread>0.09</ShotSpread><SwayFactor>0.4</SwayFactor></statBases>
+    <verbs><li Class="CombatExtended.VerbPropertiesCE">
+      <verbClass>SuperDestroyer.Verb_SDSentry</verbClass><defaultProjectile>SD_FlameJet</defaultProjectile>
+      <warmupTime>1</warmupTime><range>14</range><minRange>0</minRange>
+      <ticksBetweenBurstShots>6</ticksBetweenBurstShots><burstShotCount>1</burstShotCount>
+      <muzzleFlashScale>0</muzzleFlashScale>
+    </li></verbs>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_FlameJet</defName><label>flame jet</label>
+    <thingClass>SuperDestroyer.SDFlameJet</thingClass>
+    <drawOffscreen>true</drawOffscreen>
+    <graphicData><texPath>Things/Projectile/Bullet_Big</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <mass>90</mass><diameter>28</diameter>
+      <trajectoryWorker>CombatExtended.LerpedTrajectoryWorker</trajectoryWorker>
+      <armorPenetrationSharp>0</armorPenetrationSharp><armorPenetrationBlunt>0</armorPenetrationBlunt>
+      <castShadow>false</castShadow>
+      <damageDef>SD_SentryHeat</damageDef><damageAmountBase>12</damageAmountBase>
+      <armorPenetrationBase>0.5</armorPenetrationBase><speed>27</speed><flyOverhead>false</flyOverhead>
+    </projectile>
+  </ThingDef>
+</Defs>

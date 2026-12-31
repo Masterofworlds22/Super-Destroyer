@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <DamageDef ParentName="Flame">
+    <defName>SD_SentryHeat</defName><label>flame jet</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <defaultDamage>12</defaultDamage><defaultArmorPenetration>0.5</defaultArmorPenetration>
+    <armorCategory>Heat</armorCategory><isRanged>false</isRanged>
+  </DamageDef>
+</Defs>

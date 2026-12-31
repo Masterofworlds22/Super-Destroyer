@@ -146,6 +146,7 @@ namespace SuperDestroyer
             if (kind == StratagemKind.SentryMortar) return "Mortar sentry";
             if (kind == StratagemKind.SentryMortarEMS) return "EMS mortar";
             if (kind == StratagemKind.SentryMortarGas) return "Gas mortar";
+            if (kind == StratagemKind.SentryFlame) return "Flame sentry";
             if (kind == StratagemKind.OrbitalSmoke) return "Orbital smoke";
             if (kind == StratagemKind.RocketPods) return "110mm pods";
             if (kind == StratagemKind.ClusterBomb) return "Cluster bomb";
@@ -461,6 +462,8 @@ namespace SuperDestroyer
                 return;
             }
             if (kind != StratagemKind.RocketPods) GenDraw.DrawFieldEdges(Footprint(pawn.Map, kind, target, Heading(pawn, target)), kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsDefensePod(kind) || EquipmentCatalogue.IsEquipment(kind) ? Color.cyan : Color.red);
+            if (kind == StratagemKind.SentryFlame)
+                GenDraw.DrawRadiusRing(target, SDFlameJet.Reach, new Color(.97f, .49f, .16f));
             if (SentrySupport.IsMortar(kind))
             {
                 GenDraw.DrawRadiusRing(target, Building_SDSentry.MortarDeadZone, new Color(1f, .57f, .13f));

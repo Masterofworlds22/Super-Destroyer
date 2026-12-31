@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SentryFlame</defName>
+    <label>A/FLAM-40 Flame Sentry</label>
+    <kind>SentryFlame</kind>
+    <inclusionCost>550</inclusionCost>
+    <category>Sentries</category>
+    <role>Sprays burning fuel at nearby enemies. Keep clear of the stream and the fires it leaves behind.</role>
+    <catalogueDetails>14-cell reach · 90 seconds of fuel · 120 seconds on station</catalogueDetails>
+    <code>DURDUU</code>
+    <iconPath>UI/SentryFlame</iconPath>
+    <cooldownTicks>5400</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

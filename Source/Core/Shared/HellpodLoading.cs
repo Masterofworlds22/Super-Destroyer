@@ -48,7 +48,7 @@ namespace SuperDestroyer
                 for (int n = 0; n < 3; n++) GroundMeshFor(art, n, 0);
                 HellpodAperture.StowedDepth(art);
             }
-            foreach (var kind in new[] { StratagemKind.SentryMachineGun, StratagemKind.SentryGatling, StratagemKind.SentryAutocannon, StratagemKind.SentryRocket, StratagemKind.SentryMortar, StratagemKind.SentryMortarEMS, StratagemKind.SentryMortarGas })
+            foreach (var kind in new[] { StratagemKind.SentryMachineGun, StratagemKind.SentryGatling, StratagemKind.SentryAutocannon, StratagemKind.SentryRocket, StratagemKind.SentryMortar, StratagemKind.SentryMortarEMS, StratagemKind.SentryMortarGas, StratagemKind.SentryFlame })
             {
                 var turret = DefDatabase<ThingDef>.GetNamedSilentFail(SentrySupport.DefName(kind))?.GetModExtension<SentryArtExtension>();
                 if (turret == null) continue;
