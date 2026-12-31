@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SentryMortarEMS</defName>
+    <label>A/M-23 EMS Mortar Sentry</label>
+    <kind>SentryMortarEMS</kind>
+    <inclusionCost>500</inclusionCost>
+    <category>Sentries</category>
+    <role>Fires stun shells over cover. The field can stop enemies and allies alike.</role>
+    <catalogueDetails>36 shells · 3 s cycle · 5-cell radius · 8 s field · 15–50 cells over cover, up to 70 with direct sight</catalogueDetails>
+    <code>DURDR</code>
+    <iconPath>UI/SentryMortarEMS</iconPath>
+    <cooldownTicks>5400</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

@@ -22,11 +22,20 @@ namespace SuperDestroyer
         Vector3 path;
         float elevation;
         bool spent;
+        Pawn fieldOwner;
+        int fieldCallId;
+        bool FieldShell => def.defName == "SD_MortarEMS";
 
         public void Lob(Building_SDSentry gun, Vector3 lip, IntVec3 cell)
         {
             mark = cell;
             gunId = gun.thingIDNumber;
+            if (FieldShell)
+            {
+                // The gun can retract and its deployment call can be pruned before landing.
+                fieldOwner = gun.owner;
+                fieldCallId = gun.callId;
+            }
             fired = SDService.Tick;
             path = (cell.ToVector3Shifted() - lip).Yto0();
             float distance = path.magnitude;
@@ -62,6 +71,11 @@ namespace SuperDestroyer
             Scribe_Values.Look(ref path, "sdMortarPath");
             Scribe_Values.Look(ref elevation, "sdMortarElevation");
             Scribe_Values.Look(ref spent, "sdMortarSpent");
+            if (FieldShell)
+            {
+                Scribe_References.Look(ref fieldOwner, "sdMortarOwner");
+                Scribe_Values.Look(ref fieldCallId, "sdMortarCall");
+            }
 #if SD_CE
             // CE normally omits trajectory-derived defaults but may not yet
             // have restored both gravity components while loading those fields.
@@ -69,6 +83,19 @@ namespace SuperDestroyer
             Scribe_Values.Look(ref GravityPerWidth, "sdMortarWidth", GravityPerWidth, true);
             Scribe_Values.Look(ref GravityPerHeight, "sdMortarHeight", GravityPerHeight, true);
 #endif
+        }
+
+        // A field round never enters the blast or roof-collapse paths. Only
+        // a real arrival after native interception tests can release its payload.
+        void ReleaseField(IntVec3 cell)
+        {
+            if (spent || Destroyed || Map == null) return;
+            spent = true;
+            try
+            {
+                Map.GetComponent<MapComponent_SDFields>().Emit(cell, fieldOwner, fieldCallId, 5f, 480);
+            }
+            finally { if (!Destroyed) Destroy(); }
         }
 
         public float Fraction => Mathf.Clamp01(1f - ticksToImpact / (float)Mathf.Max(1, duration));
@@ -81,8 +108,19 @@ namespace SuperDestroyer
             finally { intercepted = false; }
         }
 
+        protected override bool CheckForCollisionBetween()
+        {
+            if (!FieldShell) return base.CheckForCollisionBetween();
+            if (base.CheckForCollisionBetween() || Destroyed || Map == null) return true;
+            if (!ShouldCollideWithSomething) return false;
+            if (CombatExtended.Compatibility.BlockerRegistry.ImpactSomethingCallback(this, launcher)) return true;
+            ReleaseField(ExactPosition.ToIntVec3());
+            return true;
+        }
+
         public override void Impact(Thing hitThing)
         {
+            if (FieldShell) { if (!Destroyed) Destroy(); return; }
             if (spent || Destroyed || Map == null) return;
             spent = true;
             var c = ExactPosition.ToIntVec3();
@@ -100,8 +138,15 @@ namespace SuperDestroyer
         protected override int MaxTickIntervalRate => 1;
         public override Vector3 ExactPosition => Vector3.Lerp(origin, destination, Fraction).WithY(def.Altitude);
 
+        protected override void ImpactSomething()
+        {
+            if (FieldShell) ReleaseField(Position);
+            else base.ImpactSomething();
+        }
+
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
+            if (FieldShell) { if (!Destroyed) Destroy(); return; }
             if (spent || Destroyed || Map == null) return;
             spent = true;
             if (blockedByShield || !Position.InBounds(Map) || Position.GetRoof(Map)?.isThickRoof == true)
@@ -115,13 +160,13 @@ namespace SuperDestroyer
 #endif
         {
             if (Map != Find.CurrentMap || !Spawned) return;
-            SentryPresentation.DrawMortarShell(ExactPosition, path, Fraction, Map);
+            SentryPresentation.DrawMortarShell(ExactPosition, path, Fraction, Map, FieldShell);
         }
     }
 
     public static partial class SentryPresentation
     {
-        internal static void DrawMortarShell(Vector3 pos, Vector3 path, float t, Map map)
+        internal static void DrawMortarShell(Vector3 pos, Vector3 path, float t, Map map, bool fieldShell)
         {
             float lift = Mathf.Lerp(8f, 17f, Mathf.Clamp01(path.magnitude / 100f));
             float height = 4f * t * (1f - t);
@@ -134,6 +179,7 @@ namespace SuperDestroyer
             Plane(MaterialFor("Things/Sentries/TopDown/MortarRound", 2999), shadow, angle,
                 new Vector3(.32f, 1, .68f), new Color(0, 0, 0, .43f - .32f * height));
             var tint = Color.Lerp(SDMapLighting.AmbientTintFor(map), Color.white, .37f);
+            if (fieldShell) tint *= new Color(.6f, .9f, 1f);
             Plane(MaterialFor("Things/Sentries/TopDown/MortarRound", 3011), shown, angle,
                 new Vector3(.27f * scale, 1, .62f * scale), tint);
         }

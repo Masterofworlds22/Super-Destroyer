@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_MortarEMS</defName><label>electromagnetic mortar shell</label>
+    <thingClass>SuperDestroyer.SDMortarShell</thingClass>
+    <drawOffscreen>true</drawOffscreen>
+    <graphicData><texPath>Things/Sentries/TopDown/MortarRound</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(0.27,0.62)</drawSize></graphicData>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <trajectoryWorker>CombatExtended.LerpedTrajectoryWorker</trajectoryWorker>
+      <mass>4200</mass><diameter>81</diameter><gravityFactor>9</gravityFactor>
+      <armorPenetrationBlunt>0</armorPenetrationBlunt><armorPenetrationSharp>0</armorPenetrationSharp>
+      <damageDef>Bullet</damageDef><damageAmountBase>0</damageAmountBase>
+      <suppressionFactor>0</suppressionFactor><airborneSuppressionFactor>0</airborneSuppressionFactor><dangerFactor>0</dangerFactor>
+      <speed>20</speed><flyOverhead>true</flyOverhead>
+      <explosionRadius>0</explosionRadius>
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+    </projectile>
+  </ThingDef>
+</Defs>

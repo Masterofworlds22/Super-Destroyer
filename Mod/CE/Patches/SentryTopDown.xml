@@ -91,4 +91,16 @@
       </topDown>
     </value>
   </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName='SD_SentryMortarEMS']/modExtensions/li[@Class='SuperDestroyer.SentryArtExtension']</xpath>
+    <value>
+      <topDownPath>Things/Sentries/TopDown/MortarEMS</topDownPath>
+      <topDownDrawSize>1.91</topDownDrawSize>
+      <topDown>
+        <heading>0</heading><pivot>(0.5,0.5859375)</pivot>
+        <muzzles><li>(0.5,0.162109375)</li></muzzles>
+        <headOffset>(0,-0.07245)</headOffset>
+      </topDown>
+    </value>
+  </Operation>
 </Patch>

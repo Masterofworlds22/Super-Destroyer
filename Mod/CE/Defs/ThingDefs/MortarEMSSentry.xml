@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="SD_SentryBase">
+    <defName>SD_SentryMortarEMS</defName><label>A/M-23 EMS Mortar Sentry</label>
+    <description>Fires electromagnetic shells over cover. Their nonlethal fields can stun friendly and hostile pawns, including mechs. Operates under open sky.</description>
+    <graphicData><texPath>Things/Sentries/Gatling/Base</texPath></graphicData>
+    <building><turretGunDef>SD_SentryMortarEMSWeapon</turretGunDef></building>
+    <modExtensions><li Class="CombatExtended.NonSnapTurretExtension"><speed>2</speed></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="SD_SentryGunBase">
+    <defName>SD_SentryMortarEMSWeapon</defName><label>sealed EMS mortar</label>
+    <graphicData><texPath>Things/Sentries/TopDown/MortarEMS</texPath></graphicData>
+    <statBases><ShotSpread>0.09</ShotSpread><SwayFactor>0.4</SwayFactor></statBases>
+    <verbs><li Class="CombatExtended.VerbPropertiesCE">
+      <verbClass>SuperDestroyer.Verb_SDSentry</verbClass><defaultProjectile>SD_MortarEMS</defaultProjectile>
+      <warmupTime>0.55</warmupTime><range>70</range><minRange>15</minRange>
+      <ticksBetweenBurstShots>60</ticksBetweenBurstShots><burstShotCount>1</burstShotCount>
+      <muzzleFlashScale>0</muzzleFlashScale><requireLineOfSight>false</requireLineOfSight>
+    </li></verbs>
+  </ThingDef>
+</Defs>

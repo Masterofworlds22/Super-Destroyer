@@ -26,11 +26,14 @@ namespace SuperDestroyer
             Scribe_References.Look(ref mortarTracking, "sdMortarTracking");
         }
 
+        int MortarRounds => kind == StratagemKind.SentryMortar ? 4 : 1;
+
         bool MortarReach(Thing t)
         {
             int d = Position.DistanceToSquared(t.Position);
             if (d < MortarDeadZone * MortarDeadZone || d > MortarMaximum * MortarMaximum ||
                 t.Position.GetRoof(Map)?.isThickRoof == true || t is Pawn flyer && flyer.Flying) return false;
+            if (kind == StratagemKind.SentryMortarEMS && (!(t is Pawn) || !OrbitalFields.Open(Map, t.Position))) return false;
             return d <= MortarBlindRange * MortarBlindRange || SentrySmokeVisibility.CanTrack(this, t);
         }
 
@@ -116,7 +119,7 @@ namespace SuperDestroyer
                 mortarId = mortarTracking.thingIDNumber;
                 mortarTracking = null;
                 mortarSettled = 0;
-                mortarLeft = 4;
+                mortarLeft = MortarRounds;
                 mortarSalvo++;
             }
             currentTargetInt = mortarAim;
@@ -127,7 +130,7 @@ namespace SuperDestroyer
                 mortarNext = now + SentrySupport.CycleTicks(kind);
                 return;
             }
-            int round = 4 - mortarLeft;
+            int round = MortarRounds - mortarLeft;
             var source = SentryPresentation.MuzzleFor(this, 0);
             var point = MortarScatter(round);
             SDMortarShell shell = null;
@@ -152,7 +155,7 @@ namespace SuperDestroyer
             // Credit the setup for the next volley against the reload, but
             // don't let a stun shorten the spacing between individual rounds.
             mortarNext = now + (mortarLeft > 0 ? MortarSpacing :
-                SentrySupport.CycleTicks(kind) - 3 * MortarSpacing - (MortarSettle - 1));
+                SentrySupport.CycleTicks(kind) - (MortarRounds - 1) * MortarSpacing - (MortarSettle - 1));
             SentrySupport.Cue("Mortar_LaunchA", Map, source);
             SentrySupport.ObserveEmission(this, new SentryEmission {
                 tick = now, sentryId = thingIDNumber, callId = callId, kind = kind, projectileId = shell.thingIDNumber,
@@ -164,6 +167,8 @@ namespace SuperDestroyer
 
         IntVec3 MortarScatter(int round)
         {
+            // A single control shell has to find open ground, even by a wall.
+            if (MortarRounds == 1) return mortarAim;
             // Stable local dispersion. No random state consumed by the renderer
             // or by restoring a volley. The first shell is the ranging shot.
             uint h = unchecked((uint)(thingIDNumber * 15731 + mortarSalvo * 786433 + round * 31337));
