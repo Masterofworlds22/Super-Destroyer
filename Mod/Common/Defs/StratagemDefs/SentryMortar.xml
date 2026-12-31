@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_SentryMortar</defName>
+    <label>A/M-12 Mortar Sentry</label>
+    <kind>SentryMortar</kind>
+    <inclusionCost>650</inclusionCost>
+    <category>Sentries</category>
+    <role>Lobs four explosive shells at a time, including over cover. Keep friendlies away from the target.</role>
+    <catalogueDetails>96 shells. Minimum range 15 cells. Reaches 50 through cover and 70 in the open.</catalogueDetails>
+    <code>DURRD</code>
+    <iconPath>UI/SentryMortar</iconPath>
+    <cooldownTicks>7200</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

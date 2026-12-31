@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef>
+    <defName>SD_SentryMortar</defName><label>A/M-12 Mortar Sentry</label>
+    <description>An autonomous mortar with 96 high-explosive shells. It engages enemies at 15 to 70 cells, or up to 50 cells through cover. The four-shell volley keeps its original aim even if the enemy moves. Watch for friendly fire.</description>
+    <thingClass>SuperDestroyer.Building_SDSentry</thingClass><category>Building</category><tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType><altitudeLayer>Building</altitudeLayer><rotatable>false</rotatable><size>(1,1)</size>
+    <useHitPoints>true</useHitPoints><selectable>true</selectable><hasTooltip>true</hasTooltip><neverMultiSelect>true</neverMultiSelect>
+    <passability>PassThroughOnly</passability><pathCost>50</pathCost><fillPercent>0.85</fillPercent>
+    <stealable>false</stealable><tradeability>None</tradeability><smeltable>false</smeltable><terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <graphicData><texPath>Things/Sentries/Gatling/Base</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(3,3)</drawSize></graphicData>
+    <statBases><MaxHitPoints>350</MaxHitPoints><Flammability>0.2</Flammability><Mass>120</Mass><Beauty>-10</Beauty><ShootingAccuracyTurret>0.96</ShootingAccuracyTurret></statBases>
+    <building><ai_combatDangerous>true</ai_combatDangerous><canBeDamagedByAttacks>true</canBeDamagedByAttacks>
+      <claimable>false</claimable><repairable>false</repairable><deconstructible>false</deconstructible>
+      <turretBurstWarmupTime>0.03333333</turretBurstWarmupTime>
+      <turretBurstCooldownTime>0</turretBurstCooldownTime><turretTopDrawSize>3</turretTopDrawSize><turretGunDef>SD_SentryMortarWeapon</turretGunDef></building>
+    <comps><li Class="CompProperties_Stunnable"><affectedDamageDefs><li>EMP</li></affectedDamageDefs></li></comps>
+    <damageMultipliers><li><damageDef>Bullet</damageDef><multiplier>0.66</multiplier></li><li><damageDef>Bomb</damageDef><multiplier>0.66</multiplier></li></damageMultipliers>
+    <modExtensions />
+  </ThingDef>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>SD_SentryMortarWeapon</defName><label>sealed sentry mortar</label>
+    <graphicData><texPath>Things/Sentries/TopDown/Mortar</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <thingClass>ThingWithComps</thingClass><destroyOnDrop>true</destroyOnDrop><useHitPoints>false</useHitPoints>
+    <verbs><li>
+      <verbClass>SuperDestroyer.Verb_SDSentry</verbClass><defaultProjectile>SD_MortarHE</defaultProjectile>
+      <warmupTime>0.55</warmupTime><range>70</range><minRange>15</minRange>
+      <ticksBetweenBurstShots>60</ticksBetweenBurstShots><burstShotCount>4</burstShotCount>
+      <muzzleFlashScale>0</muzzleFlashScale><requireLineOfSight>false</requireLineOfSight><forcedMissRadius>4</forcedMissRadius>
+    </li></verbs>
+  </ThingDef>
+</Defs>

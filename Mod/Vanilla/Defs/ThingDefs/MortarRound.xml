@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseBullet">
+    <defName>SD_MortarHE</defName><label>sentry mortar shell</label>
+    <thingClass>SuperDestroyer.SDMortarShell</thingClass>
+    <drawOffscreen>true</drawOffscreen>
+    <graphicData><texPath>Things/Sentries/TopDown/MortarRound</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(0.27,0.62)</drawSize></graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef><damageAmountBase>260</damageAmountBase>
+      <speed>20</speed><flyOverhead>true</flyOverhead>
+      <explosionRadius>4.5</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
+      <soundExplode>MortarBomb_Explode</soundExplode><soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof><screenShakeFactor>0.65</screenShakeFactor>
+    </projectile>
+  </ThingDef>
+</Defs>

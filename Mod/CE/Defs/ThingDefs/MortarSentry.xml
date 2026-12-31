@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="SD_SentryBase">
+    <defName>SD_SentryMortar</defName><label>A/M-12 Mortar Sentry</label>
+    <description>An autonomous mortar with 96 high-explosive shells. It engages enemies at 15 to 70 cells, or up to 50 cells through cover. The four-shell volley keeps its original aim even if the enemy moves. Watch for friendly fire.</description>
+    <graphicData><texPath>Things/Sentries/Gatling/Base</texPath></graphicData>
+    <building><turretGunDef>SD_SentryMortarWeapon</turretGunDef></building>
+    <modExtensions><li Class="CombatExtended.NonSnapTurretExtension"><speed>2</speed></li></modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="SD_SentryGunBase">
+    <defName>SD_SentryMortarWeapon</defName><label>sealed sentry mortar</label>
+    <graphicData><texPath>Things/Sentries/TopDown/Mortar</texPath></graphicData>
+    <statBases><ShotSpread>0.09</ShotSpread><SwayFactor>0.4</SwayFactor></statBases>
+    <verbs><li Class="CombatExtended.VerbPropertiesCE">
+      <verbClass>SuperDestroyer.Verb_SDSentry</verbClass><defaultProjectile>SD_MortarHE</defaultProjectile>
+      <warmupTime>0.55</warmupTime><range>70</range><minRange>15</minRange>
+      <ticksBetweenBurstShots>60</ticksBetweenBurstShots><burstShotCount>4</burstShotCount>
+      <muzzleFlashScale>0</muzzleFlashScale><requireLineOfSight>false</requireLineOfSight>
+    </li></verbs>
+  </ThingDef>
+</Defs>

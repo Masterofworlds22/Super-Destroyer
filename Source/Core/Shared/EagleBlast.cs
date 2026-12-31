@@ -86,6 +86,9 @@ namespace SuperDestroyer
                     shell.def.defName == OrbitalBarrageProfiles.NapalmShell ? StratagemKind.OrbitalNapalm :
                     OrbitalBarrageProfiles.IsHeavyShell(shell.def) ? StratagemKind.Barrage380 : StratagemKind.Barrage120) { }
 
+            public AirstrikeImpact(SDMortarShell shell,ThingDef explosionDef)
+                : this(shell.Map, shell, explosionDef, shell.Heading, StratagemKind.SentryMortar) { }
+
             public AirstrikeImpact(SDAirburstShell shell,ThingDef explosionDef)
                 : this(shell.Map,shell,explosionDef,Heading(shell.Visual),StratagemKind.Airburst) { }
 
@@ -165,7 +168,7 @@ namespace SuperDestroyer
                         if (MapComponent_SDRocketEffects.Impact(map,e.Position,projectile,direction,elevated))
                             e.doVisualEffects = false;
                     }
-                    else if (effect==StratagemKind.SentryAutocannon || effect==StratagemKind.Airburst)
+                    else if (effect==StratagemKind.SentryAutocannon || effect==StratagemKind.SentryMortar || effect==StratagemKind.Airburst)
                     {
                         // Keep the native start, audio and damage. Suppress the later
                         // square cell flecks only when we supplied this blast's plume.

@@ -1,16 +1,16 @@
 {
   "files": {
-    "About/About.xml": "bf097ee08fc6ac199ca53271c2ad47555ee013b773204b0689eafd47e8df4ada",
+    "About/About.xml": "29a1689c4e5f4c44bc83f451b23800acd66916bff1e2ca3fcce3fc5a5d3b5a1d",
     "About/ModIcon.png": "cc2d8b9d1008f61abebd08a16c9dc4cacaee9403dbc1caf1109797376ba8541b",
     "About/Preview.png": "4c9dbf62562dc1b195597b98ed497166093560e2d651d35cf4bd50ee28cd1e84",
-    "CE/Assemblies/PelicanConcept.dll": "6daf383263efb3ce651fa404d49e7c083dbf369df4d4ac04cb880524999c9e5b",
-    "CE/Assemblies/PelicanConcept.pdb": "2db90783d9cf0348bf2f3fe2836e2491ea1ec27bcf73d93e99564288531b5515",
-    "CE/Assemblies/SuperDestroyer.dll": "35c37a59420e7d9803f0beb7aafd19e31b089804e773957aff36f50ed584af9f",
-    "CE/Assemblies/SuperDestroyer.pdb": "374814036b4ba09963059b602d9d3331505888bfb9f813d2cd3035f23e8fe4f1",
-    "Vanilla/Assemblies/PelicanConcept.dll": "dd80dfbdcbbfe4d2722f2b079cae1fdd48068e92fe62074236de2fd0940ef204",
-    "Vanilla/Assemblies/PelicanConcept.pdb": "9a0cd28feb963b3ab229e563e53ee97958c869581c298ea4141c421bf0934bb0",
-    "Vanilla/Assemblies/SuperDestroyer.dll": "510463dcf960ca10eca161dccbd6466e2e51f2d8009630074d186efe9223dd68",
-    "Vanilla/Assemblies/SuperDestroyer.pdb": "58dabf6f8d6c347127d2fb09222acb161c0f4467c3e57442d5bb2f089e48d99c"
+    "CE/Assemblies/PelicanConcept.dll": "8969053ad6e94943af89cae78b1b620609e5ece5ebaafc11928e15485d726c09",
+    "CE/Assemblies/PelicanConcept.pdb": "225173933cd6a92474e50b9e6464766268e566ce99aae7ca820fd113bba67f4e",
+    "CE/Assemblies/SuperDestroyer.dll": "79be9e4b7afef8e4e1d0cbf396c41b49664ec5f1c7e69fec6805fd3fd528f9cc",
+    "CE/Assemblies/SuperDestroyer.pdb": "cd7d65df2f7e649895adc033ce66e6f1a922900d45ced0fce489dbf7ba451662",
+    "Vanilla/Assemblies/PelicanConcept.dll": "15dd50b6bb51dfbe7262ecf9cbc59e2334db912e9326d7a79a327596b4dadfcd",
+    "Vanilla/Assemblies/PelicanConcept.pdb": "39b7ceb05f549b3a7abb28ccdb31cf5162e81f458f51465be91183851eb2eb45",
+    "Vanilla/Assemblies/SuperDestroyer.dll": "5283dc19a772b0e27df8c96c91ccb1407c0db986138b7cf6d69280a3a4ac1629",
+    "Vanilla/Assemblies/SuperDestroyer.pdb": "7397f85703a295dfe84f56709bc75e8ad46950e22de26d0dba06d0ef9aa3fed5"
   },
   "outputs": {
     "About/About.xml": "Mod/About/About.xml",
@@ -24,8 +24,8 @@
     "Vanilla/Assemblies/SuperDestroyer.pdb": "Build/Vanilla/SuperDestroyer.pdb"
   },
   "packageId": "mow.superdestroyer",
-  "player": "SuperDestroyer-0.4.108-RW1.7.zip",
-  "playerSha256": "bba83e9215035da153670a08f6da843139bef010b4af12c23330647ddf8c7cef",
+  "player": "SuperDestroyer-0.4.109-RW1.7.zip",
+  "playerSha256": "60f658513c2b40439ac7c944a399818e8033fc5eec6eacaaf7e0d5b320fef4e5",
   "sources": {
     "Source/Core/CE/EquipmentContracts.cs": {
       "original": "1a168862c94471850691715bdb252396c3ccef8921960f29ba0a53b35969cad7",
@@ -81,5 +81,5 @@
       ]
     }
   },
-  "version": "0.4.108"
+  "version": "0.4.109"
 }

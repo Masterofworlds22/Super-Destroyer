@@ -150,6 +150,7 @@ namespace SuperDestroyer
             Scribe_Values.Look(ref spinUpAnnounced, "sdSentrySpinUpAnnounced");
             Scribe_Values.Look(ref spinDownAnnounced, "sdSentrySpinDownAnnounced");
             Scribe_Deep.Look(ref idleScan, "sdSentryIdleScan");
+            if (SentrySupport.IsMortar(kind)) ExposeMortar();
             Scribe_Values.Look(ref rocketMagazineRemaining, "sdRocketMagazineRemaining", -1);
             Scribe_Values.Look(ref rocketReloadStartTick, "sdRocketReloadStartTick", -1);
             Scribe_Values.Look(ref rocketReloadEndTick, "sdRocketReloadEndTick", -1);
@@ -201,6 +202,19 @@ namespace SuperDestroyer
                 spinFraction = Mathf.MoveTowards(spinFraction, 0, 1f / 30f);
                 if (kind == StratagemKind.SentryGatling) AdvanceRotor();
                 if (now >= retractTick + SentrySupport.RetractionTicks) Destroy(DestroyMode.Vanish);
+                return;
+            }
+
+            if (SentrySupport.IsMortar(kind))
+            {
+                // Native comps still tick, including EMP. Only the saved
+                // indirect-fire controller can commit a round.
+                float bearing = AimAngle;
+                currentTargetInt = LocalTargetInfo.Invalid;
+                suppressAcquisition = true;
+                try { base.Tick(); }
+                finally { suppressAcquisition = false; }
+                if (IsOperational) MortarTick(now, bearing);
                 return;
             }
 
@@ -290,12 +304,15 @@ namespace SuperDestroyer
             if (!(target is IAttackTarget attack) || attack.ThreatDisabled(this) || !AttackTargetFinder.IsAutoTargetable(attack)) return false;
             if (target is Pawn pawn && (pawn.Dead || pawn.Downed)) return false;
             if (!(target is Pawn) && !(target is Building_Turret)) return false;
+            if (SentrySupport.IsMortar(kind)) return MortarReach(target);
             return AttackVerb != null && SentrySmokeVisibility.CanTrack(this, target)
                 && AttackVerb.CanHitTargetFrom(Position, target);
         }
 
         public override LocalTargetInfo TryFindNewTarget()
         {
+            if (suppressAcquisition) return LocalTargetInfo.Invalid;
+            if (SentrySupport.IsMortar(kind)) return MortarTarget();
             if (!IsOperational || AttackVerb == null || !AttackVerb.Available()) return LocalTargetInfo.Invalid;
             if ((AttackVerb as Verb_SDSentry)?.RetargetBlocked == true) return LocalTargetInfo.Invalid;
             // Cache already includes faction hostility and special hostile mental
@@ -318,7 +335,7 @@ namespace SuperDestroyer
 
         protected override void BeginBurst()
         {
-            if (IsStunned) return;
+            if (IsStunned || SentrySupport.IsMortar(kind)) return;
             if (!IsOperational || !Eligible(currentTargetInt.Thing)) { ResetCurrentTarget(); return; }
             Verb_SDSentry verb = AttackVerb as Verb_SDSentry;
             if (kind == StratagemKind.SentryRocket && !RocketReadyToFire)

@@ -250,6 +250,7 @@ namespace SuperDestroyer
                 + new Vector3(offset.x, 0, offset.y);
             Vector3 head = center + registrationOffset;
             head.y += .04f;
+            if (SentrySupport.IsMortar(sentry.kind)) MortarKick(sentry, ref head, delta);
             if (!topDown) head += new Vector3(pose.headOffset.x, 0, -pose.headOffset.y).RotatedBy(delta) * size;
             if (topDown && sentry.kind == StratagemKind.SentryMachineGun && pivot.y > MachineGunBody && registration.muzzles?.Count > 0)
                 DrawMachineGunHead(sentry, head, pivot, delta, headSize, pose.headOpacity * exposure);

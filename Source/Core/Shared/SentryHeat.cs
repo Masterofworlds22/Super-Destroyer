@@ -133,6 +133,11 @@ namespace SuperDestroyer
         {
             if (sentry.SentryStunned) return;
             int age = SDService.Tick - sentry.lastEmissionTick;
+            if (SentrySupport.IsMortar(sentry.kind))
+            {
+                if (age >= 0 && age < 39) EagleBlastRenderer.MortarMuzzle(sentry, age);
+                return;
+            }
             if (SentrySupport.IsMachineGun(sentry.kind))
             {
                 if (age >= 0 && age < 3) EagleBlastRenderer.SentryMuzzle(sentry, age);
