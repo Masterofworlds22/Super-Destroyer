@@ -23,9 +23,11 @@ namespace SuperDestroyer
             static readonly Kit standard = new Kit("", "MD6");
             static readonly Kit heavy = new Kit("AT", "MD17");
             static readonly Kit fire = new Kit("Fire", "MDI4");
+            static readonly Kit gas = new Kit("Gas", "MD8");
             internal static Kit For(StratagemKind kind) => kind switch {
                 StratagemKind.MineAT => heavy,
                 StratagemKind.MineFire => fire,
+                StratagemKind.MineGas => gas,
                 _ => standard
             };
 

@@ -27,7 +27,7 @@ namespace SuperDestroyer
     public sealed class SDMineBlast : IExposable
     {
         public IntVec3 cell;
-        public int tick, id;
+        public int tick, id, callId;
         public Pawn owner;
         public StratagemKind kind;
         public bool spent;
@@ -36,6 +36,7 @@ namespace SuperDestroyer
             Scribe_Values.Look(ref cell, "cell");
             Scribe_Values.Look(ref tick, "tick");
             Scribe_Values.Look(ref id, "mine");
+            Scribe_Values.Look(ref callId, "field");
             Scribe_Values.Look(ref kind, "mineType");
             Scribe_References.Look(ref owner, "operator");
             Scribe_Values.Look(ref spent, "spent");
@@ -79,7 +80,7 @@ namespace SuperDestroyer
             var landing = cell.GetEdifice(map);
             if (landing is Building_SDSentry gun && gun.Faction == Faction.OfPlayer)
             {
-                Queue(cell, shot.owner, shot.kind, Gen.HashCombineInt(shot.callId, cell.GetHashCode()));
+                Queue(cell, shot.owner, shot.kind, shot.callId, Gen.HashCombineInt(shot.callId, cell.GetHashCode()));
                 return;
             }
             if (landing != null) return;
@@ -118,11 +119,11 @@ namespace SuperDestroyer
         // small local history so distant contacts have no shared cooldown.
         internal void Trigger(Building_SDMine mine)
         {
-            Queue(mine.Position, mine.owner, mine.kind, mine.thingIDNumber);
+            Queue(mine.Position, mine.owner, mine.kind, mine.callId, mine.thingIDNumber);
             mine.Destroy(DestroyMode.Vanish);
         }
 
-        void Queue(IntVec3 cell, Pawn owner, StratagemKind kind, int id)
+        void Queue(IntVec3 cell, Pawn owner, StratagemKind kind, int callId, int id)
         {
             int due = SDService.Tick + 1;
             for (int i = 0; i < bursts.Count; ++i)
@@ -131,7 +132,7 @@ namespace SuperDestroyer
                 if (other.kind == kind && cell.DistanceToSquared(other.cell) <= 9)
                     due = Mathf.Max(due, other.tick + 4);
             }
-            bursts.Add(new SDMineBlast { cell = cell, kind = kind, owner = owner, tick = due, id = id });
+            bursts.Add(new SDMineBlast { cell = cell, kind = kind, owner = owner, tick = due, callId = callId, id = id });
         }
 
         public override void MapComponentTick()

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_MineGas</defName>
+    <label>MD-8 Gas Mines</label>
+    <kind>MineGas</kind>
+    <inclusionCost>550</inclusionCost>
+    <category>Defensive</category>
+    <role>Releases corrosive gas when a plate is damaged or stepped off. Exposed allies and enemies slow down and lose armor protection.</role>
+    <code>DLLR</code>
+    <iconPath>UI/MineGas</iconPath>
+    <cooldownTicks>7200</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef>
+    <defName>SD_MineGasDevice</defName>
+    <label>MD-8 gas mine</label>
+    <description>When damaged or stepped off, an armed plate releases corrosive gas across open ground. Allies can trigger and suffer from it. Select the plate to disarm unused mines from this dispenser.</description>
+    <thingClass>SuperDestroyer.Building_SDMine</thingClass>
+    <category>Building</category>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <selectable>true</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0.08</fillPercent>
+    <stealable>false</stealable>
+    <tradeability>None</tradeability>
+    <smeltable>false</smeltable>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <graphicData>
+      <texPath>Things/Mines/MD8</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.88,0.88)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>24</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <Mass>2</Mass>
+    </statBases>
+    <building>
+      <canBeDamagedByAttacks>true</canBeDamagedByAttacks>
+      <claimable>false</claimable>
+      <expandHomeArea>false</expandHomeArea>
+      <repairable>false</repairable>
+      <deconstructible>false</deconstructible>
+    </building>
+  </ThingDef>
+</Defs>

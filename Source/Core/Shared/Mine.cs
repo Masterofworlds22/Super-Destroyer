@@ -18,6 +18,7 @@ namespace SuperDestroyer
             ThingDef.Named(kind switch {
                 StratagemKind.MineAT => "SD_MineATDevice",
                 StratagemKind.MineFire => "SD_MineFireDevice",
+                StratagemKind.MineGas => "SD_MineGasDevice",
                 _ => "SD_MineAPDevice"
             });
 
@@ -99,8 +100,10 @@ namespace SuperDestroyer
             };
         }
 
-        public override string GetInspectString() => (pressed ? "Pressed. Explodes on release."
-            : !Armed ? "Arming" : kind == StratagemKind.MineAT ? "Armed. Heavy units or damage trigger this mine." : "Armed. Avoid this cell.") + "\nDeactivates in "
+        public override string GetInspectString() => (pressed
+            ? kind == StratagemKind.MineGas ? "Pressed. Vents gas on release." : "Pressed. Explodes on release."
+            : !Armed ? "Arming" : kind == StratagemKind.MineAT ? "Armed. Heavy units or damage trigger this mine."
+            : kind == StratagemKind.MineGas ? "Armed. Avoid the plate and its gas." : "Armed. Avoid this cell.") + "\nDeactivates in "
             + Mathf.Max(0, expireTick - SDService.Tick).ToStringTicksToPeriod();
 
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)

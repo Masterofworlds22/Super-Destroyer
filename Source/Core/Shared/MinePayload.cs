@@ -16,6 +16,15 @@ namespace SuperDestroyer
 
         internal static void Detonate(Map map, SDMineBlast b)
         {
+            // The operator and field ID survive independently of the original call.
+            // The plate is the corrosion source. No explosive secondary payload.
+            if (b.kind == StratagemKind.MineGas)
+            {
+                map.GetComponent<MapComponent_SDFields>().Emit(b.cell, b.owner?.Destroyed == false ? b.owner : null,
+                    b.callId, 6f, 900, Building_SDMine.Device(b.kind));
+                return;
+            }
+
             var charge = ThingDef.Named(b.kind switch {
                 StratagemKind.MineAT => AT,
                 StratagemKind.MineFire => Incendiary,

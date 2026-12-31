@@ -94,7 +94,9 @@ namespace SuperDestroyer
                 else
                 {
                     DefDatabase<SoundDef>.GetNamed("SD_SmokeVent").PlayOneShot(point);
-                    if (gasSource.defName != "SD_MortarGas" && SDService.Registry?.GetCall(id)?.presentationFirstContactTick < 0)
+                    // Only air and orbital calls have a separate first-contact hiss.
+                    if ((gasSource.defName == "SD_OrbitalGasShell" || gasSource.defName == EagleGas.Canister) &&
+                        SDService.Registry?.GetCall(id)?.presentationFirstContactTick < 0)
                         DefDatabase<SoundDef>.GetNamed("SD_SmokeRelease").PlayOneShot(point);
                 }
                 Rand.PushState(unchecked(id * 397 ^ center.GetHashCode()));
