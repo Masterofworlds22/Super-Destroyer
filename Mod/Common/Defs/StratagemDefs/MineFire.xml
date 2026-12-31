@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_MineFire</defName>
+    <label>MD-I4 Incendiary Mines</label>
+    <kind>MineFire</kind>
+    <inclusionCost>500</inclusionCost>
+    <category>Defensive</category>
+    <role>Scatters incendiary mines. Releasing a plate ignites the ground. Allies can trigger them too.</role>
+    <code>DLLD</code>
+    <iconPath>UI/MineFire</iconPath>
+    <cooldownTicks>7200</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

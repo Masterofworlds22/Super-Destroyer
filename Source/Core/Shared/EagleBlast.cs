@@ -118,9 +118,16 @@ namespace SuperDestroyer
                         (prior ??= new HashSet<int>()).Add(e.thingIDNumber);
             }
 
+            static int FuelDuration(StratagemKind effect) => effect switch {
+                StratagemKind.EagleNapalm => MapComponent_SDNapalm.EagleDuration,
+                StratagemKind.OrbitalNapalm => MapComponent_SDNapalm.OrbitalDuration,
+                StratagemKind.MineFire => MapComponent_SDNapalm.MineDuration,
+                _ => 0
+            };
+
             static bool ObserveWave(StratagemKind effect)
             {
-                if (effect == StratagemKind.EagleNapalm || effect == StratagemKind.OrbitalNapalm) return true;
+                if (FuelDuration(effect) != 0) return true;
 #if SD_CE
                 if (effect == StratagemKind.Airburst) return true;
 #endif
@@ -135,24 +142,24 @@ namespace SuperDestroyer
                     if (!(thing is Explosion e) || e.projectile!=payload || prior?.Contains(e.thingIDNumber)==true) continue;
                     bool elevated=false;
 #if SD_CE
-                    if (effect == StratagemKind.Airburst && e is CombatExtended.ExplosionCE wave)
+                    if ((effect == StratagemKind.Airburst || effect == StratagemKind.MineFire) && e is CombatExtended.ExplosionCE wave)
                     {
                         // CE 17.8 drops the shared instigator when it merges two
                         // overlapping explosions by one pawn. Restore only the
-                        // confirmed fresh Airburst wave, including without CCE.
+                        // confirmed fresh wave, including without CCE.
                         if (wave.toBeMerged) continue;
                         if (wave.instigator == null && source is Pawn) wave.instigator = source;
-                        if (!GroundEffects.Enabled) return;
+                        if (effect == StratagemKind.Airburst && !GroundEffects.Enabled) return;
                     }
                     elevated=e is CombatExtended.ExplosionCE ce && ce.height>=CombatExtended.CollisionVertical.WallCollisionHeight;
 #endif
-                    if (effect == StratagemKind.EagleNapalm || effect == StratagemKind.OrbitalNapalm)
+                    int fuel = FuelDuration(effect);
+                    if (fuel != 0)
                     {
                         // Ground fuel belongs to the actual native explosion.
                         // Blocked shots and off-map columns cannot deposit it.
                         if (!elevated) map.GetComponent<MapComponent_SDNapalm>().Deposit(e.Position, projectile,
-                            payload, source as Pawn ?? e.instigator as Pawn,
-                            effect == StratagemKind.OrbitalNapalm ? MapComponent_SDNapalm.OrbitalDuration : MapComponent_SDNapalm.EagleDuration);
+                            payload, source as Pawn ?? e.instigator as Pawn, fuel);
                         if (!GroundEffects.Enabled) return;
                     }
                     if (effect==StratagemKind.Precision)

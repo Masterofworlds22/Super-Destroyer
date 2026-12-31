@@ -15,7 +15,11 @@ namespace SuperDestroyer
         public bool Armed => Spawned && SDService.Tick >= armTick && SDService.Tick < expireTick;
         internal bool Engaged => pressed || (Armed && UnderPressure());
         internal static ThingDef Device(StratagemKind kind) =>
-            ThingDef.Named(kind == StratagemKind.MineAT ? "SD_MineATDevice" : "SD_MineAPDevice");
+            ThingDef.Named(kind switch {
+                StratagemKind.MineAT => "SD_MineATDevice",
+                StratagemKind.MineFire => "SD_MineFireDevice",
+                _ => "SD_MineAPDevice"
+            });
 
         public override void ExposeData()
         {

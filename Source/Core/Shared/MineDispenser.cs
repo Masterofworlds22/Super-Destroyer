@@ -7,7 +7,7 @@ namespace SuperDestroyer
     public static partial class SentrySupport
     {
         public static bool IsMine(StratagemKind kind) =>
-            kind == StratagemKind.MineAP || kind == StratagemKind.MineAT;
+            kind == StratagemKind.MineAP || kind == StratagemKind.MineAT || kind == StratagemKind.MineFire;
 
         internal static Building_SDMineDispenser DispenserAt(Map map, IntVec3 cell, int id)
         {

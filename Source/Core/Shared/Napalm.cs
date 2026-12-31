@@ -46,8 +46,8 @@ namespace SuperDestroyer
     public sealed class MapComponent_SDNapalm : MapComponent
     {
         public const string Bomb = "SD_EagleNapalmBomb";
-        public const int EagleDuration = 2400, OrbitalDuration = 2700, Interval = 30;
-        const float Radius = 5f;
+        public const int EagleDuration = 2400, OrbitalDuration = 2700, MineDuration = 900, Interval = 30;
+        const float Radius = 5f, MineRadius = 2.8f;
         List<SDNapalmPatch> patches = new List<SDNapalmPatch>();
         public IReadOnlyList<SDNapalmPatch> Active => patches;
         readonly Dictionary<IntVec3, SDNapalmPatch> covered = new Dictionary<IntVec3, SDNapalmPatch>();
@@ -104,8 +104,9 @@ namespace SuperDestroyer
                 started = now, until = now + duration, payload = payload,
                 owner = source?.Destroyed == false ? source : null, center = center, projectile = id
             };
+            bool mine = payload.defName == MinePayload.Incendiary;
             int sparks = 0;
-            foreach (IntVec3 c in GenRadial.RadialCellsAround(center, Radius, true))
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(center, mine ? MineRadius : Radius, true))
             {
                 if (!c.InBounds(map) || !Dry(c) || !GenSight.LineOfSight(center, c, map, true)) continue;
                 if (covered.TryGetValue(c, out var earlier))
@@ -119,7 +120,8 @@ namespace SuperDestroyer
 
                 // RimWorld owns spread and firefighting for secondary fires.
                 // Only try once, on a few combustible cells near the edge.
-                if (sparks >= 2 || c.DistanceToSquared(center) < 13 || c.GetFirstPawn(map) != null ||
+                if (sparks >= (mine ? 1 : 2) || c.DistanceToSquared(center) < (mine ? 2 : 13) || c.GetFirstPawn(map) != null ||
+                    (mine && c.GetEdifice(map) is Building_SDMine) ||
                     ((c.x * 13 ^ c.z * 7 ^ id) & 3) != 0 || FireUtility.ContainsStaticFire(c, map)) continue;
                 if (FireUtility.TryStartFireIn(c, map, .54f, patch.owner)) sparks++;
             }
@@ -181,7 +183,13 @@ namespace SuperDestroyer
                         instigatorGuilty: false, spawnFilth: false, checkForJobOverride: false, preventCascade: true);
                     injury.SetBodyRegion(BodyPartHeight.Undefined, BodyPartDepth.Outside);
                     injury.SetAllowDamagePropagation(false);
-                    pawn.TakeDamage(injury);
+                    var result = pawn.TakeDamage(injury);
+                    // Only incendiary mine fuel can catch on clothing. Keep the
+                    // normal fire chance per second across the shared heat pulses.
+                    if (patch.payload.defName == MinePayload.Incendiary && !result.deflected &&
+                        pawn.Spawned && !pawn.Dead && pawn.Map == map &&
+                        Rand.Chance(FireUtility.ChanceToAttachFireCumulative(pawn, Interval)))
+                        pawn.TryAttachFire(.2f, patch.owner);
                 }
             }
             finally { contacts.Clear(); }

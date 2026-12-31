@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>SD_MineFireImpact</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <maxSimultaneous>3</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains><li Class="AudioGrain_Folder">
+        <clipFolderPath>Weapon/Artillery/Mortar_Explode_Incendiary</clipFolderPath>
+      </li></grains>
+      <volumeRange>41~48</volumeRange>
+      <pitchRange>1.08~1.29</pitchRange>
+      <distRange>8~85</distRange>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

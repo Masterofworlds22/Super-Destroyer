@@ -11,11 +11,16 @@ namespace SuperDestroyer
     {
         const string AP = "SD_MineAPCharge";
         const string AT = "SD_MineATCharge";
-        internal static bool IsCharge(string name) => name == AP || name == AT;
+        internal const string Incendiary = "SD_MineFireCharge";
+        internal static bool IsCharge(string name) => name == AP || name == AT || name == Incendiary;
 
         internal static void Detonate(Map map, SDMineBlast b)
         {
-            var charge = ThingDef.Named(b.kind == StratagemKind.MineAT ? AT : AP);
+            var charge = ThingDef.Named(b.kind switch {
+                StratagemKind.MineAT => AT,
+                StratagemKind.MineFire => Incendiary,
+                _ => AP
+            });
             var props = charge.projectile;
             var weapon = Building_SDMine.Device(b.kind);
             Thing operatorPawn = b.owner != null && !b.owner.Destroyed ? b.owner : null;
