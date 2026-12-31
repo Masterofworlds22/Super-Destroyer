@@ -149,6 +149,7 @@ namespace SuperDestroyer
             if (kind == StratagemKind.SentryFlame) return "Flame sentry";
             if (kind == StratagemKind.SentryLaser) return "Laser sentry";
             if (kind == StratagemKind.SentryTesla) return "Tesla tower";
+            if (kind == StratagemKind.MineAP) return "AP mines";
             if (kind == StratagemKind.OrbitalSmoke) return "Orbital smoke";
             if (kind == StratagemKind.RocketPods) return "110mm pods";
             if (kind == StratagemKind.ClusterBomb) return "Cluster bomb";
@@ -288,6 +289,8 @@ namespace SuperDestroyer
             string extra = def.kind == StratagemKind.Precision ? "\nFragments can travel beyond the orange ring."
                 : def.kind == StratagemKind.SupportCQC1 ? "\nDirect pod or 500kg impacts can destroy the Flag and trigger an orbital strike at the caller." : "";
 #endif
+            if (SentrySupport.IsMine(def.kind))
+                extra = "\nThe amber ring marks the spread. Keep allies clear. Select a mine to disarm unused devices.";
             if (def.kind == StratagemKind.ShieldRelay)
                 extra = "\nThe gold ring shows the field boundary. Pawns inside can shoot out. Enemies can walk inside.";
             if (def.kind == StratagemKind.ClusterBomb)
@@ -481,6 +484,8 @@ namespace SuperDestroyer
                 GenDraw.DrawRadiusRing(target, Building_SDSentry.MortarDeadZone, new Color(1f, .57f, .13f));
                 GenDraw.DrawRadiusRing(target, Building_SDSentry.MortarBlindRange, new Color(.36f, .86f, .53f));
             }
+            if (SentrySupport.IsMine(kind))
+                GenDraw.DrawRadiusRing(target, Building_SDMineDispenser.Spread, new Color(1f, .65f, .14f));
             if (kind == StratagemKind.ShieldRelay)
                 GenDraw.DrawRadiusRing(target, Building_SDShieldRelay.Radius, new Color(1f, .77f, .21f));
             if (kind == StratagemKind.RocketPods)

@@ -1,6 +1,6 @@
 # Super Destroyer
 
-**RimWorld 1.7** · **Unstable source snapshot 0.4.114** · Vanilla and Combat Extended
+**RimWorld 1.7** · **Unstable source snapshot 0.4.115** · Vanilla and Combat Extended
 
 [Super Destroyer](https://github.com/Masterofworlds22/Super-Destroyer) by **Masterofworlds22** brings orbital fire support and Pelican expeditions to RimWorld. At a powered Galactic War Table, up to four colonists can assemble individual loadouts and pay for their contracts. Each destroyer arrives over the map and provides a limited window of support.
 
@@ -10,13 +10,17 @@
 - Board a Pelican, travel to another surface tile and deploy the crew in personnel Hellpods.
 - Spend the entire loadout on **Absolute Democracy** to direct a four-ship assault at one target area.
 
-## Workshop build 0.4.114
+## Workshop build 0.4.115
 
 The production-identity test build uses `mow.superdestroyer`, resolves `mow.seafweapons.lite` through the player-facing ID and includes the Pelican under the same ship package. The retired music track is absent from both variants.
 
 After configuring the build environment below, run `python Workshop/build.py ../workshop-overlay` to compile both backends in a temporary copy. Apply the files from that new folder to a clean copy of the pinned player package. The default build still reproduces the original developer package.
 
 [Workshop inputs and hashes](Workshop/manifest.json) identify the player ZIP and the changed files, including the external native icon and preview. The artwork is distributed separately.
+
+## Changes in 0.4.115
+
+**MD-6 Anti-Personnel Minefield** costs 400 silver before scaling. Enter **↓ ← ↑ →** to send a dispenser. Six waves scatter up to 48 mines in a 14-cell radius. They arm after landing and explode on damage or pressure release. Allies and wildlife can set them off. Select a mine to disarm that field’s unused mines. Unused devices deactivate after one day. A mine that lands on an allied sentry explodes. Each MD-6 charge deals up to 84 blast damage in vanilla or 48 with four small fragments in Combat Extended.
 
 ## Changes in 0.4.114
 

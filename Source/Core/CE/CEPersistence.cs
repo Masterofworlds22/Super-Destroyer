@@ -12,7 +12,7 @@ namespace SuperDestroyer
     // RimWorld 1.6.4871 already scribes these inherited fields. CE 16.7.4.0
     // scribes them again, registering the same damagedThings reference list twice.
     // Keep the native base serialization and CE post-load cleanup. The wrappers
-    // suppress only the redundant second calls for this mod's three payloads.
+    // suppress only the redundant second calls for this mod's own payloads.
     [HarmonyPatch(typeof(ExplosionCE), nameof(ExplosionCE.ExposeData))]
     public static class SDExplosionPersistence
     {
@@ -20,6 +20,7 @@ namespace SuperDestroyer
         {
             string name = explosion.projectile?.defName;
             return name == "SD_PrecisionShell" || name == "SD_GatlingRound" || name == "SD_StrafeRound"
+                || MinePayload.IsCharge(name)
                 || name == "SD_MortarHE" || name == "SD_SentryAutocannonShell" || name == "SD_SentryRocket" || name == "SD_380Shell" || name == "SD_120Shell" || name == "SD_WalkingShell" || name == EagleRockets.ProjectileDef || name == AirburstStrike.PayloadDef || name == EagleCluster.PayloadDef || name == OrbitalBarrageProfiles.NapalmShell || name == MapComponent_SDNapalm.Bomb || name == "SD_AirstrikeBomb" || name == "SD_Eagle500Bomb";
         }
 
@@ -89,7 +90,8 @@ namespace SuperDestroyer
             if (IsOwned(__instance)) Scribe_Values.Look(ref __instance.height, "sdCEHeight", 0f);
             // A merged wave can still be present until its next Tick. Keep it
             // retired if a player saves between the merge and that tick.
-            if (__instance.projectile?.defName == "SD_MortarHE" || __instance.projectile?.defName == AirburstStrike.PayloadDef || __instance.projectile?.defName == EagleCluster.PayloadDef
+            if (MinePayload.IsCharge(__instance.projectile?.defName)
+                || __instance.projectile?.defName == "SD_MortarHE" || __instance.projectile?.defName == AirburstStrike.PayloadDef || __instance.projectile?.defName == EagleCluster.PayloadDef
                 || __instance.projectile?.defName == OrbitalBarrageProfiles.NapalmShell
                 || __instance.projectile?.defName == MapComponent_SDNapalm.Bomb)
                 Scribe_Values.Look(ref __instance.toBeMerged, "sdAirburstMerged", false);

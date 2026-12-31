@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <DamageDef ParentName="Bomb">
+    <defName>SD_MineAPBlast</defName>
+    <label>anti-personnel mine</label>
+    <defaultDamage>48</defaultDamage>
+    <buildingDamageFactor>0.2</buildingDamageFactor>
+    <buildingDamageFactorImpassable>1</buildingDamageFactorImpassable>
+    <buildingDamageFactorPassable>1</buildingDamageFactorPassable>
+    <plantDamageFactor>1</plantDamageFactor>
+    <explosionHeatEnergyPerCell>1</explosionHeatEnergyPerCell>
+    <soundExplosion>SD_ClusterImpact</soundExplosion>
+  </DamageDef>
+</Defs>

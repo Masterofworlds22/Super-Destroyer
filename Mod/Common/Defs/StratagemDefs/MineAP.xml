@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_MineAP</defName>
+    <label>MD-6 Anti-Personnel Minefield</label>
+    <kind>MineAP</kind>
+    <inclusionCost>400</inclusionCost>
+    <category>Defensive</category>
+    <role>Scatters pressure mines. Stepping off an armed mine triggers it, even for friendlies. A direct hit on a sentry sets one off.</role>
+    <catalogueDetails>Up to 48 mines · 14-cell spread · disarms after one day</catalogueDetails>
+    <code>DLUR</code>
+    <iconPath>UI/MineAP</iconPath>
+    <cooldownTicks>7200</cooldownTicks>
+    <callInTicks>252</callInTicks>
+    <effectTicks>60</effectTicks>
+    <footprintRadius>0.5</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>

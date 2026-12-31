@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef>
+    <defName>SD_MineDispenser</defName>
+    <label>mine dispenser</label>
+    <description>A rotary mine launcher. Destroying it stops further volleys. Mines already launched stay live.</description>
+    <thingClass>SuperDestroyer.Building_SDMineDispenser</thingClass>
+    <category>Building</category>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <selectable>true</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.85</fillPercent>
+    <stealable>false</stealable>
+    <tradeability>None</tradeability>
+    <smeltable>false</smeltable>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <graphicData>
+      <texPath>Things/Mines/Dispenser</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Mass>120</Mass>
+    </statBases>
+    <building>
+      <canBeDamagedByAttacks>true</canBeDamagedByAttacks>
+      <claimable>false</claimable>
+      <expandHomeArea>false</expandHomeArea>
+      <repairable>false</repairable>
+      <deconstructible>false</deconstructible>
+    </building>
+  </ThingDef>
+</Defs>

@@ -8,7 +8,7 @@ namespace SuperDestroyer
 {
     public static partial class SentrySupport
     {
-        public static bool IsDefensePod(StratagemKind kind) => kind == StratagemKind.ShieldRelay || IsSentry(kind);
+        public static bool IsDefensePod(StratagemKind kind) => kind == StratagemKind.ShieldRelay || IsMine(kind) || IsSentry(kind);
 
         internal static Building_SDShieldRelay RelayAt(Map map, IntVec3 cell, int id)
         {

@@ -105,8 +105,11 @@ namespace SuperDestroyer
             }
 
             AirstrikeImpact(Map map,Thing round,ThingDef explosionDef,Vector3 direction,StratagemKind effect)
+                : this(map, round.def, round.thingIDNumber, explosionDef, direction, effect) { }
+
+            internal AirstrikeImpact(Map map, ThingDef roundDef, int id, ThingDef explosionDef, Vector3 direction, StratagemKind effect)
             {
-                this.map=map; kind=explosionDef; payload=round.def; projectile=round.thingIDNumber;
+                this.map=map; kind=explosionDef; payload=roundDef; projectile=id;
                 this.direction=direction; this.effect=effect;
                 prior=null;
                 if (!ObserveWave(effect)) return;
@@ -168,7 +171,7 @@ namespace SuperDestroyer
                         if (MapComponent_SDRocketEffects.Impact(map,e.Position,projectile,direction,elevated))
                             e.doVisualEffects = false;
                     }
-                    else if (effect==StratagemKind.SentryAutocannon || effect==StratagemKind.SentryMortar || effect==StratagemKind.Airburst)
+                    else if (SentrySupport.IsMine(effect) || effect==StratagemKind.SentryAutocannon || effect==StratagemKind.SentryMortar || effect==StratagemKind.Airburst)
                     {
                         // Keep the native start, audio and damage. Suppress the later
                         // square cell flecks only when we supplied this blast's plume.

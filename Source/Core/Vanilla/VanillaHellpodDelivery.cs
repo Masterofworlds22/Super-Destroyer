@@ -56,7 +56,7 @@ namespace SuperDestroyer
             // Actual impact damage, rather than preflight deletion, clears them.
             return true;
         }
-        static bool Terminal(CallRecord call) => call != null && (call.result == "sentry_deployed" || call.result == "relay_deployed"
+        static bool Terminal(CallRecord call) => call != null && (call.result == "sentry_deployed" || call.result == "relay_deployed" || call.result == "minefield_deployed"
             || (call.result ?? "").StartsWith("sentry_failed:", StringComparison.Ordinal));
 
         public static void BeginDelivery(CallRecord call)
@@ -64,7 +64,9 @@ namespace SuperDestroyer
             if (call == null || !IsDefensePod(call.kind) || Terminal(call)) return;
             bool relay = call.kind == StratagemKind.ShieldRelay;
             if (relay && RelayAt(call.map, call.beacon, call.id) != null) return;
-            Building_SDSentry existing = relay ? null : SentryFor(call);
+            bool mine = IsMine(call.kind);
+            if (mine && DispenserAt(call.map, call.beacon, call.id) != null) return;
+            Building_SDSentry existing = relay || mine ? null : SentryFor(call);
             if (existing != null) { if (existing.state != SentryState.Deploying) CompleteDeployment(existing); return; }
             if (DeliveryFor(call) != null) return;
             // The persistent call cursor is a second fence against duplication
@@ -83,7 +85,7 @@ namespace SuperDestroyer
             delivery.InitializeFlightPath(legacyCall);
             delivery.lidEjectTick = call.startTick + LidEjectionDelayTicks;
             GenSpawn.Spawn(delivery, call.beacon, call.map);
-            call.emissionCursor = 1; call.result = relay ? "relay_delivering" : "sentry_delivering";
+            call.emissionCursor = 1; call.result = mine ? "minefield_delivering" : relay ? "relay_delivering" : "sentry_delivering";
             delivery.EnsureLaunchSourceLatched();
             if (SDService.Tick >= delivery.impactTick) delivery.ImpactNow();
         }
@@ -91,14 +93,14 @@ namespace SuperDestroyer
         {
             if (call == null || Terminal(call)) return;
             BeginDelivery(call);
-            if (call.kind == StratagemKind.ShieldRelay) return;
+            if (call.kind == StratagemKind.ShieldRelay || IsMine(call.kind)) return;
             Building_SDSentry sentry = SentryFor(call);
             if (sentry != null && sentry.state != SentryState.Deploying) CompleteDeployment(sentry);
         }
         public static bool DeliveryComplete(CallRecord call)
         {
             if (Terminal(call)) return true;
-            if (call?.kind == StratagemKind.ShieldRelay) return false;
+            if (call != null && (call.kind == StratagemKind.ShieldRelay || IsMine(call.kind))) return false;
             Building_SDSentry sentry = SentryFor(call);
             return sentry != null && sentry.state != SentryState.Deploying;
         }
@@ -114,7 +116,7 @@ namespace SuperDestroyer
             if (call == null || Terminal(call)) return;
             call.result = "sentry_failed:" + reason; DeliveryFailures++;
             if (call.map == Find.CurrentMap)
-                Messages.Message((call.kind == StratagemKind.ShieldRelay ? "Shield relay" : "Sentry") + " delivery failed: " + reason.Replace('_', ' ') + (call.fleetOrderId == 0 ? ". Deployment cooldown remains spent." : "."), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message((IsMine(call.kind) ? "Minefield" : call.kind == StratagemKind.ShieldRelay ? "Shield relay" : "Sentry") + " delivery failed: " + reason.Replace('_', ' ') + (call.fleetOrderId == 0 ? ". Deployment cooldown remains spent." : "."), MessageTypeDefOf.NeutralEvent, false);
         }
         internal static void ObserveEmission(Building_SDSentry sentry, SentryEmission observation)
         {
@@ -654,7 +656,11 @@ namespace SuperDestroyer
                 if (!waitingCargo && shellEndTick >= 0 && SDService.Tick >= shellEndTick) Destroy(DestroyMode.Vanish);
                 return;
             }
-            if (impactSucceeded && kind == StratagemKind.ShieldRelay)
+            if (impactSucceeded && SentrySupport.IsMine(kind))
+            {
+                if (shellFadeStartTick < 0 && SentrySupport.DispenserAt(Map, anchor, callId) != null) return;
+            }
+            else if (impactSucceeded && kind == StratagemKind.ShieldRelay)
             {
                 if (shellFadeStartTick < 0 && SentrySupport.RelayAt(Map, anchor, callId) != null) return;
             }
@@ -741,7 +747,8 @@ namespace SuperDestroyer
                 }
 
                 bool relay = kind == StratagemKind.ShieldRelay;
-                ThingDef payloadDef = DefDatabase<ThingDef>.GetNamed(relay ? "SD_ShieldRelay" : SentrySupport.DefName(kind));
+                bool mine = SentrySupport.IsMine(kind);
+                ThingDef payloadDef = DefDatabase<ThingDef>.GetNamed(mine ? "SD_MineDispenser" : relay ? "SD_ShieldRelay" : SentrySupport.DefName(kind));
                 // A surviving pawn is not a structural blocker. These one-cell
                 // buildings are PassThroughOnly, and native spawning preserves
                 // pawns on that cell, including downed survivors. Keep the real
@@ -754,6 +761,12 @@ namespace SuperDestroyer
                 if (blocker != null)
                 { FailImpact("surviving_" + blocker.def.defName); return; }
 
+                if (mine)
+                {
+                    SentrySupport.SpawnDispenser(payloadDef, this, call);
+                    impactSucceeded = true;
+                    return;
+                }
                 if (relay)
                 {
                     SentrySupport.SpawnRelay(payloadDef, this);
