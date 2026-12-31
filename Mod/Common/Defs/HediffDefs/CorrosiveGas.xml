@@ -3,7 +3,7 @@
   <HediffDef>
     <defName>SD_GasDisorientation</defName>
     <label>gas disorientation</label>
-    <description>Corrosive gas interferes with movement, targeting and coordination. The disorientation wears off shortly after leaving the cloud. Corrosive wounds remain.</description>
+    <description>Corrosive gas reduces movement speed by 35% and armor ratings by 20%. It also impairs aim and melee attacks. The disorientation wears off shortly after leaving the cloud. Corrosive wounds remain.</description>
     <hediffClass>SuperDestroyer.Hediff_SDGassed</hediffClass>
     <tendable>false</tendable>
     <comps>

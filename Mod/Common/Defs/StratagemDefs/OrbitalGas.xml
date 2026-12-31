@@ -6,7 +6,7 @@
     <kind>OrbitalGas</kind>
     <inclusionCost>450</inclusionCost>
     <category>Orbitals</category>
-    <role>Corrosive gas disorients and injures allies, enemies and mechanoids. Aim at open ground.</role>
+    <role>A gas shell blankets open ground. Gas injures and disorients, slowing movement and weakening armor.</role>
     <code>RRDR</code>
     <iconPath>UI/OrbitalGas</iconPath>
     <cooldownTicks>4500</cooldownTicks>

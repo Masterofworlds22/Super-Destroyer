@@ -290,7 +290,7 @@ namespace SuperDestroyer
                 {
                     timing.pending = call.phase != CallPhase.Complete;
                     Expected(ref timing, EmissionStart(call, map) + EagleAirstrikes.FlightTicks);
-                    timing.lastExpected = timing.firstExpected + (EagleAirstrikes.ShotCount - 1) * EagleAirstrikes.ReleaseIntervalTicks;
+                    timing.lastExpected = timing.firstExpected + (call.kind == StratagemKind.EagleGas ? EagleGas.LastRelease : (EagleAirstrikes.ShotCount - 1) * EagleAirstrikes.ReleaseIntervalTicks);
                 }
                 if (timing.firstExpected < 0) timing.firstExpected = timing.first >= 0 ? timing.first : EmissionStart(call, map);
                 if (timing.lastExpected < 0) timing.lastExpected = Math.Max(timing.firstExpected, timing.last);
@@ -404,7 +404,7 @@ namespace SuperDestroyer
             {
                 timing.pending = call.phase != CallPhase.Complete; timing.longEffect = EagleAirstrikes.IsAirstrike(call.kind);
                 Expected(ref timing, emission + (EagleAirstrikes.IsAirstrike(call.kind) ? EagleAirstrikes.FlightTicks : Eagle500Bombs.FlightTicks));
-                timing.lastExpected = timing.firstExpected + (EagleAirstrikes.IsAirstrike(call.kind) ? (EagleAirstrikes.ShotCount - 1) * EagleAirstrikes.ReleaseIntervalTicks : Eagle500Bombs.FuseTicks);
+                timing.lastExpected = timing.firstExpected + (EagleAirstrikes.IsAirstrike(call.kind) ? (call.kind == StratagemKind.EagleGas ? EagleGas.LastRelease : (EagleAirstrikes.ShotCount - 1) * EagleAirstrikes.ReleaseIntervalTicks) : Eagle500Bombs.FuseTicks);
             }
             else
             {

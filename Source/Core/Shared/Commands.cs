@@ -140,6 +140,7 @@ namespace SuperDestroyer
             if (kind == StratagemKind.Airburst) return "Airburst";
             if (kind == StratagemKind.OrbitalEMS) return "Orbital EMS";
             if (kind == StratagemKind.OrbitalGas) return "Orbital gas";
+            if (kind == StratagemKind.EagleGas) return "Eagle gas";
             if (kind == StratagemKind.OrbitalSmoke) return "Orbital smoke";
             if (kind == StratagemKind.RocketPods) return "110mm pods";
             if (kind == StratagemKind.ClusterBomb) return "Cluster bomb";
@@ -283,6 +284,8 @@ namespace SuperDestroyer
                 extra = "\nThe gold ring shows the field boundary. Pawns inside can shoot out. Enemies can walk inside.";
             if (def.kind == StratagemKind.ClusterBomb)
                 extra = "\nThe bomb line crosses the throw direction. Keep friendlies clear of the entire red zone.";
+            if (def.kind == StratagemKind.EagleGas || def.kind == StratagemKind.OrbitalGas)
+                extra = "\nA gas mask protects the wearer. Clouds do not stack. Seek shelter or leave the area.";
             if (def.kind == StratagemKind.OrbitalEMS)
                 extra = "\nAffects allies and machines. A roof or high shield can intercept the shell.";
             if (def.kind == StratagemKind.Airburst)
@@ -372,6 +375,8 @@ namespace SuperDestroyer
             else if (!BeaconRoofAllowed(pawn.Map, target)) reason = "A beacon cannot land on thick mountain roofing. Choose an open cell, a thin natural roof or a constructed roof.";
             else if (OrbitalFields.IsOrbital(kind) && !OrbitalFields.Open(pawn.Map, target))
                 reason = "Aim the field at open ground. Roofs and walls block the shell.";
+            else if (kind == StratagemKind.EagleGas && !EagleGas.HasLanding(pawn.Map, target, heading))
+                reason = "No gas canister has a clear landing. Aim at open ground.";
             else if (SmokeStrike.IsSmoke(kind) && !SmokeStrike.HasOpenCenter(pawn.Map, kind, target, heading))
                 reason = "No smoke canister has a clear landing. Aim at open ground.";
             else if (SentrySupport.IsDefensePod(kind) && !SentrySupport.ValidateLanding(pawn.Map, target, out reason)) { }
@@ -407,6 +412,7 @@ namespace SuperDestroyer
             else if (EquipmentCatalogue.IsEquipment(kind)) cells = EquipmentSupport.Footprint(target).Cells.ToList();
             else if (OrbitalFields.IsOrbital(kind)) return OrbitalFields.Footprint(map, target, StratagemDef.For(kind).footprintRadius, clip);
             else if (SmokeStrike.IsSmoke(kind)) return SmokeStrike.Footprint(map, kind, target, heading, clip);
+            else if (kind == StratagemKind.EagleGas) return EagleGas.Preview(map, target, heading, clip);
             else if (kind == StratagemKind.ClusterBomb) return EagleCluster.Preview(map, target, heading, clip);
             else if (kind == StratagemKind.Airstrike) cells = EagleAirstrikes.PreviewCells(map, target, heading).ToList();
             else if (kind == StratagemKind.RocketPods) cells = GenRadial.RadialCellsAround(target, EagleRockets.HazardRadius, true).ToList();
@@ -456,7 +462,7 @@ namespace SuperDestroyer
             {
                 Vector3 heading = Heading(pawn, target), side = new Vector3(heading.z, 0, -heading.x);
                 Vector3 center = target.ToVector3Shifted();
-                float span = kind == StratagemKind.ClusterBomb ? EagleCluster.HalfSpan : 18f;
+                float span = kind == StratagemKind.ClusterBomb ? EagleCluster.HalfSpan : kind == StratagemKind.EagleGas ? EagleGas.HalfSpan : 18f;
                 Vector3 from = center - side * span, to = center + side * span;
                 GenDraw.DrawLineBetween(from, to, SimpleColor.Red);
                 GenDraw.DrawLineBetween(to, to - side * 3 + heading * 2, SimpleColor.Red);

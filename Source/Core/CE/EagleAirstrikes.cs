@@ -82,12 +82,13 @@ namespace SuperDestroyer
         static readonly List<Observation> evidence = new List<Observation>();
         public static IReadOnlyList<Observation> Events => evidence;
         public static void ResetEvidence() => evidence.Clear();
-        public static bool IsAirstrike(StratagemKind kind) => kind == StratagemKind.Airstrike || kind == StratagemKind.EagleSmoke || kind == StratagemKind.RocketPods || kind == StratagemKind.ClusterBomb;
+        public static bool IsAirstrike(StratagemKind kind) => kind == StratagemKind.Airstrike || kind == StratagemKind.EagleGas || kind == StratagemKind.EagleSmoke || kind == StratagemKind.RocketPods || kind == StratagemKind.ClusterBomb;
         public static int EmissionOffset(int index) => index * ReleaseIntervalTicks;
         // New passes cross the midpoint after the original42-tick bomb flight.
         // Missing-version saves retain the old release-centered aircraft route.
         public static int PassTick(CallRecord call)
-            => call?.kind == StratagemKind.RocketPods ? (call.airstrike?.firstReleaseTick ?? call.startTick) + EagleRockets.PassDelay
+            => call?.kind == StratagemKind.EagleGas ? (call.airstrike?.firstReleaseTick ?? call.startTick) + EagleGas.PassDelay
+                : call?.kind == StratagemKind.RocketPods ? (call.airstrike?.firstReleaseTick ?? call.startTick) + EagleRockets.PassDelay
                 : call?.kind == StratagemKind.ClusterBomb ? (call.airstrike?.firstReleaseTick ?? call.startTick) + EagleCluster.PassDelay
                 : (call?.airstrike?.firstReleaseTick ?? call?.startTick ?? 0) + (ShotCount-1)*ReleaseIntervalTicks/2
                 + (call?.airstrike?.version>=2 ? Math.Max(1,call.airstrike.flightTicks) : 0);
@@ -122,6 +123,7 @@ namespace SuperDestroyer
             if (call == null || !IsAirstrike(call.kind) || call.airstrike != null || call.startTick < 0) return;
             Vector3 heading = call.heading.Yto0().normalized;
             if (heading.sqrMagnitude < .5f) heading = Vector3.forward;
+            if (call.kind == StratagemKind.EagleGas) { EagleGas.Prepare(call, heading); return; }
             if (call.kind == StratagemKind.ClusterBomb) { EagleCluster.Prepare(call, heading); return; }
             if (call.kind == StratagemKind.RocketPods) { EagleRockets.Prepare(call, heading); return; }
             call.airstrike = new EagleAirstrikeState { firstReleaseTick = call.startTick,
@@ -150,7 +152,7 @@ namespace SuperDestroyer
             int first = plan?.firstReleaseTick ?? call.startTick;
             float speed = plan?.aircraftCellsPerTick ?? AircraftCellsPerTick;
             float along = -CenterlineSpan * .5f + (tick - first) * speed;
-            if (call.kind == StratagemKind.RocketPods || call.kind == StratagemKind.ClusterBomb) along = (tick - PassTick(call)) * speed;
+            if (call.kind == StratagemKind.RocketPods || call.kind == StratagemKind.ClusterBomb || call.kind == StratagemKind.EagleGas) along = (tick - PassTick(call)) * speed;
             else if (plan != null && plan.version >= 2) along -= Math.Max(1,plan.flightTicks)*speed;
             else if (plan != null && tick < first && plan.approachStartTick >= 0)
             {
@@ -295,6 +297,7 @@ namespace SuperDestroyer
             var bomb = (SDAirstrikeBomb)ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(
                 cluster ? EagleCluster.CarrierDef :
                 call.kind == StratagemKind.RocketPods ? EagleRockets.ProjectileDef :
+                call.kind == StratagemKind.EagleGas ? EagleGas.Canister :
                 call.kind == StratagemKind.EagleSmoke ? SmokeStrike.EagleDef : "SD_AirstrikeBomb"));
             bomb.shotIndex = index; bomb.contractId = call.contractId; bomb.scheduled = scheduled;
             if (shot != null) { shot.projectile = bomb; shot.projectileId = bomb.thingIDNumber; }
@@ -383,7 +386,7 @@ namespace SuperDestroyer
         public EagleBombBallistics ballistics;
         public bool scheduled;
         bool impactEntered;
-        bool Smoke => def.defName == SmokeStrike.EagleDef;
+        bool Canister => def.defName == SmokeStrike.EagleDef || def.defName == EagleGas.Canister;
         bool Cluster => def.defName == EagleCluster.CarrierDef;
 
         void Disperse()
@@ -398,7 +401,8 @@ namespace SuperDestroyer
         void Vent()
         {
             impactEntered = true;
-            SmokeStrike.Vent(this);
+            if (def.defName == EagleGas.Canister) EagleGas.Vent(this);
+            else SmokeStrike.Vent(this);
         }
         public SDProjectileVisual Visual { get => visual; set => visual = value; }
         // Bomb pressure/AP are the fixed explosive candidate, independent of
@@ -428,7 +432,7 @@ namespace SuperDestroyer
             Vector3 head = ballistics!=null?ballistics.PositionAt(SDService.Tick):visual.Position(this);
             Vector3 aft = ballistics!=null?ballistics.AftAt(SDService.Tick):(visual.source - visual.destination).Yto0().normalized;
             if (aft.sqrMagnitude < .5f) aft = Vector3.forward;
-            EagleBombPresentation.Draw(head, aft, Map, Smoke);
+            EagleBombPresentation.Draw(head, aft, Map, Canister, gas: def.defName == EagleGas.Canister);
         }
         protected override bool CheckForCollisionBetween()
         {
@@ -445,7 +449,7 @@ namespace SuperDestroyer
             // Let native overhead ImpactSomething handle CE blockers and
             // ordinary roof collapse before the kinetic hit and pressure wave.
             if (Rocket) return false;
-            if (Smoke)
+            if (Canister)
             {
                 // Shields have already run. Vent at the normal arrival tick,
                 // before the native overhead path can collapse a thin roof.
@@ -460,8 +464,8 @@ namespace SuperDestroyer
         public override void Impact(Thing hitThing)
         {
             if (impactEntered || Destroyed || Map == null) return;
-            // Smoke vents and cluster splits happen above the contact path.
-            if (Smoke || Cluster) { Effects.ShieldOrRoofStops++; Destroy(); return; }
+            // Canister vents and cluster splits happen above the contact path.
+            if (Canister || Cluster) { Effects.ShieldOrRoofStops++; Destroy(); return; }
             IntVec3 cell = ExactPosition.ToIntVec3();
             if (!cell.InBounds(Map)) { Destroy(); return; }
             if (ExactPosition.y > CollisionVertical.WallCollisionHeight + .1f

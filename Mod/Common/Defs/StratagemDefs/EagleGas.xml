@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SuperDestroyer.StratagemDef>
+    <defName>SD_EagleGas</defName>
+    <label>Eagle Gas Airstrike</label>
+    <kind>EagleGas</kind>
+    <inclusionCost>650</inclusionCost>
+    <category>Eagle</category>
+    <role>Four gas canisters cover a line across your throw. Gas injures and disorients, slowing movement and weakening armor.</role>
+    <code>URLR</code>
+    <iconPath>UI/EagleGas</iconPath>
+    <cooldownTicks>900</cooldownTicks>
+    <callInTicks>120</callInTicks>
+    <effectTicks>78</effectTicks>
+    <footprintRadius>28.8</footprintRadius>
+  </SuperDestroyer.StratagemDef>
+</Defs>
