@@ -13,7 +13,7 @@
 
 The public build uses `mow.superdestroyer`, resolves `mow.seafweapons.lite` through the player-facing ID and includes the Pelican under the same ship package. The retired music track is absent from both variants.
 
-After configuring the build environment below, run `python Workshop/build.py ../workshop-overlay` to compile both backends in a temporary copy. Apply the files from that new folder to a clean copy of the pinned player package. The default build still reproduces the original developer package.
+After configuring the build environment below, run `python Workshop/build.py ../workshop-overlay` to compile both backends in a temporary copy. Apply the files from that new folder, including the current license and third-party notices, to a clean copy of the pinned player package. The default build still reproduces the original developer package.
 
 [Workshop inputs and hashes](Workshop/manifest.json) identify the player ZIP and the changed files, including the external native icon and preview. The artwork is distributed separately.
 
@@ -89,9 +89,9 @@ Run `python .\build.py` with all three paths set to compile both backends. Each 
 
 ## Reuse and credit
 
-The [Super Destroyer Attribution License 1.0](LICENSE) is a custom permissive license based on MIT. Keep the license with copies. When publicly distributing a substantial portion of the project, credit the original author and link back in the listing description or repository README. For example, you can use the following line.
+[Super Destroyer](https://github.com/Masterofworlds22/Super-Destroyer) by **Masterofworlds22** uses [CC BY-NC-ND 4.0 with additional permissions](LICENSE) for the original material covered by the license. You can share it unchanged for noncommercial purposes with credit and the required notices.
 
-> Includes work from [Super Destroyer](https://github.com/Masterofworlds22/Super-Destroyer) by Masterofworlds22.
+You can publish free translations, compatibility patches and original add-ons that require this mod. Freely accessible monetized gameplay videos, livestreams and voluntary tips are welcome. Paid copies, paywalls and paid early access are outside these permissions.
 
 The license applies to the project's own material. See [third-party notices](THIRD_PARTY_NOTICES.md) for exclusions, data sources and dependency information.
 

@@ -1,4 +1,6 @@
 {
+  "archive": "mow.superdestroyer-0.4.96.1-RW1.7.zip",
+  "archiveSha256": "a9a3afdb06177e12775e839deb3804b15cc0b37819f8df29c7d733f4d75cdfb5",
   "files": {
     "About/About.xml": "8004feeb28959c3251f8e5a70d046b68371929b8fb6398a1a31f05910e501f95",
     "About/ModIcon.png": "cc2d8b9d1008f61abebd08a16c9dc4cacaee9403dbc1caf1109797376ba8541b",
@@ -7,6 +9,8 @@
     "CE/Assemblies/PelicanConcept.pdb": "3063a6e4a93ed0a91a8091d3deba5b963af60444ca51fe25aa37d70299bc2e01",
     "CE/Assemblies/SuperDestroyer.dll": "fa3c93fef574355f18f7b82e0391a92ef19120ffedc8fcfebd9a338827e6ef4d",
     "CE/Assemblies/SuperDestroyer.pdb": "9f9c5f27d0455486e42b3823327595f8f8479e6ac54f2ed7e61b1b289209d425",
+    "LICENSE": "cf1fc6fa9a88035e06e61af70cf36397f7672025639a569116b0606b9a815634",
+    "THIRD_PARTY_NOTICES.md": "9ef4e7ad4adf32b71d5ad09969f544fc39dc055587645c94a08d275b54a6deb8",
     "Vanilla/Assemblies/PelicanConcept.dll": "519e51534c598e2bd351cd6193e31c6c86be53f689774a57dcff5962c655f8ad",
     "Vanilla/Assemblies/PelicanConcept.pdb": "6a04294aaf68516f8e79e9ef26ad4fc667ec76f3085396b9d9ab15bd50e27a25",
     "Vanilla/Assemblies/SuperDestroyer.dll": "728100fc579e06f87d12a4670a166244d0cb401468600f4eee710a96538bd706",
@@ -24,6 +28,7 @@
     "Vanilla/Assemblies/SuperDestroyer.pdb": "Build/Vanilla/SuperDestroyer.pdb"
   },
   "packageId": "mow.superdestroyer",
+  "payload": "dea7a0c818452cc194aaae14e2f3a61f3c66a0726e83ea5a62c1843d49b8b7ad",
   "player": "SuperDestroyer-0.4.96.1-RW1.7.zip",
   "playerSha256": "34a5383abdfb823520d346284178b85b5669168fa3748fb8d6254cac6f1ffd1b",
   "sources": {
