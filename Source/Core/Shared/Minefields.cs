@@ -8,6 +8,7 @@ namespace SuperDestroyer
     public sealed class SDMineFlight : IExposable
     {
         public IntVec3 from, to;
+        public Vector3 outlet;
         public int callId, start, end;
         public Pawn owner;
         public StratagemKind kind;
@@ -15,6 +16,7 @@ namespace SuperDestroyer
         public void ExposeData()
         {
             Scribe_Values.Look(ref from, "from");
+            Scribe_Values.Look(ref outlet, "sdMineOutlet");
             Scribe_Values.Look(ref to, "to");
             Scribe_Values.Look(ref callId, "field");
             Scribe_Values.Look(ref start, "start");
@@ -63,10 +65,11 @@ namespace SuperDestroyer
             }
         }
 
-        internal void Throw(Building_SDMineDispenser source, IntVec3 target, int tick, int duration)
+        internal void Throw(Building_SDMineDispenser source, IntVec3 target, int tick, int duration, int port)
         {
             if (!target.InBounds(map) || !GenSight.LineOfSight(source.Position, target, map, true)) return;
             flights.Add(new SDMineFlight { from = source.Position, to = target, callId = source.callId,
+                outlet = SentryPresentation.MineOutlet(source, port),
                 kind = source.kind, owner = source.owner, start = tick, end = tick + duration });
         }
 

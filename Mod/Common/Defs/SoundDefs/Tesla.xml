@@ -3,16 +3,34 @@
   <SoundDef>
     <defName>SD_TeslaPrime</defName>
     <context>MapOnly</context>
-    <maxVoices>6</maxVoices>
-    <maxSimultaneous>6</maxSimultaneous>
+    <maxVoices>6</maxVoices><maxSimultaneous>6</maxSimultaneous>
     <subSounds><li>
       <onCamera>false</onCamera>
       <grains>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/LaserStart</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/TeslaPrime01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/TeslaPrime02</clipPath></li>
       </grains>
-      <volumeRange>29</volumeRange>
-      <pitchRange>1.65</pitchRange>
-      <distRange>4~38</distRange>
+      <volumeRange>28</volumeRange><pitchRange>1</pitchRange>
+      <distRange>4~42</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_TeslaArc</defName>
+    <context>MapOnly</context>
+    <maxVoices>5</maxVoices><maxSimultaneous>5</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/TeslaArc01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/TeslaArc02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/TeslaArc03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/TeslaArc04</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/TeslaArc05</clipPath></li>
+      </grains>
+      <volumeRange>36~41</volumeRange><pitchRange>.96~1.04</pitchRange>
+      <distRange>9~63</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
     </li></subSounds>
   </SoundDef>
 </Defs>

@@ -75,7 +75,7 @@ namespace SuperDestroyer
             {
                 if (pressed) return;
                 pressed = true;
-                SentrySupport.Cue("SD_MinePressure", Map, DrawPos);
+                SentrySupport.Cue(kind == StratagemKind.MineAT ? "SD_MineATPressure" : "SD_MinePressure", Map, DrawPos);
             }
             else if (pressed) Map.GetComponent<MapComponent_SDMinefields>().Trigger(this);
         }

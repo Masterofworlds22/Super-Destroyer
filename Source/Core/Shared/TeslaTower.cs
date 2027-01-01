@@ -92,7 +92,7 @@ namespace SuperDestroyer
             lastEmissionTick = now;
             emittedShots++;
             lastEmissionSource = SentryPresentation.Coil(this);
-            SentrySupport.Cue("Explosion_EMP", Map, DrawPos);
+            SentrySupport.Cue("SD_TeslaArc", Map, DrawPos);
 
             var first = target;
             IntVec3 cell = target.Position;

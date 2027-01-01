@@ -45,7 +45,7 @@
         <interceptNonHostileProjectiles>true</interceptNonHostileProjectiles>
         <interceptOutgoingProjectiles>false</interceptOutgoingProjectiles>
         <color>(1, 0.76, 0.23)</color>
-        <activeSound>BulletShield_Ambience</activeSound>
+        <activeSound>SD_RelayLoop</activeSound>
         <hitPoints>6000</hitPoints>
         <startWithMaxHitPoints>false</startWithMaxHitPoints>
         <hitPointsRestoreInstantlyAfterCharge>false</hitPointsRestoreInstantlyAfterCharge>

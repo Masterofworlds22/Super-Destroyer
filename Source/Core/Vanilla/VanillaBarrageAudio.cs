@@ -165,9 +165,7 @@ namespace SuperDestroyer
             if (group.inputs >= inputLimit || group.sealedInputs) { result = null; return false; }
             if (hit.role == "Orbital120Incoming" && group.voices.Any(v => v.owned120Inputs.Any(i => i.shell == hit.shell && i.projectile == hit.projectile)))
             { result = null; return false; }
-            int take = -1;
-            AudioClip recording = hit.role == "AirstrikeImpact"
-                ? AirstrikeImpactMix.Select(hit.call, hit.shell, out take) : clip;
+            AudioClip recording = AirstrikeImpactMix.Select(hit.call, hit.shell, hit.role, clip, out int take);
             float[] input = hit.pcm ?? ResidentMono(recording);
             if (take >= 0) input = AirstrikeImpactMix.Prepare(take, input, group.inputs);
             if (input == null || input.Length == 0 || input.Length > SampleRate * 20) { result = null; return false; }

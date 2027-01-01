@@ -63,7 +63,8 @@ namespace SuperDestroyer
                     properties.SetColor("_Color", color);
                     HellpodAperture.Draw(pod.Art, RelayArt.lights, properties, well, local,
                         Vector2.right * EmitterSize, Vector2.up * EmitterSize);
-                    var light = well + Vector3.forward * .71f;
+                    // The active socket is at row 111.6 in the registered projector scan.
+                    var light = well + Vector3.forward * (local.y + (.5f - 111.6f / 512f) * EmitterSize);
                     float w = 1.8f + .13f * Mathf.Sin(elapsed * .079f);
                     Plane(RelayArt.glow, light, 0, new Vector3(w, 1, w), new Color(1f, .7f, .15f, .44f));
                 }

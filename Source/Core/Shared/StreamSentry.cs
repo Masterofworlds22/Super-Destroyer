@@ -153,7 +153,7 @@ namespace SuperDestroyer
                 return;
             }
             if (firingSustain == null || firingSustain.Ended)
-                firingSustain = SoundDef.Named(kind == StratagemKind.SentryLaser ? "SD_SentryLaserLoop" : "Flamethrower_Firing").TrySpawnSustainer(
+                firingSustain = SoundDef.Named(kind == StratagemKind.SentryLaser ? "SD_SentryLaserLoop" : "SD_FlameLoop").TrySpawnSustainer(
                     SoundInfo.InMap(new TargetInfo(Position, Map), MaintenanceType.PerTick));
             firingSustain?.Maintain();
         }

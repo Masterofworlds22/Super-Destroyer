@@ -9,7 +9,7 @@
       <damageDef>Bomb</damageDef><damageAmountBase>260</damageAmountBase>
       <speed>20</speed><flyOverhead>true</flyOverhead>
       <explosionRadius>4.5</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
-      <soundExplode>MortarBomb_Explode</soundExplode><soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundExplode>SD_MortarImpact</soundExplode><soundImpactAnticipate>SD_MortarFlight</soundImpactAnticipate>
       <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof><screenShakeFactor>0.65</screenShakeFactor>
     </projectile>
   </ThingDef>

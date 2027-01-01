@@ -7,7 +7,7 @@ namespace SuperDestroyer
     {
         // RimWorld 1.7's compatibility mesh rebuild can discard all but the
         // first submesh. These three tiny, cached layers are independent.
-        static Mesh silhouette, casing, stripe, rocket;
+        static Mesh silhouette, casing, stripe;
         static Material outline, body, band;
         static readonly MaterialPropertyBlock paint = new MaterialPropertyBlock();
 
@@ -64,32 +64,48 @@ namespace SuperDestroyer
             Graphics.DrawMesh(mesh, matrix, mat, 0, null, 0, paint);
         }
 
-        internal static void DrawRocket(Vector3 nose, Vector3 axis, Map map)
+        [StaticConstructorOnStartup]
+        static class Ordnance
         {
-            if (silhouette == null) Prepare();
-            if (rocket == null)
-                rocket = Polygon("SD_110mm", new Vector2(0, 0), new Vector2(-.11f, .30f),
-                    new Vector2(-.11f, .87f), new Vector2(-.22f, 1.12f), new Vector2(.22f, 1.12f),
-                    new Vector2(.11f, .87f), new Vector2(.11f, .30f));
-            var facing = Quaternion.AngleAxis((-axis).AngleFlat(), Vector3.up);
-            var at = nose.WithY(Effects.SignalDrawAltitude + .004f);
-            var tint = Tint(map);
-            DrawLayer(rocket, Matrix4x4.TRS(at, facing, Vector3.one), outline, new Color(.08f, .09f, .10f) * tint);
-            DrawLayer(rocket, Matrix4x4.TRS(at - axis * .08f, facing, new Vector3(.67f, 1, .89f)),
-                body, new Color(.84f, .85f, .80f) * tint);
-            DrawLayer(stripe, Matrix4x4.TRS(at, facing, new Vector3(.31f, 1, 1.13f)), band, goldStripe * tint);
+            internal static readonly Material rocket = Scan("110"), cluster = Scan("ClusterCase"),
+                gas = Scan("GasCase"), smoke = Scan("SmokeCase"), napalm = Scan("NapalmCase");
+
+            static Material Scan(string type)
+            {
+                Material m = Layer("SD_Eagle" + type, 2);
+                m.mainTexture = ContentFinder<Texture2D>.Get("Effects/Eagle" + type);
+                return m;
+            }
         }
 
-        static readonly Color goldStripe = new Color(1f, .71f, .14f);
+        // Scans face up and have transparent margins. Register the tip,
+        // preserving the projectile's flight path, depth and lighting.
+        static void DrawRound(Vector3 nose, Vector3 forward, float length, float coverage, Material image, Map map)
+        {
+            Vector3 center = (nose - forward * (length * .5f)).WithY(Effects.SignalDrawAltitude + .004f);
+            float size = length / coverage;
+            DrawLayer(MeshPool.plane10, Matrix4x4.TRS(center, Quaternion.AngleAxis(forward.AngleFlat(), Vector3.up),
+                new Vector3(size, 1, size)), image, Tint(map));
+        }
+
+        internal static void DrawRocket(Vector3 nose, Vector3 axis, Map map)
+            => DrawRound(nose, axis, 1.12f, 456f / 512f, Ordnance.rocket, map);
+
         internal static void Draw(Vector3 nose, Vector3 aft, Map map, bool smoke = false, bool cluster = false, bool gas = false, bool napalm = false)
         {
+            if (gas || napalm || smoke || cluster)
+            {
+                var image = gas ? Ordnance.gas : napalm ? Ordnance.napalm : cluster ? Ordnance.cluster : Ordnance.smoke;
+                DrawRound(nose, -aft, cluster ? 1.38f : napalm ? 1.45f : 1.24f, 449f / 512f, image, map);
+                return;
+            }
             if (silhouette == null) Prepare();
             var matrix = Matrix4x4.TRS(nose.WithY(Effects.SignalDrawAltitude + .004f),
-                Quaternion.AngleAxis(aft.AngleFlat(), Vector3.up), cluster ? new Vector3(.65f, 1f, 1.38f) : smoke ? new Vector3(.63f, 1f, 1.24f) : new Vector3(.75f, 1f, 1.45f));
+                Quaternion.AngleAxis(aft.AngleFlat(), Vector3.up), new Vector3(.75f, 1f, 1.45f));
             Color tint = Tint(map);
             DrawLayer(silhouette, matrix, outline, new Color(.13f, .14f, .12f) * tint);
-            DrawLayer(casing, matrix, body, (napalm ? new Color(.35f, .38f, .33f) : gas ? new Color(.37f, .44f, .25f) : cluster ? new Color(.43f, .46f, .49f) : smoke ? new Color(.56f, .63f, .71f) : new Color(.62f, .66f, .46f)) * tint);
-            DrawLayer(stripe, matrix, band, (napalm ? new Color(1f, .31f, .08f) : gas ? new Color(.84f, 1f, .21f) : cluster ? new Color(1f, .59f, .1f) : smoke ? Color.white : new Color(1f, .84f, .24f)) * tint);
+            DrawLayer(casing, matrix, body, new Color(.62f, .66f, .46f) * tint);
+            DrawLayer(stripe, matrix, band, new Color(1f, .84f, .24f) * tint);
         }
     }
 }

@@ -88,7 +88,7 @@ namespace SuperDestroyer
         // Missing-version saves retain the old release-centered aircraft route.
         public static int PassTick(CallRecord call)
             => call?.kind == StratagemKind.EagleGas ? (call.airstrike?.firstReleaseTick ?? call.startTick) + EagleGas.PassDelay
-                : call?.kind == StratagemKind.RocketPods ? (call.airstrike?.firstReleaseTick ?? call.startTick) + EagleRockets.PassDelay
+                : call?.kind == StratagemKind.RocketPods ? EagleRockets.PassTick(call)
                 : call?.kind == StratagemKind.ClusterBomb ? (call.airstrike?.firstReleaseTick ?? call.startTick) + EagleCluster.PassDelay
                 : (call?.airstrike?.firstReleaseTick ?? call?.startTick ?? 0) + (ShotCount-1)*ReleaseIntervalTicks/2
                 + (call?.airstrike?.version>=2 ? Math.Max(1,call.airstrike.flightTicks) : 0);

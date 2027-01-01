@@ -18,45 +18,60 @@
   </SoundDef>
   <SoundDef>
     <defName>SD_AirburstIncoming</defName>
-    <context>MapOnly</context><maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
     <subSounds><li>
       <onCamera>false</onCamera>
       <grains>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital120Incoming01</clipPath></li>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital120Incoming02</clipPath></li>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital120Incoming03</clipPath></li>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital120Incoming04</clipPath></li>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/Orbital120Incoming05</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstIncoming01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstIncoming02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstIncoming03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstIncoming04</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstIncoming05</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstIncoming06</clipPath></li>
       </grains>
-      <volumeRange>17~21</volumeRange><pitchRange>1.3~1.45</pitchRange>
-      <repeatMode>NeverLastHalf</repeatMode><distRange>25~250</distRange>
+      <volumeRange>18~22</volumeRange><pitchRange>1</pitchRange>
+      <distRange>25~250</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
     </li></subSounds>
   </SoundDef>
   <SoundDef>
     <defName>SD_AirburstSplit</defName>
-    <context>MapOnly</context><maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
     <subSounds><li>
       <onCamera>false</onCamera>
       <grains>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketImpact</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstSplit01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstSplit02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstSplit03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstSplit04</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstSplit05</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstSplit06</clipPath></li>
       </grains>
-      <volumeRange>44~49</volumeRange><pitchRange>1.16~1.27</pitchRange>
+      <volumeRange>44~49</volumeRange><pitchRange>.96~1.04</pitchRange>
       <distRange>16~125</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
     </li></subSounds>
   </SoundDef>
   <SoundDef>
     <defName>SD_AirburstImpact</defName>
-    <context>MapOnly</context><maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
     <subSounds><li>
       <onCamera>false</onCamera>
       <grains>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonImpact</clipPath></li>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonImpact02</clipPath></li>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonImpact03</clipPath></li>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonImpact04</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstImpact01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstImpact02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstImpact03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstImpact04</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstImpact05</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstImpact06</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/AirburstImpact07</clipPath></li>
       </grains>
-      <volumeRange>21~26</volumeRange><pitchRange>0.85~1.11</pitchRange>
-      <repeatMode>NeverLastHalf</repeatMode><distRange>10~92</distRange>
+      <volumeRange>19~23</volumeRange><pitchRange>0.9~1.11</pitchRange>
+      <distRange>10~92</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
     </li></subSounds>
   </SoundDef>
 </Defs>

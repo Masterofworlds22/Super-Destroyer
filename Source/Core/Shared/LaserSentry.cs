@@ -46,13 +46,13 @@ namespace SuperDestroyer
                         var ignore = new List<Thing> { this };
 #if SD_CE
                         GenExplosionCE.DoExplosion(Position, Map, LaserBlastRadius, DamageDefOf.Bomb, this,
-                            damAmount: 300, armorPenetration: 120f, weapon: def, damageFalloff: true,
+                            explosionSound: SoundDef.Named("SD_BeamOverload"), damAmount: 300, armorPenetration: 120f, weapon: def, damageFalloff: true,
                             ignoredThings: ignore, falloffCurve: new SimpleCurve {
                                 new CurvePoint(0f, 1f), new CurvePoint(1.125f, 1f),
                                 new CurvePoint(2.7f, .55f), new CurvePoint(LaserBlastRadius, .2f) });
 #else
                         GenExplosion.DoExplosion(Position, Map, LaserBlastRadius, DamageDefOf.Bomb, this,
-                            damAmount: 300, weapon: def, damageFalloff: true, ignoredThings: ignore);
+                            explosionSound: SoundDef.Named("SD_BeamOverload"), damAmount: 300, weapon: def, damageFalloff: true, ignoredThings: ignore);
 #endif
                     }
                 }

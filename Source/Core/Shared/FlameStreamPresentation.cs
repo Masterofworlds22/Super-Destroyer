@@ -12,6 +12,8 @@ namespace SuperDestroyer
             float power = age < 7 ? 1f : .15f + .24f * Mathf.Clamp01(gun.IgnitionTicks / 60f);
             Vector3 lip = SentryPresentation.MuzzleFor(gun, 0).WithY(Effects.SignalDrawAltitude);
             Vector3 along = Vector3.forward.RotatedBy(gun.AimAngle);
+            // The igniter sits ten pixels forward of the projectile socket.
+            lip += along * .039f;
             float n = Unit(gun.thingIDNumber + SDService.Tick / 2);
             float length = power * (.57f + .31f * n);
             try

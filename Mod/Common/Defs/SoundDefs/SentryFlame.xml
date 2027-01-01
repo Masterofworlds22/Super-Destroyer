@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>SD_FlameIgnition</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/FlameIgnition01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/FlameIgnition02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/FlameIgnition03</clipPath></li>
+      </grains>
+      <volumeRange>22~26</volumeRange><pitchRange>.96~1.04</pitchRange>
+      <distRange>8~52</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_FlameLoop</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
+    <sustain>true</sustain>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainStartSound>SD_FlameIgnition</sustainStartSound>
+    <sustainStopSound>SD_FlameRelease</sustainStopSound>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/FlameLoop</clipPath></li>
+      </grains>
+      <volumeRange>29</volumeRange><pitchRange>0.99~1.01</pitchRange>
+      <distRange>8~56</distRange>
+      <muteWhenPaused>true</muteWhenPaused>
+      <sustainAttack>0.12</sustainAttack><sustainRelease>0.13</sustainRelease>
+      <sustainLoop>true</sustainLoop>
+      <randomStartPoint>true</randomStartPoint>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_FlameRelease</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/FlameRelease01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/FlameRelease02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/FlameRelease03</clipPath></li>
+      </grains>
+      <volumeRange>15~17</volumeRange><pitchRange>.96~1.04</pitchRange>
+      <distRange>8~52</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

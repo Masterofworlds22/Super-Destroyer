@@ -1,50 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- The rising electrical clamp peaks at 1.65 s. At 1.32 pitch the
-       transient meets the fire cue after 75 ticks at normal speed. -->
   <SoundDef>
     <defName>SD_RailCharge</defName>
     <context>MapOnly</context>
-    <maxVoices>6</maxVoices>
-    <maxSimultaneous>6</maxSimultaneous>
+    <maxVoices>6</maxVoices><maxSimultaneous>6</maxSimultaneous>
     <subSounds><li>
       <onCamera>false</onCamera>
       <grains>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/LaserStart</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RailCharge01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RailCharge02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RailCharge03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RailCharge04</clipPath></li>
       </grains>
-      <volumeRange>54</volumeRange>
-      <pitchRange>1.32</pitchRange>
+      <volumeRange>48</volumeRange><pitchRange>1</pitchRange>
       <distRange>25~250</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
     </li></subSounds>
   </SoundDef>
   <SoundDef>
     <defName>SD_RailFire</defName>
     <context>MapOnly</context>
-    <maxVoices>6</maxVoices>
-    <maxSimultaneous>6</maxSimultaneous>
+    <maxVoices>6</maxVoices><maxSimultaneous>6</maxSimultaneous>
     <subSounds><li>
       <onCamera>false</onCamera>
       <grains>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/LaserEnd</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RailFire01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RailFire02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RailFire03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RailFire04</clipPath></li>
       </grains>
-      <volumeRange>75</volumeRange>
-      <pitchRange>0.80~0.85</pitchRange>
+      <volumeRange>73</volumeRange><pitchRange>0.98~1.02</pitchRange>
       <distRange>25~250</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
     </li></subSounds>
   </SoundDef>
   <SoundDef>
     <defName>SD_RailImpact</defName>
     <context>MapOnly</context>
-    <maxVoices>6</maxVoices>
-    <maxSimultaneous>6</maxSimultaneous>
+    <maxVoices>6</maxVoices><maxSimultaneous>6</maxSimultaneous>
     <subSounds><li>
       <onCamera>false</onCamera>
       <grains>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryAutocannonImpact</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RailImpact01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RailImpact02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RailImpact03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/RailImpact04</clipPath></li>
       </grains>
-      <volumeRange>58</volumeRange>
-      <pitchRange>1.14~1.22</pitchRange>
+      <volumeRange>60</volumeRange><pitchRange>.96~1.04</pitchRange>
       <distRange>15~200</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
     </li></subSounds>
   </SoundDef>
 </Defs>

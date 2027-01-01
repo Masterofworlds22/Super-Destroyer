@@ -2,28 +2,107 @@
 <Defs>
   <SoundDef>
     <defName>SD_PodsFire</defName>
-    <context>MapOnly</context><maxVoices>6</maxVoices><maxSimultaneous>6</maxSimultaneous>
+    <context>MapOnly</context>
+    <maxVoices>8</maxVoices><maxSimultaneous>8</maxSimultaneous>
     <subSounds><li>
       <onCamera>false</onCamera>
       <grains>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot</clipPath></li>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot02</clipPath></li>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot03</clipPath></li>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot04</clipPath></li>
-        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketShot05</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsFire01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsFire02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsFire03</clipPath></li>
       </grains>
-      <volumeRange>46~52</volumeRange><pitchRange>0.92~1.02</pitchRange>
-      <repeatMode>NeverLastHalf</repeatMode><distRange>26~130</distRange>
+      <volumeRange>40~44</volumeRange><pitchRange>.99~1.01</pitchRange>
+      <distRange>27~130</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_PodsRush</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsRush01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsRush02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsRush03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsRush04</clipPath></li>
+      </grains>
+      <volumeRange>39~42</volumeRange><pitchRange>.99~1.01</pitchRange>
+      <distRange>27~130</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_PodsHitFirst</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitFirst01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitFirst02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitFirst03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitFirst04</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitFirst05</clipPath></li>
+      </grains>
+      <volumeRange>49~52</volumeRange><pitchRange>.992~1.008</pitchRange>
+      <distRange>16~112</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_PodsHitMiddle</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitMiddle01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitMiddle02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitMiddle03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitMiddle04</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitMiddle05</clipPath></li>
+      </grains>
+      <volumeRange>49~52</volumeRange><pitchRange>.992~1.008</pitchRange>
+      <distRange>16~112</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_PodsHitLast</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitLast01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitLast02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitLast03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitLast04</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsHitLast05</clipPath></li>
+      </grains>
+      <volumeRange>49~52</volumeRange><pitchRange>.992~1.008</pitchRange>
+      <distRange>16~112</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
     </li></subSounds>
   </SoundDef>
   <SoundDef>
     <defName>SD_PodsImpact</defName>
-    <context>MapOnly</context><maxVoices>9</maxVoices><maxSimultaneous>9</maxSimultaneous>
+    <context>MapOnly</context>
+    <maxVoices>12</maxVoices><maxSimultaneous>12</maxSimultaneous>
     <subSounds><li>
       <onCamera>false</onCamera>
-      <grains><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SentryRocketImpact</clipPath></li></grains>
-      <volumeRange>28~37</volumeRange><pitchRange>0.84~1.07</pitchRange>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsImpact01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsImpact02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsImpact03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsImpact04</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/PodsImpact05</clipPath></li>
+      </grains>
+      <volumeRange>14~18</volumeRange><pitchRange>0.95~1.04</pitchRange>
       <distRange>12~100</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
     </li></subSounds>
   </SoundDef>
 </Defs>

@@ -12,7 +12,7 @@
       <armorPenetrationBase>-1</armorPenetrationBase>
       <speed>1</speed><flyOverhead>false</flyOverhead><explosionDelay>0</explosionDelay>
       <explosionRadius>3.9</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
-      <soundExplode>SD_PodsImpact</soundExplode><screenShakeFactor>0.33</screenShakeFactor>
+      <soundExplode>SD_MineATImpact</soundExplode><screenShakeFactor>0.33</screenShakeFactor>
       <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
     </projectile>
   </ThingDef>

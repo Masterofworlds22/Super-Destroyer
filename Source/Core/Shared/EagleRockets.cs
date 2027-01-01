@@ -10,9 +10,23 @@ namespace SuperDestroyer
     internal static class EagleRockets
     {
         internal const string ProjectileDef = "SD_Eagle110Rocket";
-        internal const int FlightTicks = 24, ShotCount = 6, PassDelay = 68;
-        // A short ripple between rails keeps each CE explosion independent.
-        internal static int Offset(int i) => i / 2 * 14 + i % 2 * 5;
+        internal const int FlightTicks = 24, ShotCount = 6;
+        // Keep the projected last release behind even a target 12 cells short
+        // of a northbound pass. Its rockets must overtake the Eagle.
+        const int FastPassVersion = 3;
+        const float AircraftSpeed = .9f * (90f / Effects.EagleFlybyTicks);
+
+        internal static int PassTick(CallRecord call)
+        {
+            var plan = call.airstrike;
+            // V2 flights retain both their saved speed and original audio anchor.
+            return (plan?.firstReleaseTick ?? call.startTick)
+                + (plan != null && plan.version < FastPassVersion ? 68 : 56);
+        }
+
+        // New plans fire both wings together. The three attacks in the salvo
+        // are about 133 ms apart. Existing saves retain their recorded due ticks.
+        internal static int Offset(int i) => i / 2 * 8;
         internal static float SearchRadius => StratagemDef.For(StratagemKind.RocketPods).footprintRadius;
         internal static float HazardRadius => SearchRadius + 1f + 4f;
 
@@ -20,6 +34,7 @@ namespace SuperDestroyer
         {
             var plan = call.airstrike = new EagleAirstrikeState
             {
+                version = FastPassVersion, aircraftCellsPerTick = AircraftSpeed,
                 firstReleaseTick = call.startTick, approachStartTick = Effects.BeaconLandingTick(call),
                 flightHeading = heading, throwHeading = heading, flightTicks = FlightTicks,
                 frozenCenter = call.beacon.ToVector3Shifted()
@@ -40,8 +55,6 @@ namespace SuperDestroyer
             Vector3 right = new Vector3(forward.z, 0f, -forward.x);
             // The inner pylons are at x=180 and 332 on the 512px painting.
             int i = shot.index;
-            float side = (i & 1) == 0 ? -1f : 1f;
-            shot.source += right * (side * (76f / 512f) * Effects.EagleSpriteSize) + forward * .44f;
             // If the initial lock was lost before opening fire, search once
             // more. A committed ripple never jumps to a second victim.
             if (i == 0 && !OrbitalRailcannon.ValidLock(call, SearchRadius))
@@ -57,28 +70,57 @@ namespace SuperDestroyer
             // Center hits alternating with a tight bracket around the target.
             // No off-map rounds snapped back to the last playable cell.
             IntVec3 center = call.lastPosition.ToIntVec3();
-            if ((i & 1) != 0)
-            {
-                // Snap one axis, then rotate it. Independent rounding would
-                // put a side round on top of the forward round at 45 degrees.
-                IntVec3 ahead = Mathf.Abs(forward.x) > Mathf.Abs(forward.z)
-                    ? new IntVec3(forward.x > 0 ? 1 : -1, 0, 0)
-                    : new IntVec3(0, 0, forward.z > 0 ? 1 : -1);
-                IntVec3 flank = new IntVec3(ahead.z, 0, -ahead.x);
-                center += i == 1 ? flank : i == 3 ? new IntVec3(-flank.x, 0, -flank.z) : ahead;
-            }
-            shot.destination = center.ToVector3Shifted();
+            // Snap one axis, then rotate it. Independent rounding would put
+            // the flank on the forward cell at 45 degrees.
+            IntVec3 ahead = Mathf.Abs(forward.x) > Mathf.Abs(forward.z)
+                ? new IntVec3(forward.x > 0 ? 1 : -1, 0, 0)
+                : new IntVec3(0, 0, forward.z > 0 ? 1 : -1);
+            IntVec3 bracket = i < 2 ? new IntVec3(ahead.z, 0, -ahead.x)
+                : i < 4 ? new IntVec3(-ahead.z, 0, ahead.x) : ahead;
+            bool outer = (i & 1) != 0;
+            float side = outer ? 1f : -1f;
+            // Assign the bracket to the nearer wing so the pair never
+            // crosses. Preserve wing order for older staggered flights.
+            if (plan.shots[i ^ 1].dueTick == shot.dueTick && right.x * bracket.x + right.z * bracket.z < 0f)
+                side = -side;
+            // Outer, lower and inner tube centers from the two pod meshes.
+            // Record the actual socket so projectile, trail and reload agree.
+            float socket = plan.version < FastPassVersion ? 76f : 76f + (1 - i / 2) * 9.19f;
+            shot.source += (side * socket * right + 32.18f * forward) * (Effects.EagleSpriteSize / 512f);
+            shot.destination = (outer ? center + bracket : center).ToVector3Shifted();
             if (i + 1 == plan.shots.Count) call.target = null;
         }
 
         internal static void Report(CallRecord call, EagleAirstrikeShot shot, Map map)
         {
-            // One report per pair, including the case where only the second
-            // missile is valid. Earlier launch ticks survive a save/reload.
-            if ((shot.index & 1) != 0 && call.airstrike.shots[shot.index - 1].launchTick >= 0) return;
-            call.airstrike.releaseAudioIssued = true;
-            Vector3 origin = EagleAirstrikes.AircraftGroundPosition(call, shot.launchTick);
-            Effects.PlayCue("SD_PodsFire", map, origin.ToIntVec3().ClampInsideMap(map).ToVector3Shifted());
+            // A successful launch, not a scheduled or failed attempt, owns
+            // the pair's report. The persisted flag owns the single fly-in rush.
+            EagleAirstrikeState plan = call.airstrike;
+            if ((shot.index & 1) != 0)
+            {
+                EagleAirstrikeShot first = plan.shots[shot.index - 1];
+                if (first.launchTick >= 0 && first.result != "native_launch_failed") return;
+            }
+            bool rush = !plan.releaseAudioIssued;
+            plan.releaseAudioIssued = true;
+            Vector3 origin = EagleAirstrikes.AircraftGroundPosition(call, shot.launchTick)
+                .ToIntVec3().ClampInsideMap(map).ToVector3Shifted();
+            Effects.PlayCue("SD_PodsFire", map, origin);
+            if (rush) Effects.PlayCue("SD_PodsRush", map, origin);
+        }
+
+        static void ReportHit(SDAirstrikeBomb rocket, IntVec3 cell)
+        {
+            // Both backends call Terminal before Contact. The first real hit
+            // from either rail owns this beat, even after a save or interception.
+            var plan = SDService.Registry?.GetCall(rocket.Visual?.callId ?? -1)?.airstrike;
+            int i = rocket.shotIndex;
+            if (plan == null || (uint)i >= ShotCount || plan.shots.Count != ShotCount
+                || plan.shots[i].projectileId != rocket.thingIDNumber
+                || plan.shots[i].state != EagleAirstrikeShotState.Impacted
+                || plan.shots[i ^ 1].state == EagleAirstrikeShotState.Impacted) return;
+            string cue = i < 2 ? "SD_PodsHitFirst" : i < 4 ? "SD_PodsHitMiddle" : "SD_PodsHitLast";
+            Effects.PlayCue(cue, rocket.Map, cell.ToVector3Shifted());
         }
 
         // Native overhead interception and roof handling have already run.
@@ -86,6 +128,8 @@ namespace SuperDestroyer
         // damage to a saved target which has moved away since launch.
         internal static void Contact(SDAirstrikeBomb rocket, IntVec3 cell, Thing owner)
         {
+            try { ReportHit(rocket, cell); }
+            catch (Exception e) { Log.Error("[SuperDestroyer] Rocket impact audio failed: " + e); }
             Map map = rocket.Map;
             Thing hit = cell.GetEdifice(map);
             if (hit == null)
@@ -113,7 +157,16 @@ namespace SuperDestroyer
         internal static Vector3 At(EagleBombBallistics path, int tick)
         {
             float t = path.ProgressAt(tick);
-            float eased = t * (.56f + .44f * t);
+            float initial = .56f;
+            if (path.cellsPerTick > EagleAirstrikes.AircraftCellsPerTick)
+            {
+                // The last pair has the shortest run. Carry enough forward
+                // velocity to leave the pylon even on a foreshortened pass.
+                float along = Vector3.Dot(path.destination - path.source, path.direction);
+                float lead = (path.cellsPerTick + .45f) * path.flightTicks;
+                initial = Mathf.Clamp(lead / Mathf.Max(1f, along), initial, 1f);
+            }
+            float eased = t * (initial + (1f - initial) * t);
             Vector3 p = Vector3.Lerp(path.source, path.destination, eased);
             return p.WithY(Effects.SignalDrawAltitude);
         }
@@ -125,7 +178,7 @@ namespace SuperDestroyer
             if (axis.sqrMagnitude < .5f) axis = path.direction;
             Vector3 p = At(path, SDService.Tick);
             EagleBombPresentation.DrawRocket(p, axis, rocket.Map);
-            EagleBlastRenderer.RocketMotor(rocket, p - axis * .74f, axis, 3f);
+            EagleBlastRenderer.RocketMotor(rocket, p - axis * .81f, axis, 3f);
         }
     }
 }

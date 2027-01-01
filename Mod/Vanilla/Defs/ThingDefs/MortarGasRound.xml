@@ -10,7 +10,7 @@
       <armorPenetrationBase>0</armorPenetrationBase>
       <speed>20</speed><flyOverhead>true</flyOverhead>
       <explosionRadius>0</explosionRadius>
-      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundImpactAnticipate>SD_MortarFlight</soundImpactAnticipate>
       <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
     </projectile>
   </ThingDef>

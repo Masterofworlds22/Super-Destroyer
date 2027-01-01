@@ -2,24 +2,135 @@
 <Defs>
   <SoundDef>
     <defName>SD_MineSalvo</defName>
-    <context>MapOnly</context><maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
     <subSounds><li>
       <onCamera>false</onCamera>
-      <grains><li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/BallThrow</clipPath></li></grains>
-      <volumeRange>29~35</volumeRange><pitchRange>0.86~1.05</pitchRange><distRange>7~82</distRange>
-    </li><li>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineSalvo01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineSalvo02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineSalvo03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineSalvo04</clipPath></li>
+      </grains>
+      <volumeRange>27~32</volumeRange><pitchRange>.96~1.04</pitchRange>
+      <distRange>7~82</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_MineATSalvo</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
+    <subSounds><li>
       <onCamera>false</onCamera>
-      <grains><li Class="AudioGrain_Clip"><clipPath>Misc/Trap/TrapSpring</clipPath></li></grains>
-      <volumeRange>15~19</volumeRange><pitchRange>0.82~1.12</pitchRange><distRange>7~82</distRange>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineATSalvo01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineATSalvo02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineATSalvo03</clipPath></li>
+      </grains>
+      <volumeRange>28~33</volumeRange><pitchRange>.96~1.04</pitchRange>
+      <distRange>7~82</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
     </li></subSounds>
   </SoundDef>
   <SoundDef>
     <defName>SD_MinePressure</defName>
-    <context>MapOnly</context><maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
     <subSounds><li>
       <onCamera>false</onCamera>
-      <grains><li Class="AudioGrain_Clip"><clipPath>Misc/Trap/TrapArm</clipPath></li></grains>
-      <volumeRange>29~34</volumeRange><pitchRange>1.24~1.32</pitchRange><distRange>10~70</distRange>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MinePressure01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MinePressure02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MinePressure03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MinePressure04</clipPath></li>
+      </grains>
+      <volumeRange>28~32</volumeRange><pitchRange>.96~1.04</pitchRange>
+      <distRange>10~70</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_MineATPressure</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineATPressure01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineATPressure02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineATPressure03</clipPath></li>
+      </grains>
+      <volumeRange>28~32</volumeRange><pitchRange>.96~1.04</pitchRange>
+      <distRange>10~70</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_MineRetract</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineRetract01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineRetract02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineRetract03</clipPath></li>
+      </grains>
+      <volumeRange>22~26</volumeRange><pitchRange>.96~1.04</pitchRange>
+      <distRange>8~60</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_MineAPImpact</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineAPImpact01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineAPImpact02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineAPImpact03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineAPImpact04</clipPath></li>
+      </grains>
+      <volumeRange>33~39</volumeRange><pitchRange>.96~1.04</pitchRange>
+      <distRange>10~89</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_MineATImpact</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineATImpact01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineATImpact02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineATImpact03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineATImpact04</clipPath></li>
+      </grains>
+      <volumeRange>42~47</volumeRange><pitchRange>.96~1.04</pitchRange>
+      <distRange>12~100</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_MineGasVent</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineGasVent01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineGasVent02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineGasVent03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineGasVent04</clipPath></li>
+      </grains>
+      <volumeRange>30~33</volumeRange><pitchRange>.96~1.04</pitchRange>
+      <distRange>9~65</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
     </li></subSounds>
   </SoundDef>
 </Defs>

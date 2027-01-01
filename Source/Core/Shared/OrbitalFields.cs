@@ -90,14 +90,19 @@ namespace SuperDestroyer
             if (map == Find.CurrentMap && !center.Fogged(map))
             {
                 var point = new TargetInfo(center, map);
-                if (gasSource == null) DefDatabase<SoundDef>.GetNamed("Explosion_EMP").PlayOneShot(point);
+                if (gasSource == null) DefDatabase<SoundDef>.GetNamed("SD_FieldEMS").PlayOneShot(point);
                 else
                 {
-                    DefDatabase<SoundDef>.GetNamed("SD_SmokeVent").PlayOneShot(point);
+                    string vent = gasSource.defName switch {
+                        "SD_MineGasDevice" => "SD_MineGasVent",
+                        "SD_MortarGas" => "SD_MortarGasVent",
+                        _ => "SD_FieldGas"
+                    };
+                    DefDatabase<SoundDef>.GetNamed(vent).PlayOneShot(point);
                     // Only air and orbital calls have a separate first-contact hiss.
                     if ((gasSource.defName == "SD_OrbitalGasShell" || gasSource.defName == EagleGas.Canister) &&
                         SDService.Registry?.GetCall(id)?.presentationFirstContactTick < 0)
-                        DefDatabase<SoundDef>.GetNamed("SD_SmokeRelease").PlayOneShot(point);
+                        DefDatabase<SoundDef>.GetNamed("SD_GasRelease").PlayOneShot(point);
                 }
                 Rand.PushState(unchecked(id * 397 ^ center.GetHashCode()));
                 try { FleckMaker.Static(center, map, FleckDefOf.ExplosionFlash, 5f); }

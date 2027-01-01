@@ -13,7 +13,7 @@
       <suppressionFactor>0</suppressionFactor><airborneSuppressionFactor>0</airborneSuppressionFactor><dangerFactor>0</dangerFactor>
       <speed>20</speed><flyOverhead>true</flyOverhead>
       <explosionRadius>0</explosionRadius>
-      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundImpactAnticipate>SD_MortarFlight</soundImpactAnticipate>
       <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
     </projectile>
   </ThingDef>

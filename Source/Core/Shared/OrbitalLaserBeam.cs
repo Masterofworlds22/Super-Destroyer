@@ -152,13 +152,14 @@ namespace SuperDestroyer
             {
                 if (heat > .08f)
                 {
-                    // The two exposed radiator banks brighten toward overload.
+                    // The two vent bones project to (239.4,152.2) and (272.7,152.2)
+                    // on the 512 px top-down scan. The muzzle is at (256,82).
                     float energy = heat * heat * (heat < .8f ? .86f : 1.2f + 1.75f * beat);
-                    Vector3 panel = lip - direction * .88f;
-                    Vector3 side = new Vector3(direction.z, 0, -direction.x) * .306f;
+                    Vector3 panel = lip - direction * .262f;
+                    Vector3 side = new Vector3(direction.z, 0, -direction.x) * .062f;
                     Color hot = new Color(energy, .13f * energy, .015f * energy);
-                    Plane(bloom, panel + side, rot, .34f, .86f, hot);
-                    Plane(bloom, panel - side, rot, .34f, .86f, hot);
+                    Plane(bloom, panel + side, rot, .142f, .25f, hot);
+                    Plane(bloom, panel - side, rot, .142f, .25f, hot);
                     if (heat >= .8f) Pool(panel, 2.1f, 1.9f, .16f + .36f * beat, .065f, .007f);
                 }
                 if (!firing) return;

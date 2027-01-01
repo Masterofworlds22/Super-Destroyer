@@ -92,17 +92,17 @@ namespace SuperDestroyer
             {
                 float a = (Bearing(volleys) + 360f * port / Ports) * Mathf.Deg2Rad;
                 var offset = new IntVec3(Mathf.RoundToInt(radius * Mathf.Sin(a)), 0, Mathf.RoundToInt(radius * Mathf.Cos(a)));
-                field.Throw(this, Position + offset, now, 12 + Mathf.RoundToInt(1.8f * radius));
+                field.Throw(this, Position + offset, now, 12 + Mathf.RoundToInt(1.8f * radius), port);
             }
             volleys++;
-            SentrySupport.Cue("SD_MineSalvo", Map, DrawPos);
+            SentrySupport.Cue(AntiTank ? "SD_MineATSalvo" : "SD_MineSalvo", Map, DrawPos);
         }
 
         internal void Close()
         {
             if (retractTick >= 0) return;
             retractTick = SDService.Tick;
-            SentrySupport.Cue("SD_SentryRetract", Map, DrawPos);
+            SentrySupport.Cue("SD_MineRetract", Map, DrawPos);
         }
 
         public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)

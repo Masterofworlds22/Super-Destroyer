@@ -216,6 +216,11 @@ namespace SuperDestroyer
                 context.shell = bomb.shotIndex;
                 context.projectile = bomb.thingIDNumber;
             }
+            else if (context != null && name == OrbitalBarrageProfiles.NapalmShell && projectile is SD380Shell shell)
+            {
+                context.shell = shell.shotIndex;
+                context.projectile = shell.thingIDNumber;
+            }
             return new ImpactScope(previous);
         }
 
@@ -377,9 +382,7 @@ namespace SuperDestroyer
                 : hit.role == "GatlingImpact" || hit.role == "SentryAutocannonShot"
                 || hit.role == "Orbital380Impact" || hit.role == "Orbital380Incoming" || NewBarrageRole(hit.role) ? InputLimit : 1;
             if (group.inputs >= limit) { result = null; return false; }
-            int take = -1;
-            AudioClip selectedClip = hit.role == "AirstrikeImpact"
-                ? AirstrikeImpactMix.Select(hit.call, hit.shell, out take) : clip;
+            AudioClip selectedClip = AirstrikeImpactMix.Select(hit.call, hit.shell, hit.role, clip, out int take);
             float[] input = hit.completePcm ?? Pcm(selectedClip);
             if (take >= 0) input = AirstrikeImpactMix.Prepare(take, input, group.inputs);
             if (input == null) { result = null; return false; }

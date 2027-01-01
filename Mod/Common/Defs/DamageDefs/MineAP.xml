@@ -9,6 +9,6 @@
     <buildingDamageFactorPassable>1</buildingDamageFactorPassable>
     <plantDamageFactor>1</plantDamageFactor>
     <explosionHeatEnergyPerCell>1</explosionHeatEnergyPerCell>
-    <soundExplosion>SD_ClusterImpact</soundExplosion>
+    <soundExplosion>SD_MineAPImpact</soundExplosion>
   </DamageDef>
 </Defs>

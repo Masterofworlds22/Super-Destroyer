@@ -11,7 +11,7 @@
     <iconPath>UI/RocketPods</iconPath>
     <cooldownTicks>900</cooldownTicks>
     <callInTicks>180</callInTicks>
-    <effectTicks>33</effectTicks>
+    <effectTicks>16</effectTicks>
     <footprintRadius>12</footprintRadius>
   </SuperDestroyer.StratagemDef>
 </Defs>

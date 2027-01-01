@@ -16,7 +16,7 @@
       </points></explosionFalloffCurve>
       <speed>1</speed><flyOverhead>false</flyOverhead><explosionDelay>0</explosionDelay>
       <explosionRadius>2.3</explosionRadius><explosionDamageFalloff>true</explosionDamageFalloff>
-      <soundExplode>SD_ClusterImpact</soundExplode><screenShakeFactor>0.07</screenShakeFactor>
+      <soundExplode>SD_MineAPImpact</soundExplode><screenShakeFactor>0.07</screenShakeFactor>
       <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
     </projectile>
   </ThingDef>

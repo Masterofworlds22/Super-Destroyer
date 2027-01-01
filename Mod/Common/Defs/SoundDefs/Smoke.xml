@@ -19,47 +19,55 @@
       <distRange>25~250</distRange>
     </li></subSounds>
   </SoundDef>
-  <!-- Core references only. The stock Explosion_Smoke plays a full mortar
-       explosion. Layer a light casing strike with one release per screen. -->
   <SoundDef>
-    <defName>SD_SmokeVent</defName>
+    <defName>SD_SmokeFlight</defName>
     <context>MapOnly</context>
-    <maxVoices>6</maxVoices>
-    <maxSimultaneous>6</maxSimultaneous>
+    <maxVoices>6</maxVoices><maxSimultaneous>6</maxSimultaneous>
     <subSounds><li>
       <onCamera>false</onCamera>
       <grains>
-        <li Class="AudioGrain_Folder"><clipFolderPath>Weapon/ToxShell/Impact</clipFolderPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SmokeFlight01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SmokeFlight02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SmokeFlight03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SmokeFlight04</clipPath></li>
       </grains>
-      <volumeRange>22~27</volumeRange>
-      <pitchRange>1.15~1.36</pitchRange>
+      <volumeRange>17~20</volumeRange><pitchRange>1</pitchRange>
+      <distRange>25~250</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_SmokeVent</defName>
+    <context>MapOnly</context>
+    <maxVoices>6</maxVoices><maxSimultaneous>6</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SmokeVent01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SmokeVent02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SmokeVent03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SmokeVent04</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SmokeVent05</clipPath></li>
+      </grains>
+      <volumeRange>21~25</volumeRange><pitchRange>.96~1.04</pitchRange>
       <distRange>8~52</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
     </li></subSounds>
   </SoundDef>
   <SoundDef>
     <defName>SD_SmokeRelease</defName>
     <context>MapOnly</context>
-    <maxSimultaneous>3</maxSimultaneous>
+    <maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
     <subSounds><li>
       <onCamera>false</onCamera>
       <grains>
-        <li Class="AudioGrain_Clip"><clipPath>Misc/Hiss/HissJet</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SmokeRelease01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SmokeRelease02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/SmokeRelease03</clipPath></li>
       </grains>
-      <volumeRange>18~21</volumeRange>
-      <pitchRange>0.76~0.86</pitchRange>
+      <volumeRange>17~20</volumeRange><pitchRange>.96~1.04</pitchRange>
       <distRange>15~65</distRange>
-      <!-- Core normally sustains this jet. Fade the single pass before the
-           sample ends, including at its highest pitch and during a pause. -->
-      <paramMappings><li>
-        <inParam Class="SoundParamSource_SourceAge"><timeType>RealtimeSeconds</timeType></inParam>
-        <outParam Class="SoundParamTarget_Volume" />
-        <paramUpdateMode>Constant</paramUpdateMode>
-        <curve><points>
-          <li><loc><x>0</x><y>1</y></loc></li>
-          <li><loc><x>0.4</x><y>1</y></loc></li>
-          <li><loc><x>0.9</x><y>0</y></loc></li>
-        </points></curve>
-      </li></paramMappings>
+      <repeatMode>NeverLastHalf</repeatMode>
     </li></subSounds>
   </SoundDef>
 </Defs>

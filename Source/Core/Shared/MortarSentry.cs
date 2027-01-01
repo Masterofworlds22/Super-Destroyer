@@ -162,7 +162,7 @@ namespace SuperDestroyer
             // don't let a stun shorten the spacing between individual rounds.
             mortarNext = now + (mortarLeft > 0 ? MortarSpacing :
                 SentrySupport.CycleTicks(kind) - (MortarRounds - 1) * MortarSpacing - (MortarSettle - 1));
-            SentrySupport.Cue("Mortar_LaunchA", Map, source);
+            SentrySupport.Cue("SD_MortarLaunch", Map, source);
             SentrySupport.ObserveEmission(this, new SentryEmission {
                 tick = now, sentryId = thingIDNumber, callId = callId, kind = kind, projectileId = shell.thingIDNumber,
                 targetId = mortarId, engagementTargetId = mortarId, ammoRemaining = ammo, source = source,

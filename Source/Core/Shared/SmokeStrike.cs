@@ -95,6 +95,11 @@ namespace SuperDestroyer
                     Effects.NativeProjectiles++;
                     map.GetComponent<MapComponent_SDStrafe>()?.GatlingLaunch(shell.thingIDNumber, source, shell.Visual.destination);
                     Effects.PlayOrbitalCue("SD_SmokeFire", call, map);
+                    Effects.PlayOrbitalCue(call.kind switch {
+                        StratagemKind.OrbitalEMS => "SD_EMSFlight",
+                        StratagemKind.OrbitalGas => "SD_GasFlight",
+                        _ => "SD_SmokeFlight"
+                    }, call, map);
                 }
                 catch (Exception error)
                 {

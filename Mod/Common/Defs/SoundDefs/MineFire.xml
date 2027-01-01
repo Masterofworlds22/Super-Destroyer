@@ -3,16 +3,17 @@
   <SoundDef>
     <defName>SD_MineFireImpact</defName>
     <context>MapOnly</context>
-    <maxVoices>3</maxVoices>
-    <maxSimultaneous>3</maxSimultaneous>
+    <maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
     <subSounds><li>
       <onCamera>false</onCamera>
-      <grains><li Class="AudioGrain_Folder">
-        <clipFolderPath>Weapon/Artillery/Mortar_Explode_Incendiary</clipFolderPath>
-      </li></grains>
-      <volumeRange>41~48</volumeRange>
-      <pitchRange>1.08~1.29</pitchRange>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineFireImpact01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineFireImpact02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/MineFireImpact03</clipPath></li>
+      </grains>
+      <volumeRange>41~48</volumeRange><pitchRange>.96~1.04</pitchRange>
       <distRange>8~85</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
     </li></subSounds>
   </SoundDef>
 </Defs>

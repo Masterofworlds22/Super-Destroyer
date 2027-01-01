@@ -55,8 +55,9 @@ namespace SuperDestroyer
                 for (int i = 0; i < 5; i++)
                 {
                     if (amount * 6f < 5 - i) continue;
-                    Vector3 band = source - Vector3.forward * (.234f + i * .197f);
-                    Plane(bloom, band, Quaternion.identity, .94f, .16f, new Color(.22f, .35f, 1f) * power);
+                    // Follow every third insulator on the thirteen-tier mast.
+                    Vector3 band = source - Vector3.forward * (.221f + i * .181f);
+                    Plane(bloom, band, Quaternion.identity, .52f, .15f, new Color(.22f, .35f, 1f) * power);
                 }
                 Pool(source, .39f + amount, .39f + amount, .36f * power, 1.38f, 4f);
                 Pool(source, .46f, .45f, power * 2f, 1.3f, 2.2f);

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>SD_EMSFlight</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/EMSFlight01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/EMSFlight02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/EMSFlight03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/EMSFlight04</clipPath></li>
+      </grains>
+      <volumeRange>20~22</volumeRange><pitchRange>1</pitchRange>
+      <distRange>25~250</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_GasFlight</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/GasFlight01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/GasFlight02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/GasFlight03</clipPath></li>
+      </grains>
+      <volumeRange>20~22</volumeRange><pitchRange>1</pitchRange>
+      <distRange>25~250</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_FieldEMS</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices><maxSimultaneous>4</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/FieldEMS01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/FieldEMS02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/FieldEMS03</clipPath></li>
+      </grains>
+      <volumeRange>36~43</volumeRange><pitchRange>.96~1.04</pitchRange>
+      <distRange>11~86</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_FieldGas</defName>
+    <context>MapOnly</context>
+    <maxVoices>6</maxVoices><maxSimultaneous>6</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/FieldGas01</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/FieldGas02</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/FieldGas03</clipPath></li>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/FieldGas04</clipPath></li>
+      </grains>
+      <volumeRange>24~29</volumeRange><pitchRange>.96~1.04</pitchRange>
+      <distRange>10~75</distRange>
+      <repeatMode>NeverLastHalf</repeatMode>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>SD_GasRelease</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices><maxSimultaneous>3</maxSimultaneous>
+    <subSounds><li>
+      <onCamera>false</onCamera>
+      <grains>
+        <li Class="SuperDestroyer.AudioGrain_SDClip"><clipPath>SuperDestroyer/GasRelease</clipPath></li>
+      </grains>
+      <volumeRange>17~22</volumeRange><pitchRange>.96~1.04</pitchRange>
+      <distRange>14~68</distRange>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

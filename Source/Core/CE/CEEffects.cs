@@ -781,6 +781,10 @@ namespace SuperDestroyer
                 eaglePaint.Clear(); eaglePaint.SetColor("_Color", EaglePaintFor(map));
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(p, facing, new Vector3(EagleSpriteSize, 1, EagleSpriteSize)),
                     MatQueued("Effects/Eagle", Color.white, EagleBodyRenderQueue), 0, null, 0, eaglePaint);
+                if (call.kind == StratagemKind.RocketPods)
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(p + Vector3.up * .001f, facing,
+                        new Vector3(EagleSpriteSize, 1, EagleSpriteSize)),
+                        MatQueued("Effects/EagleRippleRails", Color.white, EagleBodyRenderQueue + 1), 0, null, 0, eaglePaint);
                 for (int engine = 0; engine < EagleEngineCount; engine++)
                 {
                     Vector2 uv = EagleEngineUV(engine);

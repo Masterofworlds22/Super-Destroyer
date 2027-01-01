@@ -607,7 +607,16 @@ namespace SuperDestroyer
             }
             foreach (CallRecord call in calls)
             {
-                if (call.phase == CallPhase.Complete || call.phase == CallPhase.Cancelled) continue;
+                if (call.phase == CallPhase.Cancelled) continue;
+                if (call.phase == CallPhase.Complete)
+                {
+                    // Near the entry edge the rockets can all land before the
+                    // aircraft comes into earshot. Finish only its approach cue.
+                    if (call.kind == StratagemKind.RocketPods && call.airstrike?.approachAudioIssued == false
+                        && now <= EagleRockets.PassTick(call) && call.map != null && Find.Maps.Contains(call.map))
+                        EagleAirstrikes.TickPending(call, call.map);
+                    continue;
+                }
                 if (call.kind == StratagemKind.AbsoluteDemocracy) { FleetAssault.Tick(this, call, now); continue; }
                 if (call.map == null || !Find.Maps.Contains(call.map)) { call.phase = CallPhase.Cancelled; call.result = "map_removed"; continue; }
                 if (call.kind == StratagemKind.Railcannon && call.phase == CallPhase.Beacon)
