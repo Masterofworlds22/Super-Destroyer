@@ -1,6 +1,6 @@
 # Third-party notices
 
-The [project license](LICENSE) covers original Super Destroyer contributions only. Referencing another work, file path or package ID does not grant rights to that material.
+The [CC BY-NC-ND 4.0 license and additional permissions](LICENSE) cover original Super Destroyer contributions only. Referencing another work, file path or package ID does not grant rights to that material.
 
 ## Games and dependencies
 
@@ -17,3 +17,7 @@ The [project license](LICENSE) covers original Super Destroyer contributions onl
 ## Media
 
 This repository omits the playtest's music, effects recordings, icons, models, illustrations and textures. References to those assets in code and definitions are kept so the source matches the game data. The project license grants no permission to distribute those assets. A playable redistribution requires separate review of the media, applicable permissions and any required notices.
+
+## Unofficial mod
+
+> Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.

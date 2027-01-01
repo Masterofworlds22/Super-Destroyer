@@ -51,10 +51,15 @@ def main():
         subprocess.run([sys.executable, "-B", "build.py"], cwd=tree, check=True)
         for relative, source in PLAN["outputs"].items():
             verify(tree / source, PLAN["files"][relative])
+        notices = ("LICENSE", "THIRD_PARTY_NOTICES.md")
+        for name in notices:
+            verify(ROOT / name, PLAN["notices"][name])
         for relative, source in PLAN["outputs"].items():
             target = args.output / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(tree / source, target)
+        for name in notices:
+            shutil.copyfile(ROOT / name, args.output / name)
 
 
 if __name__ == "__main__":

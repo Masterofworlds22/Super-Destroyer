@@ -12,6 +12,10 @@
     "Vanilla/Assemblies/SuperDestroyer.dll": "be1631871581b56863dc802fc4f7f9d97bbb23aa6d1fe25df16f9472dffd5894",
     "Vanilla/Assemblies/SuperDestroyer.pdb": "7e8a3ef4b413ea043b63526b7e60ad4d6dd232ed9599c6e9e5aa7c54c129afee"
   },
+  "notices": {
+    "LICENSE": "cf1fc6fa9a88035e06e61af70cf36397f7672025639a569116b0606b9a815634",
+    "THIRD_PARTY_NOTICES.md": "9ef4e7ad4adf32b71d5ad09969f544fc39dc055587645c94a08d275b54a6deb8"
+  },
   "outputs": {
     "About/About.xml": "Mod/About/About.xml",
     "CE/Assemblies/PelicanConcept.dll": "Build/CE/PelicanConcept.dll",
@@ -25,7 +29,7 @@
   },
   "packageId": "mow.superdestroyer",
   "player": "SuperDestroyer-0.4.119-RW1.7.zip",
-  "playerSha256": "69baed37df9ddf6e8df5e702e3ae21ca6638b1bbb8d3c4b3aabc9c06af98e5a0",
+  "playerSha256": "b3ff37364edc4984de921444f0f9e63160047b41e3e6078a4c03cf79bdd8fefc",
   "sources": {
     "Source/Core/CE/EquipmentContracts.cs": {
       "original": "1a168862c94471850691715bdb252396c3ccef8921960f29ba0a53b35969cad7",

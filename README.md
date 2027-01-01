@@ -218,9 +218,9 @@ Run `python .\build.py` with all three paths set to compile both backends. Each 
 
 ## Reuse and credit
 
-The [Super Destroyer Attribution License 1.0](LICENSE) is a custom permissive license based on MIT. Keep the license with copies. When publicly distributing a substantial portion of the project, credit the original author and link back in the listing description or repository README. For example, you can use the following line.
+[Super Destroyer](https://github.com/Masterofworlds22/Super-Destroyer) by **Masterofworlds22** uses [CC BY-NC-ND 4.0 with additional permissions](LICENSE) for the original material covered by the license. You can share it unchanged for noncommercial purposes with credit and the required notices.
 
-> Includes work from [Super Destroyer](https://github.com/Masterofworlds22/Super-Destroyer) by Masterofworlds22.
+You can publish free translations, compatibility patches and original add-ons that require this mod. Freely accessible monetized gameplay videos, livestreams and voluntary tips are welcome. Paid copies, paywalls and paid early access are outside these permissions.
 
 The license applies to the project's own material. See [third-party notices](THIRD_PARTY_NOTICES.md) for exclusions, data sources and dependency information.
 
