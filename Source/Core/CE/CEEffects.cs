@@ -598,7 +598,7 @@ namespace SuperDestroyer
         static readonly string[] BeaconPoses = { "Things/BallClosed", "Things/BallDeploy01", "Things/BallDeploy02", "Things/BallDeploy03",
             "Things/BallDeploy04", "Things/BallDeploy05", "Things/BallDeploy06", "Things/BallOpen" };
         public static string BeaconPosePath(int index) => BeaconPoses[Mathf.Clamp(index, 0, 7)];
-        public static Color BeaconColor(StratagemKind kind) => kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsDefensePod(kind) || EquipmentCatalogue.IsEquipment(kind)
+        public static Color BeaconColor(StratagemKind kind) => StratagemRegistryV1.FriendlySignal(kind) || kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsDefensePod(kind) || EquipmentCatalogue.IsEquipment(kind)
             ? new Color(.12f, .55f, 1f) : new Color(1f, .08f, .025f);
         // Visible emitter-mask center in the final model-guided BallOpen PNG:
         // normalized x from left, y from top; assets-ball-stylized.json schema3.
@@ -726,6 +726,7 @@ namespace SuperDestroyer
         }
         public static void DrawCall(CallRecord call, Map map)
         {
+            if (call.map == map && map == Find.CurrentMap && StratagemRegistryV1.HasProvider(call.kind)) ExternalCalls.Draw(call);
             if (call.kind == StratagemKind.Railcannon) RailcannonBeam.Draw(call, map, Tick);
             if (OrbitalBarrages.IsBarrage(call.kind)) OrbitalBarrages.DrawMuzzleFlashes(call, map);
             else if (call.kind==StratagemKind.Precision && call.firingAnnounced && call.phase==CallPhase.Beacon)

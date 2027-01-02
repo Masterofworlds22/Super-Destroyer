@@ -38,7 +38,7 @@ namespace SuperDestroyer
         public static string BeaconPosePath(int index) => BeaconPoses[Mathf.Clamp(index, 0, 7)];
         public static readonly Vector2 BeaconEmitterAnchor = new Vector2(.5027103917f, .4560434355f);
         public static Color BeaconColor(StratagemKind kind) => EquipmentCatalogue.IsResupply(kind) ? new Color(1f, .9f, .62f)
-            : kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsDefensePod(kind) || EquipmentCatalogue.IsWeapon(kind)
+            : StratagemRegistryV1.FriendlySignal(kind) || kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsDefensePod(kind) || EquipmentCatalogue.IsWeapon(kind)
                 ? new Color(.12f, .55f, 1f) : new Color(1f, .08f, .025f);
         public static int BeaconLandingTick(CallRecord call) => call.landedTick >= 0 ? call.landedTick : call.startTick >= 0 ? call.startTick - StratagemDef.For(call.kind).callInTicks : call.committedTick;
         public static float BeaconOpening(CallRecord call, int tick) => Mathf.Clamp01((tick - BeaconLandingTick(call)) / (float)BeaconOpenTicks);
@@ -392,6 +392,7 @@ namespace SuperDestroyer
         }
         public static void DrawCall(CallRecord call, Map map)
         {
+            if (call.map == map && map == Find.CurrentMap && StratagemRegistryV1.HasProvider(call.kind)) ExternalCalls.Draw(call);
             if (call.kind == StratagemKind.Railcannon) RailcannonBeam.Draw(call, map, Tick);
             if (OrbitalBarrages.IsBarrage(call.kind)) OrbitalBarrages.DrawMuzzleFlashes(call, map);
             else if (call.kind==StratagemKind.Precision && call.firingAnnounced && call.phase==CallPhase.Beacon)

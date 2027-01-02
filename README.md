@@ -1,6 +1,6 @@
 # Super Destroyer
 
-**RimWorld 1.7** · **Unstable source snapshot 0.4.119** · Vanilla and Combat Extended
+**RimWorld 1.7** · **Unstable source snapshot 0.4.120** · Vanilla and Combat Extended
 
 [Super Destroyer](https://github.com/Masterofworlds22/Super-Destroyer) by **Masterofworlds22** brings orbital fire support and Pelican expeditions to RimWorld. At a powered Galactic War Table, up to four colonists can assemble individual loadouts and pay for their contracts. Each destroyer arrives over the map and provides a limited window of support.
 
@@ -10,13 +10,19 @@
 - Board a Pelican, travel to another surface tile and deploy the crew in personnel Hellpods.
 - Spend the entire loadout on **Absolute Democracy** to direct a four-ship assault at one target area.
 
-## Workshop build 0.4.119
+## Workshop build 0.4.120
 
 The production-identity test build uses `mow.superdestroyer`, resolves `mow.seafweapons.lite` through the player-facing ID and includes the Pelican under the same ship package. The retired music track is absent from both variants.
 
 After configuring the build environment below, run `python Workshop/build.py ../workshop-overlay` to compile both backends in a temporary copy. Apply the files from that new folder to a clean copy of the pinned player package. The default build still reproduces the original developer package.
 
 [Workshop inputs and hashes](Workshop/manifest.json) identify the player ZIP and the changed files, including the external native icon and preview. The artwork is distributed separately.
+
+## Changes in 0.4.120
+
+Companion mods can add a standard targeted stratagem with a definition and a [V1 provider](STRATAGEM_API.md). Super Destroyer handles the War Table, payment, orders, throw, call timer and stock. A conflicting external ID disables the conflicting entries and reports their owners. Paid slots remember which definition they belong to.
+
+All existing Super Destroyer numbers stay fixed. **45** stays with EXO-45. SEAF Vehicles owns **20000–20999**. Use the updated factory integration with 20001, 20002 and 20003 for its other three models. The earlier factory build that used 49, 51 and 55 conflicts with Orbital Gas, Eagle Napalm and Gas Mortar. Keep a copy of the original save and follow the vehicle mod's migration instructions. Stable Patriot can keep using its existing integration.
 
 ## Changes in 0.4.119
 

@@ -43,14 +43,14 @@ namespace SuperDestroyer
         {
             if (kind == StratagemKind.AbsoluteDemocracy) return FleetAssault.Gold;
             if (kind == StratagemKind.Resupply || EquipmentCatalogue.IsResupply(kind)) return new Color(1f, .9f, .62f);
-            if (kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsDefensePod(kind) || EquipmentCatalogue.IsWeapon(kind)) return new Color(.25f, .65f, 1f);
+            if (StratagemRegistryV1.FriendlySignal(kind) || kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsDefensePod(kind) || EquipmentCatalogue.IsWeapon(kind)) return new Color(.25f, .65f, 1f);
             return new Color(1f, .22f, .18f);
         }
         public static SDStratagemPresentation For(ContractRecord contract, StratagemKind kind)
             => For(contract, kind, contract?.map ?? contract?.owner?.Map);
         public static SDStratagemPresentation For(ContractRecord contract, StratagemKind kind, Map map)
         {
-            if (contract == null || map == null || contract.map != null && contract.map != map) return State(SDStratagemPhase.Unavailable);
+            if (contract == null || map == null || contract.map != null && contract.map != map || !ExternalCalls.Valid(contract, kind)) return State(SDStratagemPhase.Unavailable);
             // A later, rejected pickup must not hide the aircraft already on approach.
             // During the beacon delay the first dispatched signal has precedence.
             if (kind == StratagemKind.Pelican && SDService.Registry != null)
@@ -99,6 +99,7 @@ namespace SuperDestroyer
                 int stock = service != null && service.stocks != null && service.stocks.TryGetValue(kind, out int amount) ? amount : kind == StratagemKind.Strafe ? contract.eagleStock : 0;
                 if (rearmPending || stock <= 0 || returning >= 0) return State(SDStratagemPhase.Unavailable);
             }
+            if (ExternalCalls.Spent(contract, kind)) return State(SDStratagemPhase.Unavailable);
             int ready = contract.ReadyTick(kind);
             if (ready > Now)
             {
@@ -108,6 +109,8 @@ namespace SuperDestroyer
             if (kind == StratagemKind.Laser && contract.laserCharges <= 0
                 || EquipmentCatalogue.IsWeapon(kind) && !EquipmentCatalogue.IsRepeatableWeapon(kind) && EquipmentCatalogue.WeaponSpent(contract, kind)
                 || EquipmentCatalogue.IsResupply(kind) && EquipmentCatalogue.ResupplySpent(contract, kind)) return State(SDStratagemPhase.Unavailable);
+            if (StratagemRegistryV1.HasProvider(kind) && ExternalCalls.Unavailable(contract.owner, contract, kind) != null)
+                return State(SDStratagemPhase.Unavailable);
             return State(SDStratagemPhase.Ready);
         }
         public static SDStratagemPresentation ForCall(CallRecord call, Map map)
@@ -126,6 +129,8 @@ namespace SuperDestroyer
             if (call.kind == StratagemKind.Pelican)
                 return call.phase == CallPhase.Complete ? State(SDStratagemPhase.Ready, call: call.id)
                     : TransportSupport.PickupPresentation?.Invoke(call) ?? State(SDStratagemPhase.Unavailable, call: call.id);
+            if (StratagemRegistryV1.External(call.kind) && !ExternalCalls.Valid(SDService.Registry?.GetContract(call.contractId), call.kind))
+                return State(SDStratagemPhase.Unavailable, call: call.id);
             Timeline timing = ContactTimeline(call, map);
             if (timing.first < 0 && timing.pending) return Inbound(call, timing.firstExpected);
             if (timing.first >= 0 && timing.pending)
@@ -152,6 +157,12 @@ namespace SuperDestroyer
         { if (timing.firstExpected < 0 || tick < timing.firstExpected) timing.firstExpected = tick; if (tick > timing.lastExpected) timing.lastExpected = tick; }
         static Timeline ContactTimeline(CallRecord call, Map map)
         {
+            if (StratagemRegistryV1.HasProvider(call.kind))
+                return new Timeline {
+                    first = call.presentationFirstContactTick, last = call.presentationLastContactTick,
+                    firstExpected = call.startTick, lastExpected = call.endTick, longEffect = (long)call.endTick > (long)call.startTick + 1,
+                    pending = call.phase is CallPhase.Beacon or CallPhase.Effect
+                };
             if (call.kind == StratagemKind.ClusterBomb)
             {
                 EagleCluster.Contacts(call, map, EmissionStart(call, map), out int next, out int final);

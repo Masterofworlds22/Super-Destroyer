@@ -8,7 +8,8 @@ using Verse.AI;
 
 namespace SuperDestroyer
 {
-    // Existing numeric values are persisted by jobs and native fixtures. Append new kinds.
+    // Keep names and values stable. New built-ins must stay under 1000 and skip
+    // 45 (legacy Patriot). See STRATAGEM_API.md before allocating a kind.
     public enum StratagemKind { Activate, Precision, Gatling, Laser, Strafe, SentryGatling, SentryAutocannon, SentryRocket, SupportMG43 = 8, Resupply = 9, Pelican = 10, Barrage380 = 11,
         SupportGR8 = 12, SupportEAT17 = 13, SupportAC8 = 14, SupportAPW1 = 15, SupportLAS98 = 16, SupportGL21 = 17, SupportMG206 = 18, SupportFLAM40 = 19, SupportARC3 = 20,
         ResupplyMG43 = 21, ResupplyGR8 = 22, ResupplyAC8 = 23, ResupplyAPW1 = 24, ResupplyLAS98 = 25, ResupplyGL21 = 26, ResupplyMG206 = 27, ResupplyFLAM40 = 28, Airstrike = 29, Bomb500 = 30,
@@ -30,7 +31,8 @@ namespace SuperDestroyer
         public int effectTicks = 1;
         public float footprintRadius;
         public bool authoredCode;
-        public static StratagemDef For(StratagemKind kind) => DefDatabase<StratagemDef>.AllDefsListForReading.First(d => d.kind == kind);
+        public static StratagemDef For(StratagemKind kind) => StratagemRegistryV1.TryGet(kind, out var def) ? def
+            : throw new InvalidOperationException($"No unique Super Destroyer definition for stratagem {(int)kind} ({kind}).");
         public string DisplayCode => string.Join(" ", (code ?? "").Select(c => c == 'U' ? "↑" : c == 'D' ? "↓" : c == 'L' ? "←" : "→").ToArray());
         public int InputCount => (code ?? "").Length;
     }
@@ -63,6 +65,10 @@ namespace SuperDestroyer
         public Dictionary<StratagemKind, int> sentryReadyTicks = new Dictionary<StratagemKind, int>();
         List<StratagemKind> sentryReadyKeys;
         List<int> sentryReadyValues;
+        // A saved number cannot authorize a different provider after a mod change.
+        internal Dictionary<int, string> externalOwners;
+        List<int> externalKeys;
+        List<string> externalValues;
         public int laserCharges = 3, eagleStock = 5;
         public int eagleReturnTick = -1, eagleRearmTick = -1;
         public bool eagleRearmRequested;
@@ -105,6 +111,8 @@ namespace SuperDestroyer
             Scribe_Values.Look(ref arrivalTick, "arrivalTick", -1); Scribe_Values.Look(ref departureTick, "departureTick", -1);
             Scribe_Values.Look(ref precisionReady, "precisionReady"); Scribe_Values.Look(ref gatlingReady, "gatlingReady"); Scribe_Values.Look(ref laserReady, "laserReady");
             Scribe_Collections.Look(ref sentryReadyTicks, "sentryReadyTicks", LookMode.Value, LookMode.Value, ref sentryReadyKeys, ref sentryReadyValues);
+            if (Scribe.mode != LoadSaveMode.Saving || externalOwners != null)
+                Scribe_Collections.Look(ref externalOwners, "sdExternalOwnersV1", LookMode.Value, LookMode.Value, ref externalKeys, ref externalValues);
             Scribe_Values.Look(ref laserCharges, "laserCharges", 3); Scribe_Values.Look(ref eagleStock, "eagleStock", 5);
             Scribe_Values.Look(ref eagleReturnTick, "eagleReturnTick", -1); Scribe_Values.Look(ref eagleRearmTick, "eagleRearmTick", -1);
             Scribe_Values.Look(ref eagleRearmRequested, "eagleRearmRequested");
@@ -212,14 +220,15 @@ namespace SuperDestroyer
             // New development choices keep separate saved profiles and audio.
             StratagemKind.Barrage120, StratagemKind.OrbitalNapalm, StratagemKind.BarrageWalking, StratagemKind.SupportLAS99, StratagemKind.SupportM105, StratagemKind.SupportCQC1, StratagemKind.SupportMLS4X, StratagemKind.AbsoluteDemocracy });
 #endif
-        public static bool UsesStoredCooldown(StratagemKind kind) => SentrySupport.IsDefensePod(kind) || OrbitalBarrages.IsBarrage(kind) || kind == StratagemKind.Railcannon || OrbitalFields.IsOrbital(kind) || kind == StratagemKind.OrbitalSmoke || kind == StratagemKind.Airburst || kind == StratagemKind.SupportCQC1;
+        public static bool UsesStoredCooldown(StratagemKind kind) => StratagemRegistryV1.HasProvider(kind) || SentrySupport.IsDefensePod(kind) || OrbitalBarrages.IsBarrage(kind) || kind == StratagemKind.Railcannon || OrbitalFields.IsOrbital(kind) || kind == StratagemKind.OrbitalSmoke || kind == StratagemKind.Airburst || kind == StratagemKind.SupportCQC1;
         public static bool IsContractTable(Thing table) => table is Building_SDWarTable && table.def?.defName == "SD_GalacticWarTable" && table.TryGetComp<CompSDConsole>() != null;
         public static bool ContractTablePowered(Thing table) => IsContractTable(table) && !table.Destroyed && table.Spawned && table.Faction == Faction.OfPlayer && table.TryGetComp<CompPowerTrader>()?.PowerOn == true;
-        // Older builds can still deliver a paid CE Quasar. Only offer new ones with the finished LITE visuals.
-        public static bool NewPurchaseAllowed(StratagemKind kind) => SupportedKinds.Contains(kind) && (kind != StratagemKind.SupportLAS99 || QuasarSupport.PresentationAvailable);
+        // Keep one direct field read in each of these two methods, AvailableCore
+        // and CommitRelease. Older catalogue transpilers extend that exact list.
+        public static bool NewPurchaseAllowed(StratagemKind kind) => StratagemRegistryV1.Supports(SupportedKinds, kind) && (kind != StratagemKind.SupportLAS99 || QuasarSupport.PresentationAvailable);
         // Only resolvable optional support is offered for new purchases. Saved
         // manifests remain intact when an optional dependency is absent.
-        public static IEnumerable<StratagemKind> CatalogueKinds => SupportedKinds.Where(NewPurchaseAllowed).Where(kind => !EquipmentCatalogue.IsWeapon(kind) || EquipmentCatalogue.Available(kind, out _));
+        public static IEnumerable<StratagemKind> CatalogueKinds => StratagemRegistryV1.Catalogue(SupportedKinds).Where(NewPurchaseAllowed).Where(kind => !EquipmentCatalogue.IsWeapon(kind) || EquipmentCatalogue.Available(kind, out _));
 #if SD_VANILLA
         public static StratagemKind[] LegacyLoadout() => new[] { StratagemKind.Precision };
 #else
@@ -240,7 +249,7 @@ namespace SuperDestroyer
             long total = HireFee(chosen);
             foreach (StratagemKind kind in chosen)
             {
-                StratagemDef def = DefDatabase<StratagemDef>.AllDefsListForReading.FirstOrDefault(d => d.kind == kind);
+                StratagemRegistryV1.TryGet(kind, out StratagemDef def);
                 if (!TryPrice(def, purchases, out int price, out reason)) return false;
                 total += price;
             }
@@ -308,7 +317,7 @@ namespace SuperDestroyer
             SentrySupport.RefreshPodDefs();
         }
         public override void StartedNewGame() { ContractTableSessions.Reset(); SDContractSelection.Reset(); Effects.ResetAudio(); GalacticPlanetHologram.Reset(); }
-        public override void LoadedGame() { ContractTableSessions.Reset(); SDContractSelection.Reset(); Effects.ResetAudio(); GalacticPlanetHologram.Reset(); EnsureOrbitSlots(); ShipNames.EnsureSavedNames(contracts); OneTrueFlagSupport.RestoreRetaliationMarkers(this); }
+        public override void LoadedGame() { ContractTableSessions.Reset(); SDContractSelection.Reset(); Effects.ResetAudio(); GalacticPlanetHologram.Reset(); EnsureOrbitSlots(); ShipNames.EnsureSavedNames(contracts); OneTrueFlagSupport.RestoreRetaliationMarkers(this); ExternalCalls.Restore(this); }
         public override void GameComponentUpdate() { ContractTableSessions.Tick(); SDLoadoutAudio.Update(); }
         public void EnsureOrbitSlots()
         {
@@ -408,6 +417,7 @@ namespace SuperDestroyer
                     equipmentManifests = equipmentSnapshots.Select(m => m.Clone()).ToList(),
                     equipment = equipmentSnapshots.FirstOrDefault(m => m.kind == StratagemKind.SupportMG43)?.Clone(),
                     perWeaponResupply = true };
+                ExternalCalls.Bind(contract);
                 EagleService.InitializeNew(contract);
                 ShipNames.EnsureName(contract);
                 contracts.Add(contract);
@@ -434,7 +444,7 @@ namespace SuperDestroyer
             if (c != null && c.fleetOrderId != 0) { reason = FleetAssault.Busy; return false; }
             if (kind == StratagemKind.Pelican) return TransportSupport.Available(pawn, c, ownPreparation, out reason);
             reason = null; int now = SDService.Tick;
-            if (kind != StratagemKind.Activate && !EquipmentCatalogue.IsResupply(kind) && !SDService.SupportedKinds.Contains(kind)) reason = "This stratagem is not available.";
+            if (kind != StratagemKind.Activate && !EquipmentCatalogue.IsResupply(kind) && !StratagemRegistryV1.Supports(SDService.SupportedKinds, kind)) reason = "This stratagem is not available.";
             else if (!SDService.Capable(pawn) || c == null || c.owner != pawn) reason = "Operator cannot enter a stratagem code.";
             else if (c.reservation && !ownPreparation) reason = "This operator is already preparing a call.";
             else if (kind == StratagemKind.AbsoluteDemocracy) return FleetAssault.Available(this, pawn, c, out reason);
@@ -448,6 +458,7 @@ namespace SuperDestroyer
             else if (c.state != ContractState.Operational || now >= c.expiryTick) reason = "Destroyer is not operational.";
             else if (c.tile != pawn.Map.Tile) reason = "Destroyer is assigned to another world tile.";
             else if (!EquipmentCatalogue.IsResupply(kind) && (c.loadout == null || !c.loadout.Contains(kind))) reason = "Stratagem is not in this contract.";
+            else if (StratagemRegistryV1.External(kind) && !ExternalCalls.Allowed(pawn, c, kind, out reason)) { }
             else if (EquipmentCatalogue.IsEquipment(kind) && !EquipmentCatalogue.CallAllowed(c, kind, out reason)) { }
             else if (kind == StratagemKind.Precision && now < c.precisionReady) reason = "Precision ready in " + SDService.Seconds(c.precisionReady - now) + ".";
             else if (kind == StratagemKind.Gatling && now < c.gatlingReady) reason = "Gatling ready in " + SDService.Seconds(c.gatlingReady - now) + ".";
@@ -498,7 +509,8 @@ namespace SuperDestroyer
             else if (kind == StratagemKind.Activate && (c.state != ContractState.Preparing || c.tile != pawn.Map.Tile || Capacity(c.tile) > 4)) reason = "Activation capacity changed.";
             else if (kind == StratagemKind.Pelican && !TransportSupport.Available(pawn, c, true, out reason)) { }
             else if (kind != StratagemKind.Activate && kind != StratagemKind.Pelican && (c.state != ContractState.Operational || now >= c.expiryTick || c.tile != pawn.Map.Tile)) reason = "Operational support expired before ball release.";
-            else if (kind != StratagemKind.Activate && !EquipmentCatalogue.IsResupply(kind) && kind != StratagemKind.Pelican && (!SDService.SupportedKinds.Contains(kind) || c.loadout == null || !c.loadout.Contains(kind))) reason = "Stratagem is not in this contract.";
+            else if (kind != StratagemKind.Activate && !EquipmentCatalogue.IsResupply(kind) && kind != StratagemKind.Pelican && (!StratagemRegistryV1.Supports(SDService.SupportedKinds, kind) || c.loadout == null || !c.loadout.Contains(kind))) reason = "Stratagem is not in this contract.";
+            else if (StratagemRegistryV1.External(kind) && !ExternalCalls.Allowed(pawn, c, kind, out reason)) { }
             else if (EquipmentCatalogue.IsEquipment(kind) && !EquipmentCatalogue.CallAllowed(c, kind, out reason)) { }
             else if (EquipmentCatalogue.IsEquipment(kind) && !EquipmentCatalogue.ValidateForCall(EquipmentCatalogue.ManifestForCall(c, kind), out reason)) { }
             else if (EagleService.IsEagle(kind) && !EagleService.CallAllowed(c, kind, out reason)) { }
@@ -526,7 +538,7 @@ namespace SuperDestroyer
             else if (kind == StratagemKind.Gatling) c.gatlingReady = now + StratagemDef.For(kind).cooldownTicks;
             else if (kind == StratagemKind.Laser) { c.laserReady = now + StratagemDef.For(kind).cooldownTicks; c.laserCharges--; }
             else if (EagleService.IsEagle(kind)) EagleService.CommitRelease(c, kind, pending.id, now);
-            else if (SDService.UsesStoredCooldown(kind)) c.sentryReadyTicks[kind] = now + StratagemDef.For(kind).cooldownTicks;
+            else if (SDService.UsesStoredCooldown(kind)) c.sentryReadyTicks[kind] = ExternalCalls.Deadline(now, StratagemDef.For(kind).cooldownTicks);
             else if (EquipmentCatalogue.IsWeapon(kind)) EquipmentCatalogue.MarkWeaponSpent(c, kind);
             else if (EquipmentCatalogue.IsResupply(kind)) EquipmentCatalogue.MarkResupplySpent(c, kind);
             call = pending; BeaconAudio.StartFlight(ball); return true;
@@ -540,10 +552,11 @@ namespace SuperDestroyer
             if (call.map == null || !actual.InBounds(call.map) || !SDCommands.BeaconRoofAllowed(call.map, actual)) { call.phase = CallPhase.Cancelled; call.result = "signal_landed_without_sky_access"; if (call.kind == StratagemKind.Activate) BeginDeparture(c, call.result); return; }
             if (SentrySupport.IsDefensePod(call.kind) && !SentrySupport.ValidateLanding(call.map, actual, out string landingReason)) { call.phase = CallPhase.Cancelled; call.result = "sentry_landing_invalid: " + landingReason; return; }
             if (EquipmentCatalogue.IsEquipment(call.kind) && !EquipmentSupport.ValidateLanding(call.map, actual, out string equipmentLandingReason)) { call.phase = CallPhase.Cancelled; call.result = "equipment_landing_invalid: " + equipmentLandingReason; return; }
+            if (StratagemRegistryV1.External(call.kind) && !ExternalCalls.CanLand(c, call, actual)) return;
             if (call.kind == StratagemKind.Pelican && !TransportSupport.ValidateLanding(call.map, actual, out string transportLandingReason)) { call.phase = CallPhase.Cancelled; call.result = transportLandingReason; SDService.Reject(transportLandingReason); return; }
             call.beacon = actual; call.position = actual.ToVector3Shifted(); call.lastPosition = call.position; call.phase = CallPhase.Beacon;
             call.landedTick = SDService.Tick;
-            call.startTick = call.landedTick + StratagemDef.For(call.kind).callInTicks;
+            call.startTick = ExternalCalls.Deadline(call.landedTick, StratagemDef.For(call.kind).callInTicks);
             if (call.kind == StratagemKind.Railcannon) OrbitalRailcannon.Acquire(call);
             if (EagleAirstrikes.IsAirstrike(call.kind)) EagleAirstrikes.Prepare(call, call.map);
             if (call.kind == StratagemKind.Bomb500) Eagle500Bombs.Prepare(call, call.map);
@@ -553,6 +566,7 @@ namespace SuperDestroyer
             if (OrbitalBarrageProfiles.For(call.kind) != null) OrbitalBarrages.Prepare(call, call.map);
             if (call.kind == StratagemKind.Activate) { c.arrivalTick = call.startTick; c.stationAnchor = actual; }
             BeaconAudio.Landing(call);
+            if (StratagemRegistryV1.HasProvider(call.kind)) ExternalCalls.Landed(call);
         }
         public bool RequestRearm(ContractRecord c, out string reason)
         {
@@ -619,6 +633,11 @@ namespace SuperDestroyer
                 }
                 if (call.kind == StratagemKind.AbsoluteDemocracy) { FleetAssault.Tick(this, call, now); continue; }
                 if (call.map == null || !Find.Maps.Contains(call.map)) { call.phase = CallPhase.Cancelled; call.result = "map_removed"; continue; }
+                if (StratagemRegistryV1.HasProvider(call.kind) && call.phase != CallPhase.Flight)
+                {
+                    ExternalCalls.Tick(call, now);
+                    continue;
+                }
                 if (call.kind == StratagemKind.Railcannon && call.phase == CallPhase.Beacon)
                 {
                     OrbitalRailcannon.Track(call, now);

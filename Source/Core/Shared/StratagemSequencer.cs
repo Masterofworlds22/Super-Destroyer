@@ -208,10 +208,40 @@ namespace SuperDestroyer
             ContractRecord contract = SDService.Registry?.GetContract(head.contractId);
             if (OwnsReservation(queue.pawn, contract)) SDService.Registry.ReleaseReservation(contract, queue.pawn);
             queue.orders.RemoveAt(0);
+            if (held) UpdateHold(queue);
             if (!failure.NullOrEmpty()) SDService.Reject(SDCommands.ShortLabel(head.kind) + " skipped: " + failure);
             if (queue.orders.Count == 0)
             {
                 Queues.Remove(queue);
+                if (held) FinishHold(queue.pawn);
+            }
+        }
+        // While one hold spans multiple calls, keep its serialized ID and target
+        // aligned with the actual head, including when an unavailable mod drops out.
+        static void UpdateHold(PawnStratagemQueue queue)
+        {
+            if (queue.orders.Count == 0) return;
+            StratagemPreparation head = Head(queue);
+            Job job = queue.pawn.CurJob;
+            job.targetA = head.target;
+            job.targetB = new IntVec3((int)head.kind, 0, 0);
+            job.count = head.contractId;
+        }
+        // Remove only orders whose companion disappeared. A hold is owned by
+        // the queue, so a valid tail may continue under the same job.
+        internal static void RemoveUnavailable(GameComponent_SD registry)
+        {
+            foreach (var queue in registry.preparationQueues.ToArray())
+            {
+                bool held = OwnsHoldJob(queue.pawn, queue.pawn?.CurJob);
+                queue.orders.RemoveAll(o => StratagemRegistryV1.External(o.kind)
+                    && !ExternalCalls.Valid(registry.GetContract(o.contractId), o.kind));
+                if (queue.orders.Count != 0)
+                {
+                    if (held) UpdateHold(queue);
+                    continue;
+                }
+                registry.preparationQueues.Remove(queue);
                 if (held) FinishHold(queue.pawn);
             }
         }

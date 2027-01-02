@@ -1,14 +1,56 @@
 """Compile Super Destroyer and Pelican against locally installed RimWorld 1.7 assemblies."""
 
 import argparse
+from collections import Counter
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "Source"
 BUILD = ROOT / "Build"
+
+
+# On disk the enum name, numeric job field and matching XML definition all
+# matter. Append new allocations here. The dash is a permanent companion slot.
+SAVED_KINDS = """
+Activate Precision Gatling Laser Strafe SentryGatling SentryAutocannon SentryRocket SupportMG43
+Resupply Pelican Barrage380 SupportGR8 SupportEAT17 SupportAC8 SupportAPW1 SupportLAS98
+SupportGL21 SupportMG206 SupportFLAM40 SupportARC3 ResupplyMG43 ResupplyGR8 ResupplyAC8
+ResupplyAPW1 ResupplyLAS98 ResupplyGL21 ResupplyMG206 ResupplyFLAM40 Airstrike Bomb500
+Barrage120 BarrageWalking SupportLAS99 SupportM105 ResupplyM105 SupportCQC1 SupportMLS4X
+AbsoluteDemocracy SentryMachineGun Railcannon OrbitalSmoke EagleSmoke RocketPods Airburst -
+ClusterBomb ShieldRelay OrbitalEMS OrbitalGas EagleGas EagleNapalm OrbitalNapalm SentryMortar
+SentryMortarEMS SentryMortarGas SentryFlame SentryLaser SentryTesla MineAP MineAT MineFire
+MineGas
+""".split()
+
+
+def check_stratagem_ids(root=ROOT):
+    source = (root / "Source/Core/Shared/Contracts.cs").read_text(encoding="utf-8-sig")
+    body = re.search(r"public enum StratagemKind\s*\{([^}]+)\}", source)
+    if not body:
+        raise SystemExit("Cannot verify saved StratagemKind allocations.")
+    actual, slot = {}, -1
+    for token in re.sub(r"//[^\n]*", "", body[1]).strip().rstrip(",").split(","):
+        name, _, value = token.partition("=")
+        slot = int(value) if value else slot + 1
+        if slot < 0 or slot >= 1000 or slot == 45 or slot in actual:
+            raise SystemExit(f"Reserved or duplicate Super Destroyer ID {slot} for {name.strip()}")
+        actual[slot] = name.strip()
+    if actual != {i: name for i, name in enumerate(SAVED_KINDS) if name != "-"}:
+        raise SystemExit("Saved IDs changed. Preserve existing names and numbers and append new IDs to SAVED_KINDS.")
+    xml = [(node.findtext("kind"), node.findtext("defName"))
+           for path in (root / "Mod").glob("*/Defs/**/*.xml")
+           for node in ET.parse(path).getroot().iter("SuperDestroyer.StratagemDef")]
+    expected = {(name, "SD_" + name) for name in actual.values()}
+    if len(xml) != len(expected) or set(xml) != expected:
+        repeated = [entry for entry, count in Counter(xml).items() if count > 1]
+        raise SystemExit(f"Expected one shipped StratagemDef per saved ID. Duplicates {repeated}, "
+                         f"missing {expected - set(xml)}, unexpected {set(xml) - expected}.")
 
 
 def required_path(name, suffix=""):
@@ -83,6 +125,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", choices=["Vanilla", "CE", "both"], default="both")
     args = parser.parse_args()
+    check_stratagem_ids()
     backends = ["Vanilla", "CE"] if args.backend == "both" else [args.backend]
     common = [*game_references(), required_path("HARMONY17")]
     ce = [required_path("CE17", "Assemblies/CombatExtended.dll")] if "CE" in backends else []

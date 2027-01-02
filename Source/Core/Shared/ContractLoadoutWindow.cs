@@ -112,6 +112,7 @@ namespace SuperDestroyer
 
         public static SDLoadoutCategory CategoryFor(StratagemKind kind)
         {
+            if (StratagemRegistryV1.Provider(kind) is StratagemProviderV1 provider) return provider.group;
             if (kind == StratagemKind.AbsoluteDemocracy) return SDLoadoutCategory.Legendary;
             if (EquipmentCatalogue.IsWeapon(kind)) return SDLoadoutCategory.Supply;
             if (SentrySupport.IsDefensePod(kind)) return SDLoadoutCategory.Defensive;
@@ -525,9 +526,9 @@ namespace SuperDestroyer
             float gap = 7, side = Mathf.Min(66, (l.PickerGrid.width - 19 - gap * (columns - 1)) / columns), step = side + 23;
             var groups = new[]
             {
-                Tuple.Create(SDLoadoutCategory.Offensive, "OFFENSIVE / ORBITALS", kinds.Where(k => CategoryFor(k) == SDLoadoutCategory.Offensive && !EagleService.IsEagle(k)).ToList()),
+                Tuple.Create(SDLoadoutCategory.Offensive, kinds.Any(k => StratagemRegistryV1.Provider(k)?.group == SDLoadoutCategory.Offensive) ? "OFFENSIVE" : "OFFENSIVE / ORBITALS", kinds.Where(k => CategoryFor(k) == SDLoadoutCategory.Offensive && !EagleService.IsEagle(k)).ToList()),
                 Tuple.Create(SDLoadoutCategory.Offensive, "EAGLES", kinds.Where(EagleService.IsEagle).ToList()),
-                Tuple.Create(SDLoadoutCategory.Supply, "SUPPLY / SUPPORT WEAPONS", kinds.Where(k => CategoryFor(k) == SDLoadoutCategory.Supply).ToList()),
+                Tuple.Create(SDLoadoutCategory.Supply, kinds.Any(k => CategoryFor(k) == SDLoadoutCategory.Supply && StratagemRegistryV1.External(k)) ? "SUPPLY" : "SUPPLY / SUPPORT WEAPONS", kinds.Where(k => CategoryFor(k) == SDLoadoutCategory.Supply).ToList()),
                 Tuple.Create(SDLoadoutCategory.Defensive, "DEFENSIVE", kinds.Where(k => CategoryFor(k) == SDLoadoutCategory.Defensive).ToList()),
                 Tuple.Create(SDLoadoutCategory.Legendary, "LEGENDARY", kinds.Where(k => CategoryFor(k) == SDLoadoutCategory.Legendary).ToList())
             }.Where(g => g.Item3.Count > 0).ToList();
@@ -593,7 +594,11 @@ namespace SuperDestroyer
             Widgets.DrawBoxSolid(r, SDLoadoutDrawing.Overlay);
             SDLoadoutDrawing.Border(r, SDCommands.IconFrameColor(def.kind), 1);
             string category = CategoryFor(def.kind).ToString().ToUpperInvariant();
-            if (CategoryFor(def.kind) == SDLoadoutCategory.Offensive) category += EagleService.IsEagle(def.kind) ? " / EAGLE" : " / ORBITAL";
+            if (StratagemRegistryV1.HasProvider(def.kind))
+            {
+                if (!def.category.NullOrEmpty()) category += " / " + def.category.ToUpperInvariant();
+            }
+            else if (CategoryFor(def.kind) == SDLoadoutCategory.Offensive) category += EagleService.IsEagle(def.kind) ? " / EAGLE" : " / ORBITAL";
             bool priced = TryDisplayPrice(def, out int price, out string reason);
             string inclusion = priced ? "INCLUSION  " + price.ToString("N0") + " SILVER" : "UNAVAILABLE · " + reason;
             if (priced && def.kind == StratagemKind.AbsoluteDemocracy)
@@ -696,7 +701,8 @@ namespace SuperDestroyer
                 : def.kind == StratagemKind.RocketPods ? EagleRockets.FlightTicks : 0;
             string clocks = (flight == 0 ? "Call-in " : SmokeStrike.IsSmoke(def.kind) ? "First smoke " : "First impact ") + TickSeconds(def.callInTicks + flight) + " · Cooldown " + (def.cooldownTicks > 0 ? TickSeconds(def.cooldownTicks) : "none");
             string uses;
-            if (EagleService.IsEagle(def.kind)) uses = EagleService.MaximumStock(def.kind) + " calls before shared rearm · Rearm " + TickSeconds(EagleService.RearmTicks);
+            if (StratagemRegistryV1.Provider(def.kind)?.oncePerHire == true) uses = "1 call per hire";
+            else if (EagleService.IsEagle(def.kind)) uses = EagleService.MaximumStock(def.kind) + " calls before shared rearm · Rearm " + TickSeconds(EagleService.RearmTicks);
             else if (def.kind == StratagemKind.Laser) uses = laserHireUses + " calls per hire";
             else if (EquipmentCatalogue.IsRepeatableWeapon(def.kind)) uses = "Unlimited calls while the destroyer is active";
             else if (EquipmentCatalogue.IsWeapon(def.kind)) uses = "1 delivery call per hire";

@@ -108,11 +108,18 @@ namespace SuperDestroyer
         {
             Status current = AvailabilityStatus(caller, c, kind);
             current.presentation = StratagemPhases.For(c, kind);
+            if (current.ready && current.presentation.Phase == SDStratagemPhase.Unavailable && StratagemRegistryV1.HasProvider(kind))
+            {
+                current.ready = false;
+                current.badge = "UNAVAILABLE";
+            }
             return current;
         }
         static Status AvailabilityStatus(Pawn caller, ContractRecord c, StratagemKind kind)
         {
             int now = SDService.Tick;
+            if (!ExternalCalls.Valid(c, kind)) return new Status { badge = "UNAVAILABLE" };
+            if (ExternalCalls.Spent(c, kind)) return new Status { badge = "USED" };
             if (EquipmentCatalogue.IsEquipment(kind))
             {
                 if ((EquipmentCatalogue.IsWeapon(kind) && !EquipmentCatalogue.IsRepeatableWeapon(kind) && EquipmentCatalogue.WeaponSpent(c, kind)) || (EquipmentCatalogue.IsResupply(kind) && EquipmentCatalogue.ResupplySpent(c, kind))) return new Status { badge = "USED" };
@@ -137,6 +144,8 @@ namespace SuperDestroyer
         }
         public static string ShortLabel(StratagemKind kind)
         {
+            if (StratagemRegistryV1.External(kind))
+                return StratagemRegistryV1.Provider(kind)?.shortLabel ?? (StratagemRegistryV1.TryGet(kind, out var def) ? def.label : "Unavailable #" + (int)kind);
             if (kind == StratagemKind.Airburst) return "Airburst";
             if (kind == StratagemKind.OrbitalEMS) return "Orbital EMS";
             if (kind == StratagemKind.OrbitalGas) return "Orbital gas";
@@ -170,10 +179,12 @@ namespace SuperDestroyer
             if (kind == StratagemKind.ResupplyM105) return "M-105 Resupply";
             return kind == StratagemKind.Bomb500 ? "Eagle 500kg" : kind == StratagemKind.Airstrike ? "Eagle airstrike" : kind == StratagemKind.ResupplyMG43 ? "MG-43 Resupply" : kind == StratagemKind.ResupplyGR8 ? "GR-8 Resupply" : kind == StratagemKind.ResupplyAC8 ? "AC-8 Resupply" : kind == StratagemKind.ResupplyAPW1 ? "APW-1 Resupply" : kind == StratagemKind.ResupplyLAS98 ? "LAS-98 Resupply" : kind == StratagemKind.ResupplyGL21 ? "GL-21 Resupply" : kind == StratagemKind.ResupplyMG206 ? "MG-206 Resupply" : kind == StratagemKind.ResupplyFLAM40 ? "FLAM-40 Resupply" : kind == StratagemKind.Precision ? "Precision strike" : kind == StratagemKind.Gatling ? "Gatling barrage" : kind == StratagemKind.Barrage380 ? "380 mm barrage" : kind == StratagemKind.Laser ? "Orbital laser" : kind == StratagemKind.Strafe ? "Eagle strafe" : kind == StratagemKind.SentryGatling ? "Gatling sentry" : kind == StratagemKind.SentryAutocannon ? "Autocannon sentry" : kind == StratagemKind.SentryRocket ? "Rocket sentry" : kind == StratagemKind.SupportMG43 ? "MG-43 support" : kind == StratagemKind.SupportGR8 ? "GR-8 Recoilless" : kind == StratagemKind.SupportEAT17 ? "EAT-17 support" : kind == StratagemKind.SupportAC8 ? "AC-8 Autocannon" : kind == StratagemKind.SupportAPW1 ? "APW-1 AMR" : kind == StratagemKind.SupportLAS98 ? "LAS-98 Laser Cannon" : kind == StratagemKind.SupportGL21 ? "GL-21 support" : kind == StratagemKind.SupportMG206 ? "MG-206 HMG" : kind == StratagemKind.SupportFLAM40 ? "FLAM-40 support" : kind == StratagemKind.SupportARC3 ? "ARC-3 Arc Thrower" : kind == StratagemKind.Resupply ? "Resupply" : kind == StratagemKind.Pelican ? "Call Pelican" : "Call destroyer";
         }
-        public static string LoadoutLabel(ContractRecord contract) => string.Join(", ", (contract.loadout ?? new List<StratagemKind>()).Select(ShortLabel).ToArray());
+        public static string LoadoutLabel(ContractRecord contract) => string.Join(", ", (contract.loadout ?? new List<StratagemKind>()).Select(k =>
+            ExternalCalls.Valid(contract, k) ? ShortLabel(k) : "Unavailable #" + (int)k).ToArray());
         public static Texture2D Icon(StratagemKind kind)
         {
-            string path = EquipmentCatalogue.IsResupply(kind) ? "UI/Resupply" : StratagemDef.For(kind).iconPath;
+            if (!StratagemRegistryV1.TryGet(kind, out var def)) return BaseContent.BadTex;
+            string path = EquipmentCatalogue.IsResupply(kind) ? "UI/Resupply" : def.iconPath;
             return (path.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(path, false)) ?? BaseContent.WhiteTex;
         }
         public static void DrawCatalogueIcon(Rect rect, StratagemKind kind)
@@ -185,17 +196,21 @@ namespace SuperDestroyer
         {
             if (kind == StratagemKind.AbsoluteDemocracy) return FleetAssault.Gold;
             if (EquipmentCatalogue.IsResupply(kind)) return new Color(204f / 255f, 189f / 255f, 102f / 255f);
-            if (EquipmentCatalogue.IsWeapon(kind) || kind == StratagemKind.Pelican) return new Color(69f / 255f, 172f / 255f, 199f / 255f);
-            if (SentrySupport.IsDefensePod(kind)) return new Color(102f / 255f, 151f / 255f, 70f / 255f);
+            if (StratagemRegistryV1.Provider(kind)?.group == SDLoadoutCategory.Supply ||
+                EquipmentCatalogue.IsWeapon(kind) || kind == StratagemKind.Pelican) return new Color(69f / 255f, 172f / 255f, 199f / 255f);
+            if (StratagemRegistryV1.Provider(kind)?.group == SDLoadoutCategory.Defensive ||
+                SentrySupport.IsDefensePod(kind)) return new Color(102f / 255f, 151f / 255f, 70f / 255f);
             if (kind == StratagemKind.Activate) return SDStratagemButton.Hd2IvoryColor;
             return new Color(203f / 255f, 87f / 255f, 70f / 255f);
         }
         public static Texture2D WhiteIcon(StratagemKind kind)
         {
             if (kind == StratagemKind.Activate || kind == StratagemKind.AbsoluteDemocracy) return Icon(kind);
-            string path = EquipmentCatalogue.IsResupply(kind) ? "UI/Resupply" : StratagemDef.For(kind).iconPath;
+            if (!StratagemRegistryV1.TryGet(kind, out var def)) return BaseContent.BadTex;
+            string path = EquipmentCatalogue.IsResupply(kind) ? "UI/Resupply" : def.iconPath;
             string name = path.NullOrEmpty() ? null : path.Substring(path.LastIndexOf('/') + 1);
-            return name == null ? BaseContent.BadTex : ContentFinder<Texture2D>.Get("UI/White/" + name, false) ?? BaseContent.BadTex;
+            return name == null ? BaseContent.BadTex : ContentFinder<Texture2D>.Get("UI/White/" + name, false)
+                ?? (StratagemRegistryV1.HasProvider(kind) ? Icon(kind) : BaseContent.BadTex);
         }
         public static IEnumerable<Gizmo> Gizmos(Pawn pawn)
         {
@@ -259,14 +274,25 @@ namespace SuperDestroyer
             IEnumerable<StratagemKind> commands = EquipmentCatalogue.CommandKinds(active);
             foreach (StratagemKind kind in commands.Distinct())
             {
+                if (!ExternalCalls.Valid(active, kind))
+                {
+                    string missing = ExternalCalls.Missing(active, kind);
+                    var blocked = new Command_Action { defaultLabel = "Unavailable #" + (int)kind, defaultDesc = missing, icon = BaseContent.BadTex };
+                    blocked.Disable(missing);
+                    yield return blocked;
+                    continue;
+                }
                 StratagemKind captured = kind; StratagemDef def = StratagemDef.For(kind);
+                Status shown = SupportStatus(active, kind);
+                int shownAt = Time.frameCount;
                 Command_SDStatus cmd = new Command_SDStatus
                 {
                     defaultLabel = ShortLabel(kind),
-                    defaultDesc = SupportDescription(active, def),
+                    defaultDesc = SupportDescription(active, def, shown),
                     icon = Icon(kind), whiteIcon = WhiteIcon(kind), frameColor = IconFrameColor(kind), action = () => BeginTarget(pawn, active, captured),
-                    status = () => SupportStatus(active, captured),
-                    stock = () => captured == StratagemKind.Laser ? active.laserCharges + "/3" : EagleService.IsEagle(captured) ? EagleService.Stock(active, captured) + "/" + EagleService.MaximumStock(captured) : EquipmentCatalogue.IsRepeatableWeapon(captured) ? "∞" : EquipmentCatalogue.IsWeapon(captured) ? (EquipmentCatalogue.WeaponSpent(active, captured) ? "0/1" : "1/1") : EquipmentCatalogue.IsResupply(captured) ? (EquipmentCatalogue.ResupplySpent(active, captured) ? "0/1" : "1/1") : null
+                    status = () => shownAt == Time.frameCount && StratagemRegistryV1.HasProvider(captured) ? shown : SupportStatus(active, captured),
+                    stock = () => StratagemRegistryV1.Provider(captured)?.oncePerHire == true ? (ExternalCalls.Spent(active, captured) ? "0/1" : "1/1")
+                        : captured == StratagemKind.Laser ? active.laserCharges + "/3" : EagleService.IsEagle(captured) ? EagleService.Stock(active, captured) + "/" + EagleService.MaximumStock(captured) : EquipmentCatalogue.IsRepeatableWeapon(captured) ? "∞" : EquipmentCatalogue.IsWeapon(captured) ? (EquipmentCatalogue.WeaponSpent(active, captured) ? "0/1" : "1/1") : EquipmentCatalogue.IsResupply(captured) ? (EquipmentCatalogue.ResupplySpent(active, captured) ? "0/1" : "1/1") : null
                 };
                 if (!SDSequencer.CanQueue(pawn, active, kind, out string why)) cmd.Disable(why);
                 else if (pawn.Position.Roofed(pawn.Map)) cmd.Disable("Move the operator outside before throwing a signal ball.");
@@ -281,7 +307,7 @@ namespace SuperDestroyer
             else if (service.rearmTick >= 0 || service.rearmRequested) rearm.Disable("Rearm already scheduled.");
             yield return rearm;
         }
-        static string SupportDescription(ContractRecord contract, StratagemDef def)
+        static string SupportDescription(ContractRecord contract, StratagemDef def, Status shown)
         {
             string landing = SentrySupport.IsDefensePod(def.kind) || EquipmentCatalogue.IsEquipment(def.kind)
                 ? "Pods breach constructed roofs. Choose a landing cell without natural roofing."
@@ -317,10 +343,10 @@ namespace SuperDestroyer
                 extra += " Fragments can travel farther.";
 #endif
             }
-            return Dialog_SDContract.DescriptionText(def) + "\n\n" + SDStratagemButton.HeaderText(SupportStatus(contract, def.kind), false)
+            return Dialog_SDContract.DescriptionText(def) + "\n\n" + SDStratagemButton.HeaderText(shown, false)
                 + " · " + contract.ShipLabel + " · " + SDService.Seconds(contract.expiryTick - SDService.Tick) + " service remaining"
                 + "\nCode: " + def.DisplayCode
-                + (SmokeStrike.IsSmoke(def.kind)
+                + (StratagemRegistryV1.HasProvider(def.kind) ? "\nThrow outdoors. " : SmokeStrike.IsSmoke(def.kind)
                     ? "\nThrow outdoors. Smoke affects both sides and blocks sentry tracking. Roofs stop canisters.\n"
                     : "\nFriendly fire. Throw outdoors.\n") + landing + extra;
         }
@@ -403,6 +429,9 @@ namespace SuperDestroyer
             else if (!Thing_SDSignalBall.ClearThrowPath(pawn.Map, pawn.DrawPos, target.ToVector3Shifted(),
                 target.Roofed(pawn.Map) || target.GetEdifice(pawn.Map)?.def.Fillage == FillCategory.Full,
                 true)) reason = ThrowObstructionReason(pawn, target);
+            else if (StratagemRegistryV1.External(kind))
+                reason = !StratagemRegistryV1.TryGet(kind, out _) ? "Stratagem registration unavailable."
+                    : ExternalCalls.InvalidTarget(kind, pawn.Map, target, heading, -1);
             return reason == null;
         }
         static string ThrowObstructionReason(Pawn pawn, IntVec3 target)
@@ -425,7 +454,8 @@ namespace SuperDestroyer
         public static List<IntVec3> Footprint(Map map, StratagemKind kind, IntVec3 target, Vector3 heading, bool clip = true)
         {
             List<IntVec3> cells;
-            if (kind == StratagemKind.Pelican) cells = CellRect.CenteredOn(target, 9, 3).Cells.ToList();
+            if (StratagemRegistryV1.HasProvider(kind)) cells = ExternalCalls.Footprint(kind, map, target, heading);
+            else if (kind == StratagemKind.Pelican) cells = CellRect.CenteredOn(target, 9, 3).Cells.ToList();
             else if (SentrySupport.IsDefensePod(kind)) cells = SentrySupport.Footprint(target).Cells.ToList();
             else if (EquipmentCatalogue.IsEquipment(kind)) cells = EquipmentSupport.Footprint(target).Cells.ToList();
             else if (OrbitalFields.IsOrbital(kind)) return OrbitalFields.Footprint(map, target, StratagemDef.For(kind).footprintRadius, clip);
@@ -467,6 +497,14 @@ namespace SuperDestroyer
             if (kind == StratagemKind.Railcannon)
             {
                 GenDraw.DrawRadiusRing(target, OrbitalRailcannon.Radius, Color.red);
+                return;
+            }
+            if (StratagemRegistryV1.HasProvider(kind))
+            {
+                Vector3 heading = Heading(pawn, target);
+                bool valid = ValidateTarget(pawn, kind, target, heading, out _);
+                GenDraw.DrawFieldEdges(Footprint(pawn.Map, kind, target, heading),
+                    !valid ? Color.red : StratagemRegistryV1.FriendlySignal(kind) ? Color.cyan : new Color(1, .54f, .07f));
                 return;
             }
             if (kind != StratagemKind.RocketPods) GenDraw.DrawFieldEdges(Footprint(pawn.Map, kind, target, Heading(pawn, target)), kind == StratagemKind.Activate || kind == StratagemKind.Pelican || SentrySupport.IsDefensePod(kind) || EquipmentCatalogue.IsEquipment(kind) ? Color.cyan : Color.red);
@@ -588,6 +626,7 @@ namespace SuperDestroyer
         {
             if (SDSequencer.IsHoldJob(job)) return SDSequencer.Report(pawn);
             if (released) return "Signal ball released.";
+            if (!ExternalCalls.Valid(Contract, Kind)) return "Stratagem unavailable.";
             StratagemDef def = StratagemDef.For(Kind);
             if (CurToilIndex >= 2) return "Throwing " + def.label + " signal ball.";
             int complete = entryTicks <= 0 ? 0 : Mathf.Clamp(Mathf.FloorToInt((1f - ticksLeftThisToil / (float)entryTicks) * def.InputCount), 0, def.InputCount);
@@ -604,7 +643,7 @@ namespace SuperDestroyer
                 yield return hold;
                 yield break;
             }
-            this.FailOn(() => !SDService.Capable(pawn) || Contract == null || (!released && !Contract.reservation));
+            this.FailOn(() => !SDService.Capable(pawn) || Contract == null || (!released && (!Contract.reservation || !ExternalCalls.Valid(Contract, Kind))));
             AddFinishAction(_ => { if (!released) SDService.Registry?.ReleaseReservation(Contract, pawn); });
             yield return Toils_General.Do(() =>
             {
@@ -613,7 +652,7 @@ namespace SuperDestroyer
                 SDCommands.StopActiveWeaponVerbs(pawn);
                 pawn.pather.StopDead(); pawn.stances.CancelBusyStanceHard(); Effects.PlayCue("CodeStart", pawn.Map, pawn.DrawPos);
             });
-            Toil input = Toils_General.Wait(entryTicks > 0 ? entryTicks : SDService.EntryTicks(pawn, StratagemDef.For(Kind).InputCount));
+            Toil input = Toils_General.Wait(entryTicks > 0 ? entryTicks : SDService.EntryTicks(pawn, StratagemRegistryV1.TryGet(Kind, out var inputDef) ? inputDef.InputCount : 0));
             input.WithProgressBarToilDelay(TargetIndex.A, true, -.5f);
             input.activeSkill = () => SkillDefOf.Shooting;
             input.tickAction = () =>
